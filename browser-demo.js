@@ -10,7 +10,9 @@
   const pending=new Map();
   let serial=0;
   try{
-    const worker=new Worker(window.demoWorkerURL || './worker.js');
+    const parts=await (window.ohDownloads || null);
+    if(parts?.problem)throw Error(parts.problem);
+    const worker=new Worker(window.demoWorkerURL || './worker.js?v=2');
     await new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(Error('初始化超时，请检查网络后重试。')),120000);
       worker.onerror=event=>{
@@ -20,7 +22,7 @@
       };
       worker.onmessage=({data})=>{
         if(data.progress){
-          bar.value=data.progress;
+          bar.value=parts?Math.max(bar.value,91+data.progress/20):data.progress;
           text.textContent=data.message;
           return;
         }
@@ -35,7 +37,7 @@
         const body=data.body ? Uint8Array.from(atob(data.body),c=>c.charCodeAt(0)) : null;
         call.resolve(new Response(body,{status:data.status,headers:data.headers}));
       };
-      worker.postMessage({init:true,snapshot:saved('snapshot'),role:saved('role')||'admin'});
+      worker.postMessage({init:true,parts,snapshot:saved('snapshot'),role:saved('role')||'admin'},parts?[Object.values(parts)[0].buffer]:[]);
     });
     const nativeFetch=window.fetch.bind(window);
     window.fetch=(url,options={})=>{

@@ -1,8 +1,10 @@
 /* One SQLite file per Worker. No request is forwarded to an application server. */
 'use strict';
+let packed;
 const bundled = self.bundledFiles;
 const base = bundled ? "https://offline.invalid/engine/" : new URL("./engine/",location.href).href;
 const fromBundle = name => {
+  if(packed && Object.hasOwn(packed,name))return packed[name];
   const encoded = bundled[name];
   if (typeof encoded !== 'string') throw new Error("Missing resource: " + name);
   const raw = atob(encoded);
@@ -17,7 +19,8 @@ const getName = input => {
   if(!url.href.startsWith(base)) throw new Error("Unexpected engine request");
   return url.pathname.split('/').pop();
 };
-if(bundled) self.importScripts = (...args) => {
+self.importScripts = (...args) => {
+  if(!packed && !bundled)return originalImport(...args);
   for(const item of args){
     const url=URL.createObjectURL(new Blob([fromBundle(getName(item))],{type:"text/javascript"}));
     originalImport(url);
@@ -27,7 +30,7 @@ const progress = (progress,message) => postMessage({progress,message});
 const received = new Set();
 self.fetch = async (input,init) => {
   const name=getName(input);
-  const response=bundled ? new Response(fromBundle(name)) : await nativeFetch(input,init);
+  const response=(packed||bundled) ? new Response(fromBundle(name)) : await nativeFetch(input,init);
   if(!response.ok) throw Error(name+" · HTTP "+response.status);
   received.add(name);
   progress(Math.min(72,10+received.size*8),"正在加载演示组件");
@@ -37,7 +40,8 @@ self.fetch = async (input,init) => {
 };
 let dispatch;
 async function start(data) {
-  progress(8,'正在加载演示组件');
+  packed=data.parts;
+  progress(8,packed?'正在启动演示':'正在加载演示组件');
   importScripts(base+'pyodide.js');
   const [py,source]=await Promise.all([
     loadPyodide({indexURL:base,packageBaseUrl:base,packages:['sqlite3','hashlib','ssl']}),
