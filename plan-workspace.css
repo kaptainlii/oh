@@ -1,0 +1,352 @@
+.pw-body{--pw-ink:var(--workspace-ink,#211d24);--pw-muted:var(--workspace-muted,#665f65);--pw-sheet:var(--workspace-surface,#fffdfa);--pw-shelf:var(--workspace-subtle,#f6f0ed);--pw-edge:var(--workspace-line,#d9cdd2);--pw-accent:var(--workspace-accent,#533557);--pw-tint:#f1e8f1;--pw-col:minmax(125px,2.25fr) minmax(140px,1.6fr) minmax(93px,1fr) minmax(90px,1.1fr) 18px;width:min(100%,1152px);min-width:0;margin:auto;padding:0 clamp(3px,1vw,15px) 22px;color:var(--pw-ink)}
+.pw-body *{box-sizing:border-box}
+.pw-body [hidden]{display:none!important}
+.pw-body :is(h1,h2,h3,p,dl,dd,ul,ol){margin:0}
+.pw-body :is(button,input,select){font:inherit}
+.pw-body :is(strong,small,p,dd,span,h1){overflow-wrap:anywhere}
+.pw-body button{cursor:pointer}
+.pw-body button:disabled{cursor:default;opacity:.56}
+.pw-body :is(button,input,select,[tabindex]):focus-visible{outline:3px solid var(--pw-accent);outline-offset:2px}
+.pw-body [tabindex="-1"]:focus{outline:2px solid transparent}
+.pw-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
+.pw-head>div{min-width:0}
+.pw-crumb{font-size:12px;font-weight:680;color:var(--pw-accent);margin-bottom:6px!important}
+.pw-head h1{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.04em;line-height:1.16;font-weight:760}
+.pw-body h2{font-size:18px;line-height:1.35}
+.pw-body h3{font-size:15px}
+.pw-sub{font-size:13px;color:var(--pw-muted);line-height:1.45}
+.pw-head .pw-sub{margin-top:7px}
+.pw-note{margin:9px 0!important}
+.pw-tools,.pw-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.pw-tools{justify-content:space-between;margin:11px 0}
+.pw-tools>label,.pw-search{display:flex;min-width:0}
+.pw-body input:not([type=checkbox]),.pw-body select{min-width:0;max-width:100%;min-height:42px;border:1px solid #a99ba4;background:var(--pw-sheet);color:var(--pw-ink);border-radius:5px;padding:5px 9px}
+.pw-filters{flex:1 1 auto}
+.pw-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:6px 11px;border:1px solid transparent;color:var(--pw-accent);background:none;border-radius:5px;white-space:normal;font-weight:680;line-height:1.22}
+.pw-button:hover{background:var(--pw-tint)}
+.pw-button[aria-pressed="true"],.pw-button:not(.pw-primary)[data-pw="attach"]{background:var(--pw-tint);border-color:#d8c8da}
+.pw-primary{background:var(--pw-accent);color:#fff;border-color:var(--pw-accent)}
+.pw-primary:hover{background:#3d2544}
+.pw-button[class-mask="link"]{padding:0;min-height:36px;text-decoration:underline;text-underline-offset:2px;justify-content:flex-start;text-align:left}
+.pw-body button[data-pw^=back],.pw-body button[data-pw=quit-create]{margin-bottom:8px;padding-left:0}
+.pw-body time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pw-ledger{border:1px solid var(--pw-edge);border-radius:9px;background:var(--pw-sheet);min-width:0;overflow:hidden}
+.pw-plans,.pw-roster,.pw-diffs,.pw-mini{padding:0;list-style:none}
+.pw-line{width:100%;display:grid;grid-template-columns:var(--pw-col);align-items:center;column-gap:12px;padding:10px 13px;color:var(--pw-ink);text-align:left}
+.pw-labels{font-size:12px;color:var(--pw-muted);background:var(--pw-shelf);font-weight:650}
+.pw-plan{min-height:65px;border:0;border-top:1px solid var(--pw-edge);background:var(--pw-sheet)}
+.pw-plan:hover,.pw-plan:focus-visible{background:var(--pw-tint)}
+.pw-plan:focus-visible{outline-offset:-3px}
+.pw-name strong,.pw-name small{display:block}
+.pw-name strong{font-size:15px}
+.pw-name small{color:var(--pw-muted);margin-top:3px;font-size:12px}
+.pw-name .pw-mark{display:inline-block;margin-left:4px}
+.pw-mark{padding:3px 7px;border-radius:4px;font-size:12px;color:var(--pw-accent);background:var(--pw-tint);font-weight:700}
+.pw-mark[data-stage="ended"]{background:#faeeea;color:#792e36}
+.pw-mark[data-stage="complete"]{background:#ebf1e9;color:#315945}
+.pw-outcome,.pw-period{font-size:13px}
+.pw-tally{font-variant-numeric:tabular-nums}
+.pw-arrow{color:var(--pw-accent);justify-self:end}
+.pw-empty{padding:17px;color:var(--pw-muted)}
+.pw-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pw-sheet);border-top:3px solid var(--pw-accent);border-bottom:1px solid var(--pw-edge);margin:0 0 18px!important}
+.pw-metrics>div{min-width:0;padding:11px 13px;border-right:1px solid var(--pw-edge)}
+.pw-metrics>div:last-child{border:0}
+.pw-metrics dd{font-size:clamp(15px,2vw,24px);font-weight:700;font-variant-numeric:tabular-nums}
+.pw-metrics dd small{font-size:13px;font-weight:550;color:var(--pw-muted)}
+.pw-body dt{font-size:12px;color:var(--pw-muted);margin-bottom:3px}
+.pw-member{display:grid;grid-template-columns:minmax(100px,1.35fr) minmax(130px,2.25fr) minmax(110px,1.15fr) minmax(75px,.8fr);gap:9px;padding:10px 12px;align-items:center;min-height:52px}
+.pw-roster .pw-member{border-top:1px solid var(--pw-edge)}
+.pw-member>div{min-width:0}
+.pw-freeze>span{font-size:12px;color:var(--pw-muted)}
+.pw-exam .pw-sub{margin-top:2px}
+.pw-link{justify-self:end}
+.pw-section>.pw-sub:last-child{margin-top:9px}
+.pw-panel{background:var(--pw-sheet);border:1px solid var(--pw-edge);border-radius:8px;padding:12px clamp(11px,1.7vw,21px) 16px;margin:12px 0}
+.pw-panel>h2{margin-bottom:9px}
+.pw-panel>p,.pw-panel>form>p{margin:6px 0}
+.pw-fields{display:grid;grid-template-columns:1.9fr repeat(3,minmax(0,1fr));gap:12px}
+.pw-fields label,.pw-panel form>label:not(.pw-check){display:flex;flex-direction:column;gap:4px;color:var(--pw-muted);font-size:13px;min-width:0}
+.pw-steps{padding:0;display:flex;gap:8px;list-style:none;border-bottom:1px solid var(--pw-edge)}
+.pw-steps li{padding:6px 9px 9px;font-size:13px;color:var(--pw-muted);border-bottom:3px solid transparent}
+.pw-steps li[aria-current="step"]{color:var(--pw-accent);border-color:var(--pw-accent);font-weight:700}
+.pw-selected{font-size:13px;font-weight:680;margin:8px 0!important}
+.pw-create-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:12px;padding-bottom:4px}
+.pw-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:390px;overflow:auto;scrollbar-gutter:stable;border:1px solid var(--pw-edge);background:var(--pw-sheet)}
+.pw-pick{min-height:46px;padding:5px 9px;border-bottom:1px solid var(--pw-edge);display:flex;align-items:center;gap:9px}
+.pw-pick:focus-within{background:var(--pw-tint)}
+.pw-pick input,.pw-check input{width:18px;height:18px;flex:none;accent-color:var(--pw-accent)}
+.pw-pick span,.pw-pick small,.pw-mini small{display:block}
+.pw-pick small,.pw-mini small{color:var(--pw-muted);margin-top:1px}
+.pw-actions{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-top:11px}
+.pw-check{display:flex;align-items:center;gap:7px;padding:5px 0;min-height:44px}
+.pw-diffs>li,.pw-mini>li{padding:8px 0;border-bottom:1px solid var(--pw-edge)}
+.pw-diff{margin:5px 0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pw-message,.pw-callout{border-left:3px solid var(--pw-accent);background:var(--pw-tint);color:var(--pw-ink);padding:9px 12px;margin:9px 0!important}
+.pw-sr{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:810px){
+ .pw-body{--pw-col:minmax(100px,2.05fr) minmax(105px,1.6fr) minmax(75px,.8fr) minmax(79px,.9fr) 16px}
+ .pw-line{padding-inline:9px;column-gap:7px}
+ .pw-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:570px){
+ .pw-body{padding-inline:0}
+ .pw-head{align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+ .pw-body :is(input:not([type=checkbox]),select){font-size:16px}
+ .pw-head .pw-primary{min-height:44px}
+ .pw-filters{flex-basis:100%}
+ .pw-tools{justify-content:flex-start}
+ .pw-tools .pw-search,.pw-search input{width:100%}
+ .pw-tools:has(#pw-dept) .pw-search{width:auto;min-width:128px;flex:1 1 128px}
+ .pw-line{grid-template-columns:minmax(0,1fr) minmax(55px,auto) 16px;grid-template-areas:"name tally arrow" "period outcome arrow";row-gap:4px}
+ .pw-line.pw-labels,.pw-member.pw-labels{display:none}
+ .pw-name{grid-area:name}
+ .pw-period{grid-area:period;font-size:11px}
+ .pw-tally{grid-area:tally;justify-self:end}
+ .pw-outcome{grid-area:outcome;justify-self:end;font-size:11px}
+ .pw-arrow{grid-area:arrow}
+ .pw-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pw-metrics>div:nth-child(2){border-right:0}
+ .pw-metrics>div:nth-child(-n+2){border-bottom:1px solid var(--pw-edge)}
+ .pw-member{grid-template-columns:minmax(0,1fr) minmax(80px,auto);grid-template-areas:"person link" "frozen frozen" "exam exam";gap:4px 8px}
+ .pw-person{grid-area:person}
+ .pw-freeze{grid-area:frozen}
+ .pw-exam{grid-area:exam}
+ .pw-link{grid-area:link}
+ .pw-picks,.pw-diff{grid-template-columns:minmax(0,1fr)}
+ .pw-panel{padding-inline:10px}
+ .pw-steps{gap:1px}
+ .pw-steps li{padding-inline:6px}
+}
+@media print{.pw-body{display:none!important}}
+
+.pw-pagination{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;padding:5px 0;color:var(--pw-muted)}
+.pw-pagination span{min-width:0;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;flex:1 1 100px}
+.pw-pagination .pw-button{min-height:40px;flex:none}
+
+.pw-body .pw-mini li[tabindex]:focus-visible,.pw-body .pw-person strong[tabindex]:focus-visible{outline:2px solid var(--pw-accent);outline-offset:2px}
+
+/* The plan list stays separate from the read-only examination calendar. */
+@media screen {
+  #app #plan-root .pw-first {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 18px 0;
+    border-block: 1px solid var(--line);
+    text-align: left;
+    font-size: 14px;
+  }
+  #app #plan-root .pw-first svg { width: 19px; height: 19px; margin: 0; flex: none; }
+  #app #plan-root .pw-first h2 { margin: 0; font-size: 15px; line-height: 1.6; }
+  #app #plan-root .pw-first p { margin: 0; max-width: none; text-wrap: wrap; line-height: 1.65; }
+  #app #plan-root .pw-due {
+    margin-top: 32px;
+    container-type: inline-size;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    color: #213449;
+  }
+  #app #plan-root .pw-due-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    flex-wrap: wrap;
+  }
+  #app #plan-root .pw-due-head h2 { font-size: 20px; line-height: 1.45; font-weight: 600; }
+  #app #plan-root .pw-due-head h2 span { margin-left: 12px; font-size: 15px; font-weight: 500; color: var(--sub); }
+  #app #plan-root .pw-due-head p { color: var(--sub); font-size: 14px; }
+  #app #plan-root .pw-due-note { margin: 6px 0 18px; line-height: 1.7; color: var(--sub); }
+  #app #plan-root .pw-due-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  #app #plan-root .pw-due-table :is(td, th) {
+    padding: 5px 12px;
+    text-align: left;
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+  #app #plan-root .pw-due-table thead th {
+    color: var(--sub);
+    font-size: 13px;
+    font-weight: 550;
+    height: 42px;
+    border-block: 1px solid var(--line);
+    border-bottom-color: #ced9e5;
+  }
+  #app #plan-root .pw-due-table thead th:nth-child(1) { width: 24%; }
+  #app #plan-root .pw-due-table thead th:nth-child(2) { width: 27%; }
+  #app #plan-root .pw-due-table thead th:nth-child(4) { width: 19%; }
+  #app #plan-root .pw-due-table tbody th { font-weight: 500; vertical-align: top; padding-top: 16px; }
+  #app #plan-root .pw-due-table tbody th span,
+  #app #plan-root .pw-due-person small { margin-left: 10px; font-size: 13px; font-weight: 400; color: var(--sub); }
+  #app #plan-root .pw-due-table tbody tr { height: 54px; }
+  #app #plan-root .pw-due-table tbody tr:hover { background: transparent; }
+  #app #plan-root .pw-due-table tbody tr:is(:hover, :focus-within) td { background: #f6f9fc; }
+  #app #plan-root .pw-due-table .pw-button {
+    padding: 0;
+    min-height: 40px;
+    max-width: 100%;
+    border: 0;
+    border-radius: 3px;
+    color: #0064cf;
+    background: transparent;
+    text-align: left;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    text-underline-offset: 3px;
+  }
+  #app #plan-root .pw-due-record span { display: none; }
+  #app #plan-root .pw-due-record .pw-button { font-weight: 400; }
+  #app #plan-root .pw-due details summary { padding: 14px 12px; color: #0064cf; cursor: pointer; }
+  #app #plan-root .pw-due :is(button, summary):focus-visible { outline: 2px solid #0064cf; outline-offset: 2px; }
+  #app #plan-root .pw-due :is(button, summary):hover { text-decoration: underline; }
+  @container (max-width: 690px) {
+    #app #plan-root .pw-due-table,
+    #app #plan-root .pw-due-table :is(tbody, th, td) { display: block; width: auto; }
+    #app #plan-root .pw-due-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    #app #plan-root .pw-due-table tbody { border-block-start: 1px solid var(--line); padding-block: 10px; }
+    #app #plan-root .pw-due-table tbody:last-child { border-block-end: 1px solid var(--line); }
+    #app #plan-root .pw-due-table tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "person record" "unit record";
+      align-items: center;
+      height: auto;
+      column-gap: 10px;
+      padding-bottom: 4px;
+    }
+    #app #plan-root .pw-due-table tbody tr:has(th) {
+      grid-template-areas: "due due" "person record" "unit record";
+    }
+    #app #plan-root .pw-due-table tbody :is(th, td) { padding: 0; border: 0; min-width: 0; }
+    #app #plan-root .pw-due-table tbody th { grid-area: due; font-weight: 600; font-size: 15px; }
+    #app #plan-root .pw-due-table tbody .pw-due-person { grid-area: person; }
+    #app #plan-root .pw-due-table tbody .pw-due-unit { grid-area: unit; color: var(--sub); font-size: 13px; }
+    #app #plan-root .pw-due-table tbody .pw-due-record { grid-area: record; text-align: right; }
+    #app #plan-root .pw-due-record span { display: block; font-size: 13px; color: var(--sub); }
+    #app #plan-root .pw-due-table .pw-button { min-height: 44px; }
+  }
+}
+@media screen and (max-width: 760px) {
+  #app #plan-root .pw-first { padding-block: 15px; }
+  #app #plan-root .pw-first p { flex-basis: 100%; }
+  #app #plan-root .pw-due { margin-top: 24px; }
+  #app #plan-root .pw-due-head h2 { font-size: 18px; }
+}
+
+@media screen and (max-width:760px){
+ #app #plan-root .pw-due-table tbody tr+tr{border-top:1px solid var(--line);margin-top:9px;padding-top:10px}
+}
+
+
+/* Keep short, compact plan-list focus unobscured by the fixed bottom navigation. */
+@media screen and (max-width:760px) {
+  #app #plan-root #pw-results :is(.pw-plan,[data-pw=list-prev],[data-pw=list-next]) {
+    scroll-margin-block-end: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+@media screen and (min-width:761px) {
+  /* Plan state belongs with its title, rather than at the far edge of the page. */
+  #app #plan-root[data-plan-view=detail] .pw-head:has(> .pw-mark) {
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 12px;
+  }
+  #app #plan-root[data-plan-view=detail] .pw-head > .pw-mark { flex: none; }
+  /* Trace the current control back to its frozen roster row without selecting it. */
+  #app #plan-root[data-plan-view=detail] .pw-roster .pw-member:is(:focus-within, :has(button:hover)) {
+    background-color: var(--soft, #f7f8fa);
+  }
+}
+
+@media screen and (min-width: 961px) {
+  @container (min-width: 860px) {
+    #app #plan-root > .pw-body > details.record-audit:has(+ .pw-section[aria-labelledby=pw-member-title]) > summary {
+      width: max-content;
+      max-width: 100%;
+      margin-inline-start: auto;
+      min-height: 44px;
+      padding: 11px 13px;
+      line-height: 20px;
+      color: var(--sub);
+    }
+    #app #plan-root > .pw-body > details.record-audit:not([open]):has(+ .pw-section[aria-labelledby=pw-member-title]) {
+      float: inline-end;
+      margin-block: 0;
+      margin-inline: 14px 0;
+    }
+  }
+}
+
+/* A frozen denominator is a reference, not another progress indicator. */
+@media screen and (min-width: 961px) {
+  #app #plan-root[data-plan-view=detail] > .pw-body > .pw-metrics {
+    padding: 0;
+    background: var(--sheet);
+  }
+  #app #plan-root[data-plan-view=detail] > .pw-body > .pw-metrics > div {
+    padding: 12px 16px;
+  }
+  #app #plan-root[data-plan-view=detail] > .pw-body > .pw-metrics > :first-child {
+    background: var(--soft);
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+  #app #plan-root[data-plan-view=detail] > .pw-body > .pw-metrics > :nth-child(2) dd {
+    font-size: 24px;
+    font-weight: 650;
+    color: var(--link);
+  }
+  #app #plan-root[data-plan-view=detail] > .pw-body > .pw-metrics + .pw-sub {
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid var(--line);
+    line-height: 1.55;
+  }
+
+  /* The date window explains the task; the confirmation panel is the next step. */
+  #app #plan-root[data-plan-view=attach] > .pw-body > .pw-metrics dd {
+    font-size: 16px;
+    font-weight: 530;
+    overflow-wrap: anywhere;
+  }
+  #app #plan-root[data-plan-view=attach] > .pw-body > .pw-metrics > :first-child dd {
+    font-size: 18px;
+    font-weight: 630;
+  }
+  #app #plan-root[data-plan-view=attach] .pw-panel:has(:is(#pw-register,#pw-attach-form)) {
+    max-inline-size: 48rem;
+    border-inline-start: 2px solid var(--link);
+  }
+}
+
+/* Association is one-way: give the exact identifiers a compact review area. */
+.pw-attach-review{min-width:0;margin:12px 0 0;padding:12px;border:1px solid var(--pw-edge);border-radius:7px;background:var(--pw-shelf)}
+.pw-attach-review legend{padding-inline:5px;color:var(--pw-ink);font-size:14px;font-weight:680}
+.pw-attach-review dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px}
+.pw-attach-review dt{font-size:12px;color:var(--pw-muted)}
+.pw-attach-review dd{font-size:14px;font-weight:610;margin-top:2px}
+.pw-attach-review .pw-sub{margin-top:12px}
+.pw-attach-review .pw-check{margin-top:4px;font-weight:600}
+@media(max-width:480px){.pw-attach-review dl{grid-template-columns:minmax(0,1fr)}}
+
+/* 误关联纠正：与原关联核对采用同一视觉层次，明确显示原编号及统计影响。 */
+.pw-detach-review{max-width:800px}
+.pw-detach-review #pw-detach-summary{margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.pw-detach-review #pw-detach-summary div{padding:10px 12px;border:1px solid var(--pw-edge);border-radius:8px}
+.pw-detach-review dt{color:var(--pw-muted);font-size:13px;margin-bottom:4px}
+.pw-detach-review dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.pw-detach-review form{display:grid;gap:9px}
+.pw-detach-review form label small{font-weight:400}
+.pw-detach-review #pw-detach-reason{width:100%}

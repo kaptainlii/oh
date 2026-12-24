@@ -1,0 +1,410 @@
+@media screen {
+  #app #shell-body .schedule {
+    --sc-blue: var(--link, #5063cc);
+    --sc-line: #e0e7ef;
+    --sc-gap: clamp(24px, 2.5vw, 42px);
+    container: schedule / inline-size;
+    min-width: 0;
+    color: var(--text, #213449);
+    font: 400 15px/1.55 var(--desk-font);
+    font-variant-numeric: tabular-nums;
+  }
+  #app #shell-body .schedule :is(h1, h2, h3, p, ul) { margin: 0; }
+  #app #shell-body .schedule :is(h1, h2, h3) { color: var(--ink); font-weight: 600; line-height: 1.42; }
+  #app #shell-body .schedule h1 { font-size: 29px; letter-spacing: .015em; }
+  #app #shell-body .schedule h2 { font-size: 20px; }
+  #app #shell-body .schedule h3 { font-size: 16px; }
+  #app #shell-body .schedule button {
+    font: inherit;
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    min-width: 0;
+    text-align: left;
+    touch-action: manipulation;
+  }
+  #app #shell-body .schedule button:focus-visible { outline: 2px solid var(--sc-blue); outline-offset: -2px; }
+  #app #shell-body .schedule :is(.sc-header, .sc-bar, .sc-legend, .sc-controls, .sc-counts) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #app #shell-body .schedule .sc-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--sc-line);
+    padding-bottom: 22px;
+  }
+  #app #shell-body .schedule .sc-legend { gap: 20px; font-size: 14px; color: var(--sub); }
+  #app #shell-body .schedule :is(.sc-legend, .sc-counts) > span,
+  #app #shell-body .schedule .sc-kind { display: inline-flex; align-items: center; gap: 7px; }
+  #app #shell-body .schedule i[data-kind] {
+    display: inline-block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1379e1;
+  }
+  /* In compact calendars, shapes keep the legend useful without color. */
+  #app #shell-body .schedule i[data-kind=deadline] { background: #c17620; border-radius: 0; }
+  #app #shell-body .schedule i[data-kind=follow] {
+    background: #09836f; border-radius: 0; transform: rotate(45deg) scale(.8);
+  }
+  #app #shell-body .schedule .sc-warning { padding-top: 16px; color: var(--sub); font-size: 14px; }
+  #app #shell-body .schedule .sc-warning button { color: var(--sc-blue); margin-left: 6px; }
+  #app #shell-body .schedule .sc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(316px, 34%);
+    column-gap: var(--sc-gap);
+    margin-top: 26px;
+    align-items: start;
+  }
+  #app #shell-body .schedule .sc-bar { min-height: 38px; margin-bottom: 17px; }
+  #app #shell-body .schedule .sc-controls { gap: 4px; margin-left: auto; }
+  #app #shell-body .schedule .sc-controls button {
+    min-width: 36px;
+    min-height: 36px;
+    justify-content: center;
+    border-radius: 6px;
+    color: var(--sub);
+    font-size: 14px;
+  }
+  #app #shell-body .schedule .sc-controls [data-schedule=today] {
+    min-width: 60px;
+    border: 1px solid #cbd7e5;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  #app #shell-body .schedule .sc-controls button:enabled:hover { background: #edf5ff; color: var(--sc-blue); }
+  #app #shell-body .schedule .sc-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-bottom: 1px solid var(--sc-line);
+  }
+  #app #shell-body .schedule .sc-weekdays {
+    color: var(--sub);
+    font-size: 13px;
+    padding-bottom: 10px;
+    text-align: center;
+    border-color: #cfd9e4;
+  }
+  #app #shell-body .schedule .sc-day {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    margin-block: 3px;
+    width: 100%;
+    min-height: clamp(70px, 7.25cqi, 90px);
+    border-radius: 7px;
+    font-size: 16px;
+    scroll-margin-block: calc(var(--bar, 64px) + 12px) 100px;
+  }
+  #app #shell-body .schedule .sc-number {
+    display: grid;
+    place-content: center;
+    min-width: 30px;
+    height: 30px;
+    line-height: 1;
+    font-weight: 500;
+  }
+  #app #shell-body .schedule .sc-day[data-outside] { color: #7a8c9f; }
+  #app #shell-body .schedule .sc-day:hover { background: #f4f7fb; }
+  #app #shell-body .schedule [aria-selected=true] .sc-day {
+    color: var(--sc-blue);
+    background: #eaf4ff;
+    box-shadow: inset 0 0 0 1px #b5d6fd;
+  }
+  #app #shell-body .schedule .sc-outside-prefix { display: none; }
+  #app #shell-body .schedule .sc-day[aria-current=date] .sc-number {
+    background: var(--sc-blue);
+    color: white;
+    border-radius: 50%;
+    font-weight: 600;
+  }
+  #app #shell-body .schedule .sc-marks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;
+    gap: 4px;
+    color: var(--sub);
+  }
+  #app #shell-body .schedule .sc-day:not(:has(.sc-marks))::after { content: ""; height: 18px; }
+  #app #shell-body .schedule .sc-marks small { font-size: 12px; line-height: 1.35; }
+  #app #shell-body .schedule .sc-marks i { width: 6px; height: 6px; }
+  #app #shell-body .schedule .sc-agenda {
+    min-width: 0;
+    border-left: 1px solid var(--sc-line);
+    padding: 0 0 18px var(--sc-gap);
+  }
+  #app #shell-body .schedule .sc-agenda .sc-bar { flex-wrap: wrap; gap: 4px 14px; }
+  /* Returning from details focuses the surviving event or its day heading.
+     Let native nearest scrolling account for the desktop's fixed navigation. */
+  #app #shell-body .schedule :is(.sc-record,#sc-selected) {
+    scroll-margin-block: calc(var(--bar, 64px) + 12px) 12px;
+  }
+  #app #shell-body .schedule .sc-today { color: var(--sc-blue); font-size: 14px; }
+  #app #shell-body .schedule .sc-empty { color: var(--sub); padding-block: 14px 25px; }
+  #app #shell-body .schedule .sc-events { list-style: none; padding: 0; }
+  #app #shell-body .schedule .sc-events li + li { border-top: 1px solid var(--sc-line); }
+  #app #shell-body .schedule .sc-record {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 17px;
+    grid-template-areas: "kind arrow" "name arrow" "subtitle arrow" "meta arrow";
+    row-gap: 3px;
+    column-gap: 12px;
+    padding: 17px 0;
+    overflow-wrap: anywhere;
+  }
+  #app #shell-body .schedule li:first-child .sc-record { padding-top: 7px; }
+  #app #shell-body .schedule .sc-kind { grid-area: kind; color: var(--sub); font-size: 13px; }
+  #app #shell-body .schedule .sc-record strong { grid-area: name; font-size: 17px; font-weight: 560; color: var(--ink); }
+  #app #shell-body .schedule .sc-sub { grid-area: subtitle; font-size: 14px; }
+  #app #shell-body .schedule .sc-extra { grid-area: meta; color: var(--sub); font-size: 13px; }
+  #app #shell-body .schedule .sc-record svg { grid-area: arrow; }
+  #app #shell-body .schedule :is(.sc-record, .sc-upcoming button) svg { width: 15px; color: var(--hint); }
+  #app #shell-body .schedule .sc-upcoming { border-top: 1px solid var(--sc-line); padding-top: 19px; }
+  #app #shell-body .schedule .sc-upcoming h3 { margin-bottom: 8px; }
+  #app #shell-body .schedule .sc-upcoming button {
+    width: 100%;
+    gap: 9px;
+    min-height: 48px;
+    padding-block: 10px;
+    font-size: 14px;
+  }
+  #app #shell-body .schedule .sc-upcoming time { white-space: normal; flex: none; max-width: 10em; }
+  #app #shell-body .schedule .sc-counts {
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 4px 9px;
+    margin-left: auto;
+    color: var(--sub);
+    font-size: 13px;
+  }
+  #app #shell-body .schedule .sc-counts span { gap: 5px; white-space: nowrap; }
+  #app #shell-body .schedule :is(.sc-record, .sc-upcoming button):is(:hover, :focus-visible) :is(strong, time, svg) {
+    color: var(--sc-blue);
+  }
+  @container schedule (max-width: 950px) {
+    #app #shell-body .schedule .sc-layout { --sc-gap: 21px; grid-template-columns: minmax(0, 1fr) 286px; }
+    #app #shell-body .schedule .sc-marks small { display: none; }
+    #app #shell-body .schedule .sc-agenda h2 { font-size: 18px; }
+  }
+  @container schedule (max-width: 775px) {
+    #app #shell-body .schedule .sc-layout { grid-template-columns: minmax(0, 1fr); margin-top: 17px; }
+    #app #shell-body .schedule .sc-day { min-height: 52px; margin-block: 2px; gap: 1px; }
+    #app #shell-body .schedule .sc-marks, #app #shell-body .schedule .sc-day:not(:has(.sc-marks))::after { height: 10px; }
+    #app #shell-body .schedule .sc-agenda { padding: 0 0 24px; border: 0; margin-top: 20px; }
+    #app #shell-body .schedule .sc-bar { margin-bottom: 10px; }
+    #app #shell-body .schedule .sc-agenda .sc-bar { margin-bottom: 5px; }
+    #app #shell-body .schedule .sc-controls button { min-height: 42px; min-width: 42px; }
+  }
+  @container schedule (max-width: 510px) {
+    #app #shell-body .schedule .sc-header { padding-bottom: 14px; gap: 8px; }
+    #app #shell-body .schedule h1 { font-size: 25px; }
+    #app #shell-body .schedule .sc-legend { flex-basis: 100%; gap: 16px; font-size: 13px; }
+    #app #shell-body .schedule .sc-bar { gap: 6px; }
+    #app #shell-body .schedule .sc-calendar h2 { font-size: 17px; }
+    #app #shell-body .schedule .sc-controls { gap: 0; }
+    #app #shell-body .schedule .sc-controls [data-schedule=today] { min-width: 49px; min-height: 37px; }
+    #app #shell-body .schedule .sc-day { min-height: 45px; font-size: 15px; }
+    #app #shell-body .schedule .sc-number { min-width: 26px; height: 26px; }
+    #app #shell-body .schedule .sc-marks { gap: 3px; }
+    #app #shell-body .schedule .sc-marks i { width: 5px; height: 5px; }
+    #app #shell-body .schedule .sc-upcoming time { max-width: 8em; }
+  }
+}
+@media screen and (max-width: 760px) {
+  #app #shell-body .schedule :is(.sc-record,#sc-selected) {
+    scroll-margin-block-end: calc(82px + env(safe-area-inset-bottom));
+  }
+}
+@media screen and (forced-colors: active) {
+  /* Selection stays on the cell; a separate inner ring follows keyboard focus. */
+  #app #shell-body .schedule [role=gridcell][aria-selected=true] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  #app #shell-body .schedule button:focus-visible {
+    outline: 2px dashed CanvasText;
+    outline-offset: -3px;
+  }
+  #app #shell-body .schedule .sc-day:focus-visible { outline-offset: -5px; }
+  /* The platform can erase background fills, but not these shape cues. */
+  #app #shell-body .schedule .sc-day[aria-current=date] .sc-number { border: 1px solid CanvasText; }
+  #app #shell-body .schedule .sc-legend button[aria-pressed=true] {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  #app #shell-body .schedule i[data-kind] { border: 1px solid CanvasText; }
+  /* Outside dates otherwise lose their month cue when the platform flattens text colors. */
+  #app #shell-body .schedule [data-outside] .sc-number { white-space: nowrap; }
+  #app #shell-body .schedule [data-outside] .sc-outside-prefix { display: inline; }
+}
+@media print { .schedule { display: none !important; } }
+
+/* The agenda shares the inbox's surface and controls. Counts refer to the month in view. */
+@media screen {
+  #app #shell-body .schedule {
+    --sc-blue: var(--accent, #275fe2);
+    --sc-line: var(--line, #e6e8ec);
+    --sc-gap: clamp(18px, 2cqi, 28px);
+    font-size: 14px;
+  }
+  #app #shell-body .schedule h1 { font-size: 24px; line-height: 34px; letter-spacing: -.02em; }
+  #app #shell-body .schedule h2 { font-size: 17px; }
+  #app #shell-body .schedule h3 { font-size: 14px; }
+  #app #shell-body .schedule .sc-header { padding-bottom: 17px; }
+  #app #shell-body .schedule .sc-legend {
+    display: flex; gap: 4px;
+    flex-wrap: wrap;
+    color: var(--sub);
+  }
+  #app #shell-body .schedule .sc-legend button {
+    border-radius: 6px; gap: 6px;
+    padding: 6px 10px; min-height: 34px;
+    line-height: 20px; font-weight: 500;
+    white-space: nowrap;
+  }
+  #app #shell-body .schedule .sc-legend button:hover { color: var(--ink); background: var(--soft); }
+  #app #shell-body .schedule .sc-legend button[aria-pressed=true] { color: var(--link); background: var(--picked); }
+  #app #shell-body .schedule .sc-legend button b { font-weight: 530; font-size: 13px; }
+  #app #shell-body .schedule .sc-layout { margin-top: 20px; grid-template-columns: minmax(0,1fr) minmax(308px,31%); }
+  #app #shell-body .schedule .sc-bar { margin: 0 0 12px; min-height: 34px; }
+  #app #shell-body .schedule .sc-controls button { min-width: 32px; min-height: 32px; font-size: 13px; }
+  #app #shell-body .schedule .sc-controls [data-schedule=today] { min-width: 55px; border-color: var(--desk-control); }
+  #app #shell-body .schedule .sc-grid { border: 1px solid var(--sc-line); border-radius: 10px; overflow: hidden; }
+  #app #shell-body .schedule .sc-week:last-child { border-bottom: none; }
+  #app #shell-body .schedule .sc-weekdays { background: var(--soft); padding-block: 8px; border-color: var(--sc-line); }
+  #app #shell-body .schedule .sc-week > [role=gridcell] + [role=gridcell] { border-left: 1px solid var(--sc-line); }
+  #app #shell-body .schedule .sc-week > [role=gridcell]:nth-last-child(-n+2) { background: #fafbfc; }
+  #app #shell-body .schedule .sc-day {
+    padding: 7px 5px; min-height: clamp(68px,10.5vh,100px); margin: 0;
+    font-size: 14px; border-radius: 0; gap: 4px;
+  }
+  #app #shell-body .schedule .sc-number { min-width: 26px; height: 26px; }
+  #app #shell-body .schedule .sc-day[data-outside] { color: #8a93a2; }
+  #app #shell-body .schedule [aria-selected=true] .sc-day { background: #eff4ff; box-shadow: inset 0 0 0 1px #8eaff6; }
+  #app #shell-body .schedule .sc-marks { padding: 1px 6px; border-radius: 4px; height: 20px; }
+  #app #shell-body .schedule .sc-marks[data-category=exam] { background: #e6efff; color: #265aba; }
+  #app #shell-body .schedule .sc-marks[data-category=deadline] { background: #fff2de; color: #8b5011; }
+  #app #shell-body .schedule .sc-marks[data-category=follow] { background: #e5f6f0; color: #08715d; }
+  #app #shell-body .schedule .sc-day:not(:has(.sc-marks))::after { height: 20px; }
+  #app #shell-body .schedule .sc-agenda { padding-left: var(--sc-gap); }
+  #app #shell-body .schedule .sc-total { font-size: 13px; color: var(--sub); margin-left: auto; }
+  #app #shell-body .schedule .sc-today { font-size: 12px; color: var(--link); }
+  #app #shell-body .schedule .sc-events .sc-record { row-gap: 4px; padding-block: 12px; }
+  #app #shell-body .schedule .sc-record strong { font-size: 16px; }
+  #app #shell-body .schedule .sc-delay { color: var(--alert); margin-left: 8px; }
+  #app #shell-body .schedule .sc-upcoming button { min-height: 42px; padding-block: 8px; }
+  #app #shell-body .schedule .sc-empty [data-schedule=reset] { color: var(--link); display: block; min-height: 34px; }
+  #app #shell-body .schedule .sc-agenda .sc-arrange {
+    background: var(--sc-blue); color: #fff; border: 1px solid var(--sc-blue);
+    padding: 6px 11px; min-height: 34px; line-height: 20px;
+    gap: 8px; border-radius: 7px; font-size: 13px; font-weight: 500; margin: 1px 0 4px;
+  }
+  #app #shell-body .schedule .sc-agenda .sc-arrange:is(:hover,:focus-visible) { background: #174fc7; color: white; }
+  @container schedule (max-width: 950px) {
+    #app #shell-body .schedule .sc-layout { grid-template-columns: minmax(0,1fr) 284px; }
+    #app #shell-body .schedule .sc-marks[data-category] { padding: 0; background: transparent; }
+  }
+  @container schedule (max-width: 775px) {
+    #app #shell-body .schedule .sc-layout { grid-template-columns: minmax(0,1fr); margin-top: 12px; }
+    #app #shell-body .schedule .sc-header { gap: 8px; padding-bottom: 9px; }
+    #app #shell-body .schedule .sc-legend { flex-basis: 100%; gap: 3px; justify-content: space-between; }
+    #app #shell-body .schedule .sc-legend button { font-size: 13px; gap: 4px; padding-inline: 6px; }
+    #app #shell-body .schedule .sc-legend button b { font-size: 12px; }
+    #app #shell-body .schedule .sc-agenda { margin-top: 15px; padding-left: 0; }
+    #app #shell-body .schedule .sc-bar { margin-bottom: 8px; }
+    #app #shell-body .schedule .sc-day { gap: 1px; min-height: 45px; padding: 3px 0; }
+    #app #shell-body .schedule .sc-marks, #app #shell-body .schedule .sc-day:not(:has(.sc-marks))::after { height: 9px; }
+    #app #shell-body .schedule .sc-weekdays { padding-block: 6px; }
+    #app #shell-body .schedule .sc-controls button { min-height: 37px; min-width: 37px; }
+    #app #shell-body .schedule h1 { font-size: 22px; }
+    #app #shell-body .schedule .sc-agenda .sc-arrange { min-height: 37px; }
+  }
+  @container schedule (max-width: 360px) {
+    #app #shell-body .schedule .sc-legend button { font-size: 12px; padding-inline: 4px; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app #shell-body .schedule .sc-agenda { animation: agenda-enter 120ms ease-out; }
+  @keyframes agenda-enter { from { opacity: .7; } to { opacity: 1; } }
+}
+
+@media screen {
+  @container schedule (min-width: 1050px) {
+    #app #shell-body .schedule .sc-agenda .sc-events .sc-record[data-kind=actions]:not(:has(.sc-delay)) {
+      grid-template-columns: minmax(0, 1fr) max-content 17px;
+      grid-template-areas: "kind kind arrow" "name name arrow" "subtitle meta arrow";
+    }
+    #app #shell-body .schedule .sc-agenda .sc-events .sc-record[data-kind=actions]:not(:has(.sc-delay)) :is(.sc-sub, .sc-extra) {
+      align-self: baseline;
+    }
+  }
+}
+
+@media screen and (min-width:761px) {
+  @container schedule (min-width:880px) and (max-width:950px) {
+    #app #shell-body .schedule .sc-marks[data-category=mixed] small { display: block; }
+  }
+}
+
+/* The full-width projector calendar has room for its existing day counts. */
+@media screen and (min-width: 961px) {
+  @container schedule (min-width: 740px) and (max-width: 775px) {
+    #app #shell-body .schedule .sc-marks small { display: block; white-space: nowrap; line-height: 12px; }
+  }
+}
+
+/* Pair the selected-day reading header with the calendar, without merging it into the month filters. */
+@media screen and (min-width: 761px) and (forced-colors: none) {
+  @container schedule (min-width: 776px) {
+    #app #shell-body .schedule .sc-header {
+      padding-bottom: 11px;
+    }
+    #app #shell-body .schedule .sc-legend {
+      gap: 2px;
+      padding: 2px;
+      border: 1px solid var(--sc-line);
+      border-radius: 9px;
+      background: #f6f8fb;
+    }
+    #app #shell-body .schedule .sc-legend button[aria-pressed=true] {
+      box-shadow: inset 0 0 0 1px #c2d4f9;
+    }
+    #app #shell-body .schedule .sc-agenda > .sc-bar {
+      gap: 2px 4px;
+      padding: 5px 7px;
+      margin-bottom: 8px;
+      border: 1px solid #d9e4f9;
+      border-radius: 8px;
+      background: #f2f6fe;
+    }
+    #app #shell-body .schedule .sc-agenda > .sc-bar h2 {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -.015em;
+    }
+    #app #shell-body .schedule .sc-agenda .sc-total {
+      padding: 1px 4px;
+      border: 1px solid #d9e4f9;
+      border-radius: 5px;
+      background: #fff;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    #app #shell-body .schedule .sc-agenda .sc-today {
+      padding: 1px 4px;
+      border-radius: 5px;
+      background: #e3edff;
+      font-weight: 600;
+    }
+  }
+}

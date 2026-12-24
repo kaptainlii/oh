@@ -1,0 +1,562 @@
+/* The page and the same history embedded in an employee drawer use one reading scale. */
+@media screen {
+  #app :is(#positions-root,.ps-history) {
+    --ps-ink: #1a2c44;
+    --ps-sub: #50617a;
+    --ps-rule: #d4dee9;
+    --ps-blue: #5469d4;
+    color: var(--ps-ink);
+    font: 400 14px/20px var(--desk-font,"PingFang SC",sans-serif);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  #app #positions-root { container: positions / inline-size; }
+  #app #positions-root [hidden] { display: none; }
+  #app #positions-root :is(h1,p,ul) { margin: 0; }
+  #app #positions-root h1 {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 600;
+    color: var(--ps-ink);
+    letter-spacing: normal;
+  }
+  #app #positions-root :is(button,input,select) { font: inherit; min-width: 0; }
+  #app #positions-root button {
+    appearance: none;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: var(--ps-blue);
+    text-align: left;
+  }
+  #app :is(#positions-root,.ps-history) :is(button,input,select,summary):focus-visible {
+    outline: 2px solid var(--ps-blue);
+    outline-offset: 3px;
+  }
+  #app #positions-root :is(.ps-toolbar,.ps-views,.ps-find,.ps-find label,.ps-arrange,.ps-pagination) {
+    display: flex;
+    align-items: center;
+  }
+  #app #positions-root .ps-toolbar {
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: 22px;
+    border-bottom: 1px solid var(--ps-rule);
+  }
+  #app #positions-root .ps-views { gap: 26px; }
+  #app #positions-root .ps-views button {
+    color: var(--ps-sub);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 12px 0 15px;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    margin-bottom: -1px;
+    white-space: nowrap;
+  }
+  #app #positions-root .ps-views button[aria-pressed=true] { color: var(--ps-blue); border-color: currentColor; }
+  #app #positions-root .ps-views button:hover { color: var(--ps-blue); }
+  #app #positions-root .ps-find {
+    gap: 10px;
+    margin-bottom: 12px;
+    width: min(540px,100%);
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  #app #positions-root .ps-find label {
+    flex: 1 1 230px;
+    position: relative;
+    min-width: 0;
+    color: var(--ps-sub);
+  }
+  #app #positions-root .ps-find svg { position: absolute; left: 11px; width: 17px; height: 17px; pointer-events: none; }
+  #app #positions-root .ps-find :is(input,select) {
+    height: 36px;
+    color: var(--ps-ink);
+    background-color: #fff;
+    padding: 7px 10px;
+    border: 1px solid #c4d0de;
+    border-radius: 6px;
+    max-width: 100%;
+  }
+  #app #positions-root .ps-find :is(input,select):hover { border-color: #92a3bb; }
+  #app #positions-root .ps-find input { padding-inline-start: 35px; width: 100%; }
+  #app #positions-root .ps-find input::placeholder { color: #62748b; opacity: 1; }
+  #app #positions-root .ps-find select {
+    min-width: 148px;
+    /* Leave a full line for the native selected label at the fixed control height. */
+    padding-block: 0;
+    padding-right: 24px;
+  }
+  #app #positions-root .ps-count {
+    color: var(--ps-sub);
+    margin: 20px 0 12px;
+    scroll-margin-top: calc(var(--bar,60px) + 18px);
+  }
+  #app #positions-root .ps-count:has(.ps-overview) { margin: 16px 0; }
+  #positions-root .ps-overview {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr)) minmax(320px,1.7fr);
+    align-items: center;
+    border: 1px solid var(--ps-rule);
+    border-radius: 12px;
+    padding: 17px 0;
+    background: linear-gradient(100deg,#f4f8ff,#fff 72%);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  #positions-root .ps-overview > span { padding-inline: clamp(16px,2cqi,34px); }
+  #positions-root .ps-overview > span + span { border-inline-start: 1px solid #dfe6f0; }
+  #positions-root .ps-stat {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2px 14px;
+  }
+  #positions-root .ps-stat-icon {
+    grid-row: 1/3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #e4eeff;
+    color: #245ac4;
+  }
+  #positions-root .ps-stat:nth-child(2) .ps-stat-icon { background: #ddf4ef; color: #087568; }
+  #positions-root .ps-stat:nth-child(3) .ps-stat-icon { background: #eceaff; color: #6053b9; }
+  #positions-root .ps-stat-icon svg { width: 22px; height: 22px; }
+  #positions-root .ps-stat b { margin-right: 6px; font-size: 27px; font-weight: 660; line-height: 1.1; color: var(--ps-ink); }
+  #positions-root .ps-distribution { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  #positions-root .ps-distribution [data-level] { --grade: #98a2b2; }
+  #positions-root .ps-distribution [data-level=high] { --grade: #e06454; }
+  #positions-root .ps-distribution [data-level=medium] { --grade: #eda83b; }
+  #positions-root .ps-distribution [data-level=low] { --grade: #31a28e; }
+  #positions-root .ps-legend, #positions-root .ps-legend span { display: flex; align-items: center; gap: 6px; }
+  #positions-root .ps-legend { flex-wrap: wrap; gap: 6px 16px; color: var(--ps-ink); }
+  #positions-root .ps-legend span::before { content: ""; width: 7px; height: 7px; background: var(--grade); border-radius: 50%; }
+  #positions-root .ps-bar { display: flex; flex: 1 0 100%; height: 7px; border-radius: 4px; gap: 3px; overflow: hidden; }
+  #positions-root .ps-bar i { background: var(--grade); }
+  #app #positions-root table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font: inherit;
+    color: var(--ps-ink);
+    text-align: left;
+  }
+  #app #positions-root :is(th,td) {
+    text-align: left;
+    padding: 16px 14px 16px 0;
+    border-bottom: 1px solid var(--ps-rule);
+    vertical-align: top;
+    font-weight: 400;
+  }
+  #app #positions-root thead th {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ps-sub);
+    padding-block: 10px;
+  }
+  #app #positions-root .ps-posts thead th:first-child { width: 22%; }
+  #app #positions-root .ps-posts thead th:nth-child(2) { width: 29%; }
+  #app #positions-root .ps-changes thead th:first-child { width: 17%; }
+  #app #positions-root .ps-changes thead th:nth-child(2) { width: 23%; }
+  #app #positions-root tr > :last-child { padding-inline-end: 0; }
+  #app #positions-root tr .ps-operation { width: 102px; text-align: end; }
+  #app #positions-root .ps-arrange {
+    margin-inline-start: auto;
+    gap: 6px;
+    min-height: 26px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  #app #positions-root .ps-arrange svg { width: 16px; height: 16px; }
+  #app #positions-root .ps-posts th strong { font-size: 15px; font-weight: 600; line-height: 24px; }
+  #app #positions-root .ps-place { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; }
+  #app #positions-root :is(.ps-place,small,.ps-muted,.ps-change time) {
+    color: var(--ps-sub);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  #app #positions-root ul { list-style: none; padding: 0; }
+  #app #positions-root .ps-factors { display: grid; gap: 4px; }
+  #app #positions-root .ps-factors li { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
+  #app #positions-root .ps-record {
+    min-height: 24px;
+    font-weight: 500;
+    max-width: 100%;
+  }
+  #app #positions-root .ps-people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(min(83px,100%),1fr));
+    gap: 12px 8px;
+  }
+  #app #positions-root .ps-people .ps-record, #app #positions-root .ps-changes .ps-record { color: var(--ps-ink); }
+  #app #positions-root :is(.ps-people,.ps-changes) small { display: block; margin-top: 2px; }
+  #app #positions-root .ps-change time { display: block; margin-top: 2px; }
+  #app #positions-root .ps-record:hover, #app #positions-root .ps-arrange:hover,
+  #app #positions-root :is(.ps-empty,.ps-pagination) button:enabled:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--ps-blue);
+  }
+  #app #positions-root .ps-record:hover small { text-decoration: none; }
+  #app #positions-root .ps-record:focus-visible { color: var(--ps-blue); }
+  #app :is(#positions-root,.ps-history) summary {
+    cursor: pointer;
+    color: var(--ps-blue);
+    padding-block: 8px;
+    width: fit-content;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  #app #positions-root .ps-rest { margin-top: 4px; }
+  #app #positions-root .ps-coverage {
+    min-width: 0;
+    margin-top: 6px;
+    border-top: 1px solid var(--ps-rule);
+  }
+  #app #positions-root .ps-coverage dl { margin: 0 0 8px; }
+  #app #positions-root .ps-coverage-metric {
+    display: grid;
+    grid-template-columns: minmax(96px, 1fr) minmax(0, 1.45fr);
+    gap: 8px;
+    padding-block: 3px;
+  }
+  #app #positions-root .ps-coverage-metric dt { color: var(--ps-sub); }
+  #app #positions-root .ps-coverage-metric dd { margin: 0; min-width: 0; }
+  #app #positions-root .ps-coverage-metric .ps-record { overflow-wrap: anywhere; }
+  /* Job, matched factors and staff share a row. Keep record names aligned
+     vertically across jobs even when a roster has fewer staff. */
+  #app #positions-root #ps-results .ps-posts {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--ps-rule);
+    border-radius: 11px;
+  }
+  #positions-root .ps-post-label { display: flex; align-items: center; gap: 12px; }
+  #positions-root .ps-post-label > div { min-width: 0; }
+  #app #positions-root #ps-results .ps-post-label strong { color: var(--ps-ink); font-size: 16px; font-weight: 640; }
+  #positions-root .ps-symbol {
+    display: grid; place-items: center; flex: none;
+    width: 38px; height: 38px; border-radius: 10px;
+    background: #eff4fd; color: #385d9c;
+  }
+  #positions-root .ps-symbol svg { width: 23px; height: 23px; }
+  #app #positions-root #ps-results .ps-place { align-items: center; gap: 2px 6px; }
+  #app #positions-root #ps-results .ps-place span {
+    border: 0; padding: 0; line-height: 20px; white-space: nowrap; font-size: 12px; font-weight: 450;
+  }
+  #positions-root .ps-place span::before { content: "·"; margin-right: 6px; }
+  #app #positions-root .ps-posts .ps-factors { gap: 6px; }
+  #app #positions-root .ps-posts .ps-factors li { align-items: center; gap: 2px 9px; }
+  #app #positions-root .ps-factors li .ps-level {
+    order: -1; min-width: 25px; text-align: center; font-size: 12px; font-weight: 570; line-height: 21px;
+  }
+  #app #positions-root .ps-factors small { font-size: 12px; color: #697589; }
+  #app #positions-root .ps-factors button.ps-record { color: var(--ps-ink); font-weight: 540; }
+  #app #positions-root .ps-factors button.ps-record:is(:hover,:focus-visible) { color: var(--ps-blue); }
+  #app #positions-root #ps-results .ps-people .ps-record {
+    padding: 3px 6px; margin: 0 0 0 -6px; border-radius: 6px; line-height: 20px;
+  }
+  #app #positions-root #ps-results .ps-people .ps-record > span {
+    font-size: 14px; font-weight: 560; text-decoration: none;
+  }
+  #app #positions-root #ps-results .ps-people small { font-size: 12px; color: #68768b; margin-top: 1px; line-height: 17px; }
+  #app #positions-root #ps-results .ps-people button:is(:hover,:focus-visible) {
+    background: #eaf1ff; color: var(--ps-blue); text-decoration: none;
+  }
+  #app #positions-root #ps-results .ps-hit .ps-record {
+    background: #eaf1ff; color: #1e51b3; box-shadow: 0 0 0 2px #eaf1ff;
+  }
+  #app #positions-root #ps-results .ps-arrange {
+    padding: 6px 10px; justify-content: center; border: 1px solid #cddcf6;
+    background: #f5f9ff; border-radius: 7px; font-size: 13px; font-weight: 550;
+  }
+  #app #positions-root #ps-results .ps-arrange:hover { background: #e6efff; border-color: #a6c1f5; text-decoration: none; }
+  #app #positions-root .ps-posts .ps-coverage { border: 0; margin-top: 3px; }
+  #app #positions-root .ps-posts .ps-coverage > summary {
+    display: flex; align-items: center; gap: 5px; padding: 3px 0; min-height: 26px;
+    font-size: 12px; font-weight: 520; list-style: none;
+  }
+  #positions-root .ps-coverage > summary::-webkit-details-marker { display: none; }
+  #positions-root .ps-coverage > summary svg { width: 15px; height: 15px; }
+  #positions-root .ps-coverage[open] > summary svg:last-child { transform: rotate(180deg); }
+  #positions-root .ps-coverage > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #positions-root [data-coverage-content] {
+    background: #f6f9fd; border: 1px solid #dfe8f4; padding: 8px 14px 12px;
+    border-radius: 9px; margin-block: 6px; font-size: 13px;
+  }
+  #app #positions-root .ps-coverage .ps-coverage-metric {
+    grid-template-columns: minmax(105px,1fr) minmax(0,2fr);
+    align-items: baseline; padding: 7px 0; border-bottom: 1px solid #e2e9f3;
+  }
+  #app #positions-root .ps-coverage-metric dd { display: flex; gap: 5px 14px; align-items: baseline; flex-wrap: wrap; font-weight: 620; }
+  #positions-root .ps-coverage-metric dd ul { flex: 1 1 130px; min-width: 0; }
+  #positions-root .ps-coverage-metric[data-coverage-metric=overdue]:has(ul) dd { color: #bc3927; }
+  #app #positions-root .ps-empty { border-top: 1px solid var(--ps-rule); text-align: center; padding: 52px 0; color: var(--ps-sub); }
+  #app #positions-root .ps-empty button { margin-left: 12px; min-height: 36px; }
+  #app #positions-root .ps-pagination { gap: 18px; justify-content: flex-end; margin-top: 14px; color: var(--ps-sub); }
+  #app #positions-root .ps-pagination button { min-height: 36px; }
+  #app :is(#positions-root,.ps-history) .ps-snapshot small {
+    display: block;
+    margin-top: 3px;
+    color: var(--ps-sub);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  #app :is(#positions-root,.ps-history) .ps-note { color: var(--ps-sub); font-size: 13px; line-height: 20px; margin: 16px 0 0; }
+  #app .ps-history h2 { margin: 0 0 12px; font-size: 16px; line-height: 24px; font-weight: 600; }
+  #app .ps-history ol { padding: 0; margin: 0; list-style: none; }
+  #app .ps-history li + li, #app .ps-history details { border-top: 1px solid var(--ps-rule); margin-top: 16px; padding-top: 12px; }
+  #app .ps-history .ps-event { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+  #app .ps-history .ps-event strong { font-weight: 550; }
+  #app .ps-history .ps-event time { color: var(--ps-sub); font-size: 13px; }
+  #app .ps-history .ps-side { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 8px; margin-top: 9px; }
+  #app .ps-history .ps-side > span { color: var(--ps-sub); font-size: 13px; }
+  #app .ps-history details[open] summary { margin-bottom: 8px; }
+
+  @container positions (min-width: 861px) {
+    #positions-root .ps-posts { --post-width: 19cqi; --risk-width: 23cqi; }
+    #app #positions-root #ps-results .ps-posts thead th:first-child { width: var(--post-width); border-start-start-radius: 10px; }
+    #app #positions-root #ps-results .ps-posts thead th:nth-child(2) { width: var(--risk-width); }
+    #app #positions-root #ps-results .ps-posts thead th:last-child { border-start-end-radius: 10px; }
+    #app #positions-root #ps-results .ps-posts tr .ps-operation { width: 134px; text-align: center; }
+    #app #positions-root #ps-results .ps-posts tr .ps-arrange { margin-inline: auto; }
+    #app #positions-root #ps-results .ps-posts thead th {
+      padding: 10px 16px; background: #f5f7fa; font-weight: 580; font-size: 13px;
+    }
+    #app #positions-root #ps-results .ps-posts tbody :is(th,td) {
+      padding: 12px 16px; vertical-align: middle; background: transparent;
+    }
+    #app #positions-root #ps-results .ps-posts tbody tr:last-child > * { border-bottom: none; }
+    #app #positions-root #ps-results .ps-posts tbody tr:is(:hover,:focus-within) { background: #f9fbff; }
+    #app #positions-root #ps-results .ps-posts tr:has(details[open]) > * { vertical-align: top; }
+    #app #positions-root #ps-results .ps-staff .ps-people {
+      grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px;
+    }
+    /* Keep the disclosure in its owner cell for focus and keyboard navigation.
+       The open report spans the table, inset by its border and cell padding. */
+    #positions-root .ps-posts [data-coverage-content] {
+      width: calc(100cqi - 34px);
+      margin: 10px 0 3px calc(0px - var(--post-width) - var(--risk-width));
+      padding: 14px 16px 11px;
+    }
+    #app #positions-root .ps-coverage dl { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); }
+    #app #positions-root .ps-coverage .ps-coverage-metric {
+      display: block; padding: 0 12px 10px; min-width: 0;
+    }
+    #app #positions-root .ps-coverage-metric:first-child { padding-left: 0; }
+    #app #positions-root .ps-coverage-metric dd { margin-top: 4px; font-size: 16px; line-height: 23px; }
+    #app #positions-root .ps-coverage-metric dd ul { flex: 1 0 100%; font-size: 12px; line-height: 18px; }
+    #app #positions-root .ps-coverage-metric:is([data-coverage-metric=pending],[data-coverage-metric=hazards]) {
+      grid-column: span 3; padding: 10px 12px 10px 0; display: flex; align-items: baseline;
+    }
+    #app #positions-root .ps-coverage-metric:nth-last-child(-n+2) dt { flex: none; }
+    #app #positions-root .ps-coverage-metric:nth-last-child(-n+2) dd { flex: 1; margin: 0; font-size: 14px; }
+    #app #positions-root .ps-coverage-metric:nth-last-child(-n+2) dd ul {
+      display: flex; flex: 1 1 140px; flex-wrap: wrap; gap: 0 14px;
+    }
+    #app #positions-root .ps-coverage .ps-muted { font-size: 12px; }
+  }
+  @container positions (min-width: 861px) and (max-width: 1119px) {
+    #positions-root .ps-posts { --post-width: 17cqi; --risk-width: 22cqi; }
+    #app #positions-root #ps-results .ps-posts tr .ps-operation { width: 118px; padding-inline: 7px; }
+    #app #positions-root #ps-results .ps-posts tr .ps-risk,
+    #app #positions-root #ps-results .ps-posts thead th:nth-child(2) { padding-inline: 8px; }
+    #app #positions-root #ps-results .ps-place { align-items: flex-start; }
+  }
+  @container positions (min-width: 1120px) {
+    #app #positions-root #ps-results .ps-staff .ps-people {
+      column-gap: 12px;
+    }
+    #app #positions-root #ps-results .ps-staff .ps-people:has(li:nth-child(6)) {
+      grid-template-columns: repeat(6,minmax(0,1fr));
+    }
+  }
+  @container positions (max-width: 1119px) {
+    #positions-root .ps-symbol { display: none; }
+    #positions-root .ps-post-label .ps-place { flex-direction: column; }
+    #positions-root .ps-post-label .ps-place span::before { content: none; margin: 0; }
+  }
+  @container positions (max-width: 860px) {
+    #app #positions-root .ps-toolbar { flex-direction: column; align-items: stretch; border-bottom: 0; }
+    #app #positions-root .ps-views { width: 100%; border-bottom: 1px solid var(--ps-rule); }
+    #app #positions-root .ps-find { margin: 0; width: 100%; }
+    #app #positions-root .ps-posts thead th:first-child { width: 20%; }
+    #app #positions-root tr .ps-operation { width: 86px; }
+    #app #positions-root .ps-factors li { display: grid; gap: 0; }
+    #app #positions-root .ps-factors { gap: 10px; }
+    #app #positions-root .ps-place { flex-direction: column; }
+    #positions-root .ps-overview { grid-template-columns: repeat(3,1fr); gap: 13px 0; padding: 13px 0; }
+    #positions-root .ps-overview .ps-distribution { grid-column: 1/-1; border: 0; gap: 6px; }
+    #positions-root .ps-symbol { display: grid; }
+    #app #positions-root .ps-people { grid-template-columns: repeat(auto-fill,minmax(min(76px,100%),1fr)); }
+  }
+  @container positions (max-width: 860px) {
+    #app #positions-root #ps-results .ps-posts { border: 0; }
+    #app #positions-root #ps-results .ps-posts tbody tr {
+      border: 1px solid var(--ps-rule); border-radius: 11px; padding: 14px;
+      gap: 12px; margin-bottom: 12px;
+    }
+    #app #positions-root #ps-results .ps-posts tbody :is(th,td) { padding: 0; border: 0; background: transparent; }
+    #app #positions-root #ps-results .ps-posts tbody .ps-operation { width: auto; }
+    #app #positions-root #ps-results .ps-posts .ps-place { flex-direction: row; }
+    #app #positions-root #ps-results .ps-posts .ps-place span::before { content: "·"; }
+    #app #positions-root #ps-results .ps-posts .ps-staff { display: block; border-top: 1px solid var(--ps-rule); padding-top: 10px; }
+    #app #positions-root #ps-results .ps-staff .ps-people { grid-template-columns: repeat(auto-fill,minmax(86px,1fr)); gap: 6px 10px; }
+    #app #positions-root #ps-results .ps-posts .ps-coverage > summary { min-height: 42px; font-size: 13px; }
+    #app #positions-root #ps-results .ps-posts .ps-factors li { display: flex; }
+    #app #positions-root #ps-results .ps-staff::before { display: block; margin-bottom: 5px; }
+    #app #positions-root h1 { font-size: 27px; line-height: 36px; }
+    #app #positions-root .ps-toolbar { margin-top: 12px; }
+    #app #positions-root .ps-find :is(input,select) { min-height: 42px; font-size: 16px; }
+    #app #positions-root .ps-find label { flex-basis: 250px; }
+    #app #positions-root .ps-count { font-size: 13px; margin: 14px 0; }
+    #app #positions-root :is(table,tbody) { display: block; }
+    #app #positions-root thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    #app #positions-root tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      gap: 14px;
+      border-top: 1px solid var(--ps-rule);
+      padding-block: 18px;
+    }
+    #app #positions-root tbody :is(th,td) { padding: 0; border: 0; }
+    #app #positions-root tbody .ps-operation { grid-column: 2; grid-row: 1; align-self: center; }
+    #app #positions-root .ps-arrange { min-height: 40px; }
+    #app #positions-root .ps-place { flex-direction: row; }
+    #app #positions-root .ps-posts th strong { font-size: 17px; }
+    #app #positions-root td[data-label] { grid-column: 1/-1; display: grid; grid-template-columns: 66px minmax(0,1fr); gap: 4px 10px; }
+    #app #positions-root td[data-label]::before { content: attr(data-label); color: var(--ps-sub); line-height: 24px; }
+    #app #positions-root :is(.ps-rest,.ps-coverage) { grid-column: 2; }
+    #app #positions-root .ps-coverage > summary { min-height: 40px; }
+    #app #positions-root .ps-factors { gap: 4px; }
+    #app #positions-root .ps-factors li { display: flex; gap: 0 10px; }
+    #app #positions-root .ps-factors .ps-record { min-height: 32px; }
+    #app #positions-root .ps-change { text-align: right; }
+    #app #positions-root .ps-changes tbody tr { grid-template-columns: minmax(0,1fr) minmax(0,56%); }
+    #app #positions-root .ps-changes .ps-change { padding-right: 0; }
+    #app #positions-root .ps-note { padding-top: 14px; margin-top: 0; border-top: 1px solid var(--ps-rule); }
+  }
+  @container positions (max-width: 520px) {
+    #positions-root .ps-stat-icon { display: none; }
+    #positions-root .ps-stat { grid-template-columns: 1fr; text-align: center; }
+    #positions-root .ps-stat b { font-size: 23px; }
+    #positions-root .ps-overview > span { padding-inline: 8px; font-size: 12px; }
+    #positions-root .ps-overview .ps-distribution { padding-inline: 14px; }
+    #positions-root .ps-legend { gap: 8px; }
+    #app #positions-root .ps-find select { width: 100%; }
+    #app #positions-root #ps-results .ps-posts .ps-risk { display: block; }
+    #app #positions-root #ps-results .ps-risk::before { display: none; }
+    #app #positions-root #ps-results .ps-coverage-metric { grid-template-columns: minmax(0,1fr) auto; }
+    #app #positions-root #ps-results .ps-coverage-metric dd { display: contents; }
+    #app #positions-root #ps-results .ps-coverage-metric ul { grid-column: 1/-1; }
+  }
+  @container positions (max-width: 355px) {
+    #positions-root .ps-symbol { display: none; }
+  }
+  @media (max-height: 830px) {
+    @container positions (min-width: 861px) {
+      #app #positions-root .ps-count:has(.ps-overview) { margin-block: 10px; }
+      #app #positions-root .ps-overview { padding-block: 10px; }
+      #app #positions-root #ps-results .ps-posts tbody :is(th,td) { padding-block: 6px; }
+      #app #positions-root #ps-results .ps-posts thead th { padding-block: 7px; }
+      #app #positions-root #ps-results .ps-posts .ps-coverage { margin-top: 0; }
+    }
+  }
+  @container positions (max-width: 412px) {
+    #app #positions-root .ps-find select { width: 100%; }
+    #app #positions-root .ps-people { gap: 10px 6px; }
+    #app #positions-root td[data-label] { grid-template-columns: 60px minmax(0,1fr); gap: 4px 8px; }
+  }
+}
+/* Make the dossier link recognizable before hover without styling its employee ID as a link. */
+@media screen and (min-width: 761px) {
+  #app #positions-root .ps-posts .ps-people .ps-record > span {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ps-sub) 58%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+  }
+  #app #positions-root .ps-posts .ps-people .ps-record:hover { text-decoration: none; }
+  #app #positions-root .ps-posts .ps-people .ps-record:is(:hover,:focus-visible) > span {
+    text-decoration-color: var(--ps-blue);
+  }
+}
+/* Keep row actions above the fixed bottom dock when the table collapses. */
+@media screen and (max-width: 760px) {
+  #app #positions-root .ps-posts :is(.ps-record,.ps-rest > summary,.ps-coverage > summary) {
+    scroll-margin-block-end: calc(82px + env(safe-area-inset-bottom));
+  }
+}
+@media print {
+  #positions-root, .ps-history { display: none !important; }
+}
+@media screen and (forced-colors: active) {
+  #app #positions-root .ps-views button[aria-pressed=true] {
+    border-color: Highlight;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .20em;
+  }
+  #app #positions-root :is(.ps-record,.ps-arrange) { color: LinkText; }
+}
+
+@media screen and (min-width: 961px) {
+  @container positions (min-width: 860px) {
+    #app #positions-root .ps-posts tbody th[scope=row] > strong {
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 620;
+    }
+  }
+}
+
+/* Keep each desktop roster entry readable as one name/code pair within its job. */
+@media screen and (min-width: 961px) {
+  @container positions (min-width: 860px) and (max-width: 1039px) {
+    #app #positions-root .ps-posts tbody .ps-staff .ps-people {
+      grid-template-columns: repeat(auto-fit,minmax(min(108px,100%),1fr));
+      gap: 8px 12px;
+    }
+  }
+  @container positions (min-width: 860px) {
+    #app #positions-root .ps-posts .ps-people .ps-record {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 2px;
+      margin-inline-start: -2px;
+    }
+    #app #positions-root .ps-posts .ps-people .ps-record > span {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 21px;
+    }
+    #app #positions-root .ps-posts .ps-people .ps-record > small {
+      margin-top: 1px;
+      line-height: 17px;
+    }
+    #app #positions-root .ps-posts .ps-place > span {
+      width: fit-content;
+      padding: 0 6px;
+      border: 1px solid var(--ps-rule);
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 19px;
+      white-space: nowrap;
+    }
+    @media (forced-colors: none) {
+      #app #positions-root .ps-posts .ps-people .ps-record:hover {
+        background: var(--hover);
+      }
+    }
+  }
+}

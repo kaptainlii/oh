@@ -1,0 +1,379 @@
+/* Each ledger keeps its own column widths as searches and pages change. */
+@media screen {
+  .ledger[data-table], #record-drawer .document {
+    --ink: #213449;
+    --text: #213449;
+    --sub: #51667c;
+    --hint: #62758a;
+    --line: #e2e8ef;
+    --registry-blue: var(--accent, #5469d4);
+    --link: var(--registry-blue);
+    --focus: var(--registry-blue);
+    --registry-hover: #f6f9fc;
+    --registry-selection: #edf5ff;
+    color: var(--text);
+    background-color: #fff;
+    font-size: 14px;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .ledger[data-table] .table-tools { gap: 8px; }
+  .ledger[data-table] .table-tools :is(input, select) {
+    color: var(--ink);
+    border-color: #c9d4e0;
+    border-radius: 5px;
+    box-shadow: none;
+  }
+  .ledger[data-table] .ledger-search input::placeholder { color: var(--hint); opacity: 1; }
+  .ledger[data-table] .ledger-search svg { color: var(--hint); width: 16px; }
+  .ledger[data-table] .table-tools :is(input, select):hover { border-color: #879db5; }
+  .ledger[data-table] .ledger-filter select:has(option:checked:not([value=""])) {
+    color: var(--link);
+    background-color: #f7fbff;
+    border-color: #91bce9;
+    font-weight: 500;
+  }
+  .ledger[data-table] .table-tools :is(input, select):focus {
+    border-color: var(--registry-blue);
+    outline: 2px solid #0064cf26;
+    outline-offset: 1px;
+  }
+  .ledger[data-table] .ledger-search:focus-within svg { color: var(--registry-blue); }
+  .ledger[data-table] .ledger-filters .btn {
+    background: transparent;
+    color: var(--link);
+    box-shadow: none;
+    padding-inline: 8px;
+  }
+  .ledger[data-table] .ledger-filters .btn:enabled:hover { background: var(--registry-hover); }
+
+  @container (min-width: 721px) {
+    .ledger[data-table] .table-tools { gap: 10px; padding-bottom: 20px; }
+    .ledger[data-table] .table-tools :is(input, select, .btn) { height: 38px; }
+    .ledger[data-table] .ledger-filters { gap: 10px; }
+    .ledger[data-table] .ledger-scroll table { table-layout: fixed; }
+    .ledger[data-table] .ledger-scroll tr > :is(th, td) {
+      padding-inline: clamp(7px, 1.2cqi, 16px);
+      line-height: 1.55;
+    }
+    .ledger[data-table] .ledger-scroll tbody tr:has(.text-action) td:last-child { padding-right: 28px; }
+    .ledger[data-table] .ledger-scroll th {
+      background: #fff;
+      color: var(--sub);
+      border-block-color: var(--line) #d0dbe6;
+      height: 44px;
+      font-size: 13px;
+    }
+    .ledger[data-table] .ledger-sort {
+      width: 100%;
+      min-height: 42px;
+      font-size: 13px;
+      font-weight: 560;
+      gap: 5px;
+    }
+    .ledger[data-table] .ledger-sort:focus-visible { outline-offset: -1px; }
+    .ledger[data-table] th[aria-sort] .ledger-sort,
+    .ledger[data-table] th .ledger-sort:is(:hover, :focus-visible) { color: var(--registry-blue); }
+    .ledger[data-table] th[aria-sort] .ledger-sort svg { stroke-width: 1.8; }
+    .ledger[data-table] .ledger-scroll td { height: 54px; padding-block: 10px; }
+    .ledger[data-table=employees] th:first-child { width: 19%; }
+    .ledger[data-table=employees] th:nth-child(2) { width: 20%; }
+    .ledger[data-table=hazards] th:first-child { width: 24%; }
+    .ledger[data-table=hazards] th:nth-child(2) { width: 17%; }
+    .ledger[data-table=actions] th:first-child { width: 36%; }
+    .ledger[data-table=actions] th:nth-child(3) { width: 18%; }
+    .ledger[data-table=audit] th:first-child { width: 26%; }
+    .ledger[data-table=audit] th:nth-child(3) { width: 26%; }
+    .ledger[data-table=exams] th:nth-child(3) { width: 15%; }
+    .ledger[data-table=exams] th:nth-child(5) { width: 19%; }
+    .ledger[data-table=exams] .ledger-scroll th:last-child { width: 18%; }
+    .ledger[data-table=exams] .ledger-scroll td { padding-block: 10px; }
+  }
+
+  .ledger[data-table] .ledger-name .text-action { font-weight: 560; color: var(--ink); }
+  .ledger[data-table] .ledger-name small { font-size: 13px; font-variant-numeric: tabular-nums; }
+  @container (min-width: 1020px) {
+    .ledger[data-table] .ledger-scroll td, .ledger[data-table] .ledger-name .text-action { font-size: 15px; }
+    .ledger[data-table] .ledger-scroll td { height: 56px; }
+  }
+  .ledger[data-table=employees] .ledger-scroll tbody td:nth-child(2) { color: var(--sub); }
+  .ledger[data-table] .ledger-scroll tr:has(.text-action)::after { color: #90a1b4; }
+  .ledger[data-table] .ledger-scroll tbody tr:has(.text-action):is(:hover, :focus-within) {
+    background-color: var(--registry-hover);
+  }
+  .ledger[data-table] .ledger-scroll tbody tr:is(:hover, :focus-within, [data-open]) .text-action,
+  .ledger[data-table] .ledger-scroll tbody tr:has(.text-action):is(:hover, :focus-within, [data-open])::after {
+    color: var(--link);
+  }
+  .ledger[data-table] .ledger-scroll tbody tr:has(.text-action)[data-open] {
+    background-color: var(--registry-selection);
+    box-shadow: inset 2px 0 var(--registry-blue);
+  }
+
+  /* The status text remains meaningful without colour. Reserve strong text
+     contrast for restrictions, high risks, pending work and overdue dates. */
+  .ledger[data-table] .ledger-scroll .pill[data-tone] {
+    --status-mark: #93a4b6;
+    gap: 7px;
+    padding: 0;
+    color: var(--sub);
+    background: transparent;
+    border-radius: 0;
+    font-weight: 450;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .ledger[data-table] .pill[data-tone]::before {
+    flex: 0 0 6px;
+    height: 6px;
+    background: var(--status-mark);
+  }
+  .ledger[data-table] .ledger-scroll .pill[data-tone=closed] { --status-mark: #087764; color: var(--text); }
+  .ledger[data-table] .ledger-scroll .pill[data-tone=open] { --status-mark: #b67820; color: var(--text); }
+  .ledger[data-table] .ledger-scroll .pill[data-tone=progress] { --status-mark: var(--registry-blue); color: var(--text); }
+  .ledger[data-table] .ledger-scroll :is(.pill[data-tone=late], .late) {
+    --status-mark: #b63d20;
+    color: #b63d20;
+    font-weight: 570;
+  }
+  .ledger[data-table] .pager { flex-wrap: wrap; color: var(--sub); padding-block: 18px; }
+  .ledger[data-table] .pager .btn { font-size: 14px; box-shadow: none; border-radius: 5px; }
+  .ledger[data-table] .pager .btn:enabled { color: var(--link); }
+  .ledger[data-table] .empty { color: var(--sub); line-height: 1.65; }
+
+  @container (max-width: 720px) {
+    .ledger[data-table] .table-tools :is(input, select), .ledger[data-table] .pager .btn {
+      min-height: 42px;
+    }
+    .ledger[data-table] .ledger-scroll tbody tr:has(.text-action) {
+      padding-block: 15px;
+      row-gap: 5px;
+    }
+    .ledger[data-table] .ledger-scroll tbody tr:has(.text-action)[data-open] {
+      box-shadow: -2px 0 var(--registry-blue);
+    }
+    .ledger[data-table] .ledger-scroll .ledger-name .text-action { line-height: 1.5; }
+    .ledger[data-table=employees] .ledger-scroll tbody td:nth-child(5),
+    .ledger[data-table=hazards] .ledger-scroll tbody td:nth-child(5) { justify-self: end; }
+    .ledger[data-table=audit] .ledger-scroll tbody td:first-child { font-size: 14px; }
+    .ledger[data-table=audit] .ledger-filters .ledger-order { grid-column: 1; }
+  }
+
+  /* Keep the record identity and operations together. Long titles and
+     translated values may wrap without reducing the available action area. */
+  #record-drawer .document {
+    padding-bottom: calc(26px + env(safe-area-inset-bottom));
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+  }
+  #record-drawer .document .hero {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  #record-drawer .document .hero > div:first-child { gap: 4px; min-width: 0; max-width: 100%; }
+  #record-drawer .document .hero h1 { font-weight: 640; line-height: 1.35; letter-spacing: 0; }
+  #record-drawer .document .hero .caption { color: var(--sub); }
+  #record-drawer .document .doc-tools { gap: 8px; }
+  #record-drawer .document .doc-tools:not(:has([data-a]:not([data-a=back]))) { display: none; }
+  #record-drawer .document .doc-tools .btn { min-height: 38px; padding-inline: 12px; font-size: 14px; border-radius: 5px; box-shadow: none; }
+  #record-drawer .document .doc-tools .btn.primary { background: var(--link); border-color: var(--link); }
+  #record-drawer .document .doc-tools .btn.primary:enabled:hover { background: #0054ad; border-color: #0054ad; }
+  #record-drawer .document .document-sections section { padding-block: 22px; background-color: #fff; }
+  #record-drawer .document .document-sections h2 {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 13px;
+  }
+  #record-drawer .document .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+  #record-drawer .document .facts dt { color: var(--sub); line-height: 1.5; }
+  #record-drawer .document .facts dd { margin-top: 3px; line-height: 1.55; font-size: 15px; }
+  #record-drawer .document .document-sections .empty { padding: 0; font-size: 14px; }
+  #record-drawer .document .user-detail { line-height: 1.75; }
+
+  /* Pair the model link with its heading; the full location note gets its own line. */
+  .document .scene-check {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 12px;
+  }
+  #app .document .document-sections .scene-check h2 { margin-bottom: 0; }
+  .document .scene-check .user-detail { order: 1; flex-basis: 100%; }
+  .document .scene-check .btn {
+    min-height: 38px; padding-inline: 10px; color: var(--link);
+    border-color: #bdcff7; box-shadow: none;
+  }
+  .document .scene-check .btn:is(:hover, :focus-visible) { background: var(--picked); border-color: var(--link); }
+  #record-drawer .document .linked-list { margin: 6px 0 -6px; }
+  #record-drawer .document .linked-list li { padding: 0; gap: 12px; align-items: center; }
+  #record-drawer .document .linked-list li .caption {
+    flex-shrink: 0;
+    max-width: 42%;
+    text-align: right;
+  }
+  #record-drawer .document .linked-list .text-action {
+    flex: 1;
+    min-height: 46px;
+    padding: 10px 6px;
+    margin-left: -6px;
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+  #record-drawer .document .linked-list .text-action:is(:hover, :focus-visible) {
+    background: var(--registry-hover);
+    text-decoration: underline;
+  }
+  #record-drawer .document .record-audit {
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #record-drawer .document .record-audit summary { font-weight: 550; padding: 14px 0; }
+  #record-drawer .document .record-audit summary:hover { color: var(--link); }
+  #record-drawer .document .record-audit-body { padding-inline: 0; }
+}
+
+@media screen and (max-width: 520px), screen and (pointer: coarse) {
+  .document .scene-check .btn,
+  #record-drawer .document .doc-tools .btn,
+  #record-drawer .document .linked-list .text-action { min-height: 44px; }
+}
+@media screen and (max-width: 385px) {
+  #record-drawer .document .hero { align-items: flex-start; flex-direction: column; }
+}
+@media screen and (forced-colors: active) {
+  .ledger[data-table] .ledger-scroll tr[data-open] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ledger[data-table] .table-tools :is(input, select):focus { outline-color: Highlight; }
+}
+
+/* Employee schedules and the three recorded stages of an examination. */
+@media screen {
+  .ledger .ledger-next, .ledger .ledger-receipt {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 9px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger .ledger-next .next-label { display: none; }
+  .ledger .ledger-next time { color: var(--text); }
+  .ledger .ledger-next .next-note { color: var(--sub); font-size: 13px; }
+  .ledger .ledger-next[data-check=soon] .next-note { color: var(--text); font-weight: 550; }
+  .ledger .ledger-next[data-check=overdue] .next-note { color: #b63d20; font-weight: 550; }
+  .ledger .ledger-next[data-check=inactive] .next-note { color: var(--hint); }
+  .ledger .ledger-receipt { color: var(--text); font-size: 13px; }
+  .ledger .receipt-track { display: inline-flex; gap: 9px; align-items: center; }
+  .ledger .receipt-track i {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid #a3b6c3;
+    color: #a3b6c3;
+  }
+  .ledger .receipt-track i + i::before {
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 9px;
+    left: -10px;
+    top: 3px;
+    background: #bbcbd6;
+  }
+  .ledger .receipt-track i[data-stage=done] { background: #087764; border-color: #087764; }
+  .ledger .receipt-track i[data-stage=done]::before { background: #087764; }
+  .ledger .receipt-track i[data-stage=next] { border-color: var(--registry-blue); }
+  .ledger .receipt-track i[data-stage=next]::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    border-radius: 50%;
+    background: var(--registry-blue);
+  }
+
+  @container (min-width: 721px) {
+    .ledger .ledger-receipt { font-size: 14px; }
+    .ledger[data-table=employees] .ledger-scroll th:first-child { width: 14%; }
+    .ledger[data-table=employees] .ledger-scroll th:nth-child(2) { width: 15%; }
+    .ledger[data-table=employees] .ledger-scroll th:nth-child(3) { width: 17%; }
+    .ledger[data-table=employees] .ledger-scroll th:nth-child(4) { width: 15%; }
+    .ledger[data-table=employees] .ledger-scroll th:nth-child(5) { width: 14%; }
+    .ledger[data-table=employees] .ledger-scroll th:last-child { width: 25%; }
+    .ledger[data-table=exams] .ledger-scroll th:first-child { width: 14%; }
+    .ledger[data-table=exams] .ledger-scroll th:nth-child(2) { width: 16%; }
+    .ledger[data-table=exams] .ledger-scroll th:nth-child(3) { width: 14%; }
+    .ledger[data-table=exams] .ledger-scroll th:nth-child(4) { width: 14%; }
+    .ledger[data-table=exams] .ledger-scroll th:nth-child(5) { width: 17%; }
+    .ledger[data-table=exams] .ledger-scroll th:last-child { width: 25%; }
+  }
+  @container (max-width: 720px) {
+    .ledger[data-table=employees] .ledger-scroll tbody tr {
+      grid-template-areas: "title code flag" "department job job" "schedule schedule schedule";
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
+    .ledger[data-table=employees] .ledger-scroll tbody td:nth-child(6) { grid-area: schedule; }
+    .ledger[data-table=employees] .ledger-next .next-label { display: inline; color: var(--sub); }
+    .ledger[data-table=employees] .ledger-next { gap: 2px 8px; }
+    .ledger[data-table=employees] .ledger-next time + .next-note { margin-left: auto; }
+    .ledger[data-table=exams] .ledger-scroll tbody tr {
+      grid-template-columns: 88px minmax(0, 1fr) auto;
+    }
+    .ledger[data-table=exams] .ledger-scroll tbody td:is(:nth-child(4), :nth-child(6)) { justify-self: end; }
+    .ledger[data-table=exams] .ledger-receipt { gap: 6px; }
+  }
+  @container (max-width: 325px) {
+    .ledger[data-table=exams] .ledger-scroll tbody tr {
+      grid-template-areas: "title title job" "code department department" "flag flag flag" "receipt receipt receipt";
+    }
+    .ledger[data-table=exams] .ledger-scroll tbody td:nth-child(6) { justify-self: start; }
+  }
+}
+
+@media screen and (min-width: 961px) {
+  /* Read hazard context as a compact definition list, reserving space for guidance. */
+  #app #record-drawer[data-kind=hazards] > .document > .document-sections > section:first-child .facts {
+    row-gap: 10px;
+  }
+  #app #record-drawer[data-kind=hazards] > .document > .document-sections > section:first-child .facts > div {
+    display: grid;
+    grid-template-columns: minmax(4ch,max-content) minmax(0,1fr);
+    align-items: baseline;
+    column-gap: 8px;
+  }
+  #app #record-drawer[data-kind=hazards] > .document > .document-sections > section:first-child .facts dd {
+    margin: 0;
+  }
+}
+
+/* A long measures entry should not push the adjacent model reference down. */
+@media screen and (min-width: 961px) {
+  #app #main #shell-body > .document > .document-sections > .scene-check {
+    align-self: start;
+  }
+}
+
+/* Keep the model location and its limitation readable as one field reference. */
+@media screen and (min-width: 961px) {
+  #app #record-drawer[data-kind=hazards] > .document > .document-sections > .scene-check {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-block: 10px;
+    padding: 12px 14px;
+    gap: 8px 12px;
+  }
+  #app #record-drawer[data-kind=hazards] > .document > .document-sections > .scene-check > .user-detail {
+    margin: 0;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  @media (forced-colors: none) {
+    #app #record-drawer[data-kind=hazards] > .document > .document-sections > .scene-check {
+      background: var(--registry-hover);
+    }
+  }
+}

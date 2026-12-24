@@ -1,0 +1,1546 @@
+/* Shared workspace tokens, navigation, inbox and task reader. */
+@media screen {
+ :root {
+   --ink:#20242b; --text:#333943; --sub:#606876; --hint:#6a7280; --line:#e5e7eb;
+   --paper:#fff; --soft:#f7f8fa; --hover:#eef0f3; --picked:#eaf1ff;
+   --accent:#275fe2; --link:#2259cb; --desk-primary:var(--accent); --sea:var(--accent);
+   --alert:#bf3826; --warm:#94510b; --success:#14785f; --focus:#2967ee; --desk-control:#d8dce2;
+   --radius:7px; --bar:56px; --page-pad:clamp(20px,2.15vw,40px); --desk-title:24px;
+   --rail-anim:150ms cubic-bezier(.2,.7,.25,1);
+ }
+ html[data-typeface=han]{--desk-font:Inter,SourceHanUI,"PingFang SC","Microsoft YaHei",sans-serif}
+ body:has(.desk-shell) :is(#stats-root,#plan-root,#case-root,.oh-intake-dialog,.hazard-editor,.flow-dialog){
+   --ink:inherit;--text:inherit;--sub:inherit;--hint:inherit;--line:inherit;
+   --link:inherit;--accent:inherit;--picked:inherit;--soft:inherit;--alert:inherit;
+   --success:inherit;--focus:inherit;--warm:inherit;
+   --desk-primary:var(--accent);--haz-accent:var(--accent);--oh-primary:var(--accent);
+   --desk-primary-hover:#184cc7;--desk-control:#d8dce2;
+ }
+ body{font-size:14px;line-height:1.55}
+ #app .desk-shell .deskbar{background:white;box-shadow:none}
+ #app .deskbar .desk-right{gap:8px}
+ #app .deskbar .site-name{color:var(--ink);gap:9px}
+ #app .deskbar .site-name strong{font-size:16px;font-weight:630}
+ #app .deskbar .site-name strong span{color:inherit;margin:0;font-weight:inherit}
+ #app .deskbar .site-name .oh-mark{width:25px;height:25px;color:var(--accent)}
+ #app .deskbar .desk-right .account{width:30px;height:30px;background:#e5edff;color:#2253b7;border:0}
+ #app .deskbar .desk-right :is(.icon-action,.alert-trigger,.topic-tool[popovertarget]){
+   display:inline-grid;place-items:center;position:relative;width:32px;height:32px;padding:0;
+   border-radius:6px;color:var(--sub);margin:0;
+ }
+ #app .deskbar .desk-right :is(.icon-action,.alert-trigger,.topic-tool) svg{width:18px;height:18px;stroke-width:1.7}
+ #app .deskbar .alert-trigger i{position:absolute;top:-2px;right:-4px;
+   box-sizing:border-box;min-width:16px;padding-inline:3px;border:1px solid white;border-radius:10px;
+   color:white;background:var(--alert);font:600 10px/14px var(--desk-font);font-variant-numeric:tabular-nums}
+ #app .deskbar .desk-right button:hover{background:var(--hover);color:var(--ink)}
+ #app #alert-pop{width:min(392px,calc(100vw - 20px));max-height:min(460px,72dvh);overflow:auto;padding:8px}
+ #app #alert-pop>strong{display:block;font-size:15px;margin:6px 8px}
+ #app #alert-pop p,#app #alert-pop small{font-size:12px;color:var(--sub);display:block;margin:2px 8px 10px}
+ #app #alert-pop small{margin:3px 0 0}
+ #app #alert-pop .pop-link{white-space:normal;overflow-wrap:anywhere;padding:10px 8px;text-align:left;align-items:baseline}
+ #app #alert-pop .pop-link span{white-space:normal;overflow-wrap:anywhere;flex:1;min-width:0;font-weight:540}
+ #app #alert-pop .pop-link small{font-weight:420;font-variant-numeric:tabular-nums}
+ #app #alert-pop .pop-link b{font:550 12px/22px var(--desk-font);padding-inline:6px;border-radius:5px;
+   color:var(--warm);background:#fff4dc;white-space:nowrap}
+ #app #alert-pop [data-urgency=overdue] b{color:var(--alert);background:#fff0ec}
+ #app #alert-pop .pop-link+.pop-link{margin-top:4px}
+ #app .deskbar .topic-bar :is(nav[hidden],[data-a=help]),#app #desk-rail .rail-title{display:none}
+ #app #desk-rail{background:#f7f8fa;color:var(--text)}
+ #app #desk-rail #nav-global-links{padding:14px 12px;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#d5d8df transparent}
+ #app #desk-rail .rail-group+.rail-group{border:0;margin-top:16px;padding:0}
+ #app #desk-rail .rail-group [data-layout=group]{
+    display:flex;gap:5px;padding:0 10px;margin:0 0 3px;color:var(--hint);height:26px;font-weight:500;background:transparent;
+ }
+ #app #desk-rail .rail-group [data-layout=group] span{font-size:12px}
+ #app #desk-rail .rail-group [data-layout=group] svg:last-child{order:1;margin-left:auto;width:13px;stroke-width:1.8}
+ #app #desk-rail .rail-fold>div{padding:0}
+ #app #desk-rail .rail-fold .rail-item{
+    display:flex;align-items:center;gap:11px;margin:1px 0;padding-inline:11px;border-radius:var(--radius);
+    height:36px;font-size:14px;font-weight:430;color:#414853;
+ }
+ #app #desk-rail .rail-fold .rail-item svg{display:block;width:17px;height:17px;stroke-width:1.7;color:#646d79}
+ #app #desk-rail .rail-fold .rail-item:hover{background:#eceef2;color:var(--ink)}
+ #app #desk-rail .rail-fold .rail-item[aria-current=page]{color:#1c54d1;background:#e4edff;font-weight:570;box-shadow:none}
+ #app #desk-rail .rail-fold .rail-item[aria-current=page] svg{color:inherit}
+ #app #desk-rail .rail-fold .rail-item[aria-current=page]::before{display:none}
+ #app #desk-rail .rail-item b{border-radius:5px;padding:1px 6px;background:#e8ebef;color:#56606d;font:500 12px/17px var(--desk-font)}
+ #app #desk-rail footer{padding:10px 12px 12px;border:0}
+ #app #desk-rail footer .rail-item{padding:0 10px;font-size:13px}
+ #app #desk-rail .local-id{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--sub);margin:10px 10px 0;padding-top:12px;border-top:1px solid var(--line)}
+ #app #desk-rail .local-id span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#389278;margin:0 6px 2px 0}
+ #app .desk-shell+#main #shell-body{max-width:1496px}
+ #app .inbox-title h1,#app .desk-shell+#main #shell-body>.hero h1,#app #plan-root .pw-head h1,#app #stats-root .ohm-header h1{
+  font-size:24px;font-weight:620;line-height:34px;letter-spacing:-.02em;color:var(--ink);
+ }
+ #app .directory-path,#app #shell-body>.subnav{display:none}
+ #app .inbox-title>div{gap:14px}
+ #app .inbox-title .work-context time{font-size:13px}
+ #app .inbox-title .inbox-actions{gap:10px}
+ #app .inbox-title :is(.layout-control,.new-exam){
+    box-sizing:border-box;padding:6px 11px;font-size:13px;line-height:20px;font-weight:480;min-height:34px;
+    color:var(--text);border:1px solid var(--desk-control);border-radius:7px;background:white;box-shadow:0 1px 2px #10182808
+ }
+ #app .inbox-title .layout-control{border-color:transparent;color:var(--sub);box-shadow:none}
+ #app .inbox-title :is(.layout-control,.new-exam):hover{background:var(--soft);color:var(--ink)}
+ #app .inbox-title~.harbor-summary{margin:10px 0 0;border-bottom:1px solid var(--line)}
+ #app .inbox-title~.harbor-summary .harbor-tabs{border:0;gap:26px}
+ #app .inbox-title~.harbor-summary .harbor-tab{
+    margin:0;padding:0;gap:7px;min-height:45px;font-size:14px;color:var(--sub);line-height:20px;
+ }
+ #app .inbox-title~.harbor-summary .harbor-tab b{display:inline-grid;place-items:center;background:#f0f2f5;border-radius:5px;font:500 12px/18px var(--desk-font);padding:0 6px;min-width:20px}
+ #app .inbox-title~.harbor-summary .harbor-tab[aria-pressed=true]{font-weight:570;color:var(--link)}
+ #app .inbox-title~.harbor-summary .harbor-tab[aria-pressed=true] b{background:var(--picked);color:var(--link)}
+ #app #shell-body>.inbox-grid>.inbox-queue{padding:0}
+ #app #shell-body .inbox-queue .queue-header{gap:6px;margin:0;min-height:51px;padding:0 14px;justify-content:flex-start}
+ #app #shell-body .inbox-queue .deadline-choice{min-width:0}
+ #app #shell-body .inbox-queue .deadline-choice select{font-size:13px;font-weight:450;padding-block:5px;min-width:0;text-overflow:ellipsis}
+ #app #shell-body .inbox-queue .deadline-choice:has(option:checked:not([value=all],[value=""])) select{color:var(--link);background:var(--picked)}
+ #app .desk-shell+.content #shell-body>.review-grid .queue-more{color:var(--sub);font-size:13px;gap:1px;white-space:nowrap;margin-left:auto}
+ #app #shell-body .inbox-queue .due-heading{display:flex;align-items:center;gap:7px;padding:5px 17px;background:var(--soft);font-size:12px;line-height:20px;margin:0;color:var(--sub)}
+ #app #shell-body .inbox-queue .due-heading span{color:var(--hint);font-weight:450}
+ #app #main #shell-body>.inbox-grid .task-row.inbox-item{
+   grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;min-height:80px;padding:14px 17px;
+   border:0;border-bottom:1px solid #eff0f2;box-shadow:none;
+ }
+ #app #main #shell-body>.inbox-grid .inbox-item .task-title{grid-area:1/2;text-align:left}
+ #app #main #shell-body>.inbox-grid .inbox-queue .due-heading:first-child{margin-top:0}
+ #app #main #shell-body>.inbox-grid .inbox-item .task-title strong{font-size:14px;color:var(--ink);font-weight:540;line-height:22px;text-decoration:none}
+ #app #main #shell-body>.inbox-grid .inbox-item .case-subject{grid-area:2/2;font-size:13px;line-height:20px;color:var(--sub)}
+ #app #main #shell-body>.inbox-grid .inbox-item .when{grid-area:1/3;font-size:12px}
+ #app #main #shell-body>.inbox-grid .inbox-item .when.late{color:var(--alert);font-weight:500}
+ #app #main #shell-body>.inbox-grid .inbox-item .row-status{grid-area:2/3;font-size:12px}
+ #app .inbox-item .row-status::before{width:6px;height:6px;background:#d49534;vertical-align:2px}
+ #app .inbox-item .row-status[data-tone=in_progress]::before{background:#4280eb}
+ #app .name-tile{grid-area:1/1/3/2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e9edf5;color:#455a7e;font-size:14px;font-weight:520}
+ #app .name-tile[data-hue="1"]{background:#e1f0fa;color:#245c86}
+ #app .name-tile[data-hue="2"]{background:#e6e3f9;color:#62519b}
+ #app .name-tile[data-hue="3"]{background:#dff2eb;color:#236c58}
+ #app .name-tile[data-hue="4"]{background:#fcebdc;color:#86522b}
+}
+@media screen and (min-width:761px){
+ #app .desk-shell .deskbar{padding:0 24px 0 20px;gap:12px;height:var(--bar)}
+ #app .deskbar .site-name{position:absolute;left:20px}
+ #app .deskbar .plain[data-layout=fold],html[data-fold] #app .deskbar .plain[data-layout=fold]{position:static;margin:0 0 0 calc(max(234px,var(--rail)) - 60px);background:transparent}
+ #app .deskbar .plain[data-layout=fold]:hover{background:var(--hover)}
+ #app .deskbar .global-tools{display:flex;position:static;transform:none;margin-left:12px}
+ #app .deskbar .global-tools .search-open{width:clamp(252px,26vw,380px);background:var(--soft);border:1px solid var(--line);box-shadow:none;border-radius:8px;font-size:13px;gap:9px}
+ #app .deskbar .global-tools .search-open kbd{background:white;border:1px solid #dfe2e6;color:var(--sub);font-size:11px;line-height:18px;display:inline-block}
+ #app .deskbar .topic-bar{position:static;display:flex;align-items:center;height:auto}
+ #app .deskbar .switcher :is(.scope-open,.shared-scope){font-size:13px}
+ #app .deskbar .switcher .scope-open svg:first-child{display:block;width:16px}
+ #app .deskbar .switcher{margin-right:4px}
+ html[data-fold]{--rail:58px}
+ html[data-fold]:not([data-peek]) #app #desk-rail{visibility:visible;transform:none;width:var(--rail);box-shadow:none}
+ html[data-fold]:not([data-peek]) #app #desk-rail #nav-global-links{padding:12px 9px}
+ html[data-fold]:not([data-peek]) #app #desk-rail :is([data-layout=group],.rail-item span,.rail-item b,.local-id,kbd){display:none}
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item{justify-content:center;height:38px;padding:0;gap:0}
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-group+.rail-group{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+ html[data-fold] #app #rail-edge{width:5px;z-index:35}
+ #app .desk-shell+#main.edge.content{padding:calc(var(--bar) + 22px) var(--page-pad) 36px}
+ #app .desk-shell+#main.edge.content:has(.inbox-grid){padding-bottom:22px}
+ #app #main #shell-body>.review-grid.inbox-grid{
+   grid-template-columns:clamp(320px,34%,432px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;align-items:stretch;
+   height:max(480px, calc(100dvh - var(--bar) - 154px));border:1px solid var(--line);border-radius:11px;
+   margin:18px 0 0;overflow:hidden;background:white
+ }
+ #app #main #shell-body>.inbox-grid>.inbox-queue{display:flex;flex-direction:column;min-height:0}
+ #app .inbox-queue #workbench-list{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;min-height:0}
+ #app #main #shell-body>.inbox-grid .task-row.inbox-item[aria-pressed=true]{
+   background:var(--picked);box-shadow:inset 3px 0 var(--accent);border-color:transparent
+ }
+ #app #main #shell-body>.inbox-grid .task-row.inbox-item[aria-pressed=true] strong{font-weight:590;color:#1d51bf}
+ #app #main #shell-body>.inbox-grid .task-row.inbox-item:hover{background:#f4f6fa}
+ #app #main #shell-body>.inbox-grid .task-row.inbox-item:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
+ #app #shell-body>.review-grid>.preview.task-reader{
+   --reader-ink:var(--ink);--reader-muted:var(--sub);--reader-stroke:var(--line);
+   min-height:0;max-height:none;align-self:stretch;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;position:static;top:auto;
+   padding:0;font-size:14px;
+ }
+ #app #shell-body>.review-grid>.preview.task-reader .reader-bar{
+   height:51px;border-bottom:1px solid var(--line);padding:0 20px 0 26px;position:sticky;top:0;z-index:3;background:white
+ }
+ #app #shell-body>.review-grid>.preview.task-reader .reader-ticket{display:flex;align-items:center;gap:8px;color:var(--sub)}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-ticket>svg{width:16px;height:16px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-ticket .record-hop{font-size:13px}
+ #app #shell-body>.review-grid>.preview.task-reader .reading-body{padding:22px clamp(20px,2.1vw,36px) 26px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-heading{justify-content:flex-start;gap:12px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-heading h2{font-weight:630;font-size:22px;line-height:32px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-heading h3{font-weight:580;font-size:15px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-status{background:#fff3d9;color:#92510a;border-radius:6px;font-size:12px;gap:6px;padding:2px 8px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-status[data-status=in_progress]{background:var(--picked);color:var(--link)}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-status::before{width:6px;height:6px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-facts{font-size:14px;margin:19px 0 22px;gap:9px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-facts>div{grid-template-columns:102px 1fr;align-items:center;min-height:26px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-facts dt{display:flex;gap:9px;align-items:center;font-size:13px}
+ #app .reader-facts dt svg{width:16px;height:16px;color:#77808d}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-facts dd{align-items:center;gap:4px 12px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-facts .record-hop{font-size:14px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-role{font-size:13px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-overdue{border-radius:5px;background:#ffefea;font-size:12px;padding:2px 7px}
+ #app #shell-body>.review-grid>.preview.task-reader .preview-tools{gap:9px;flex-direction:row-reverse;justify-content:flex-end}
+ #app #shell-body>.review-grid>.preview.task-reader .preview-tools .btn{min-height:34px;font-size:13px;padding:6px 13px;border-color:var(--desk-control)}
+ #app #shell-body>.review-grid>.preview.task-reader .preview-tools .btn.primary{background:var(--accent);border-color:var(--accent)}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-exam{margin:22px 0 0;border-top:1px solid var(--line);padding-top:17px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-exam .reader-heading{justify-content:space-between}
+ #app #shell-body>.review-grid>.preview.task-reader .exam-path li{font-size:14px;min-height:40px}
+ #app #shell-body>.review-grid>.preview.task-reader :is(.reader-exam .record-hop,.exam-path li>span:last-child,.track-action){font-size:13px}
+ #app .reading-body .followups{border-top:1px solid var(--line);margin:16px 0 0;padding-top:12px}
+}
+@media screen and (min-width:761px) and (max-width:1060px){
+ #app .deskbar .global-tools .search-open{width:165px}
+ #app .deskbar .site-name strong span{display:none}
+ #app #main #shell-body>.review-grid.inbox-grid{grid-template-columns:minmax(268px,39%) minmax(0,1fr)}
+ #app .deskbar .desk-right{gap:3px}
+}
+@media screen and (max-width:760px){
+ :root,html[data-fold]{--bar:52px;--page-pad:16px}
+ #app .deskbar .desk-right{gap:4px}
+ #app .deskbar .desk-right .icon-action{display:none}
+ #app .deskbar .site-name strong{font-size:15px}
+ #app .deskbar .site-name .oh-mark{width:22px;height:22px}
+ #app #desk-rail .rail-fold .rail-item{height:42px}
+ #app .inbox-title .new-exam{font-size:13px;padding:6px 9px}
+ #app .inbox-title .layout-control{padding-inline:5px}
+ #app .inbox-title>div:first-child{gap:1px}
+ #app .inbox-title~.harbor-summary .harbor-tabs{gap:4px;justify-content:space-between;width:100%}
+ #app .inbox-title~.harbor-summary .harbor-tab{font-size:clamp(12px,3.4vw,14px);gap:4px}
+ #app .inbox-title~.harbor-summary .harbor-tab b{font-size:11px;min-width:16px;padding:0 4px}
+ #app #shell-body .inbox-queue .queue-header{padding:0}
+ #app #main #shell-body>.inbox-grid .task-row.inbox-item{padding-inline:6px}
+ #app #shell-body .inbox-queue .due-heading{margin-inline:-4px;padding-inline:10px;border-radius:5px}
+ #app #main #shell-body>.inbox-grid .task-row.inbox-item[aria-pressed=true]{background:white;box-shadow:none}
+ #app .inbox-title h1{font-size:22px}
+}
+@media (prefers-reduced-motion:no-preference){
+ #app .reading-body{animation:open-reading .13s ease-out}
+ @keyframes open-reading{from{opacity:.68;transform:translateY(3px)}}
+}
+@media (prefers-reduced-motion:reduce){
+ #app *,#app *::after,#app *::before{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}
+@media screen and (min-width:761px) and (max-height:805px){
+ #app .desk-shell+#main.edge.content:has(.inbox-grid){padding-block:calc(var(--bar) + 16px) 16px}
+ #app #main #shell-body>.review-grid.inbox-grid{height:max(432px,calc(100dvh - var(--bar) - 137px));margin-top:13px}
+ #app #shell-body>.review-grid>.preview.task-reader .reading-body{padding-block:15px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-facts{margin-block:12px 15px;gap:6px}
+ #app #shell-body>.review-grid>.preview.task-reader .reader-exam{margin-top:16px;padding-top:13px}
+ #app #shell-body>.review-grid>.preview.task-reader .exam-path li{min-height:36px}
+ #app .reading-body .followups{margin-top:10px;padding-top:7px}
+}
+@media screen and (max-width:1060px) and (min-width:761px){
+ #app .deskbar .plain[data-layout=fold],html[data-fold] #app .deskbar .plain[data-layout=fold]{margin-left:110px}
+}
+@media screen{
+ #app :is(#positions-root,.ps-history){--ps-ink:var(--ink);--ps-sub:var(--sub);--ps-rule:var(--line);--ps-blue:var(--link)}
+ #app #positions-root h1{font-size:24px;line-height:34px;letter-spacing:-.02em;font-weight:620}
+ #app #positions-root .ps-toolbar{margin-top:14px}
+ #app #positions-root .ps-level{display:inline-block;font-size:11px;line-height:18px;padding:0 5px;border-radius:5px;background:#e5f4ef;color:#14654c}
+ #app #positions-root .ps-level[data-level=medium]{background:#fff4df;color:#875108}
+ #app #positions-root .ps-level[data-level=high]{background:#ffede9;color:#ab3621}
+ #app .person-plans>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+ #app .document .person-plans h2{margin:0}
+ #app .person-plans [data-a=plan-person]{display:inline-flex;align-items:center;gap:4px;color:var(--link);font-size:13px}
+ #app .person-plans [data-a=plan-person] svg{width:15px;height:15px}
+ #app #plan-root .pw-body{--pw-accent:var(--accent);--pw-muted:var(--sub);--pw-edge:var(--line);--pw-ink:var(--ink);--pw-tint:var(--picked);font:400 14px/1.55 var(--desk-font)}
+ #app #plan-root .pw-body .pw-head{margin-bottom:18px}
+ #app #plan-root .pw-list-tools{gap:8px;margin:0 0 12px}
+ #app #plan-root .pw-list-tools #pw-stage{display:none}
+ #app #plan-root .pw-list-tools .pw-filters{gap:3px}
+ #app #plan-root .pw-list-tools .pw-filters button{padding-inline:10px}
+ #app #plan-root .pw-list-tools :is(#pw-order,#pw-stage,#pw-query){border-color:var(--desk-control);font-size:13px;font-weight:420}
+ #app #plan-root .pw-list-tools #pw-order{width:135px;cursor:pointer}
+ #app #plan-root .pw-list-tools select{padding-right:8px}
+ #app #plan-root .pw-mark[data-stage=upcoming]{background:var(--soft);color:var(--sub)}
+ #app #plan-root .pw-mark[data-stage=open]{background:var(--picked);color:var(--link)}
+ #app #plan-root .pw-body .pw-name strong{font-weight:550}
+ #app #plan-root .pw-plan .pw-arrow{color:var(--hint)}
+ #app #plan-root .pw-plan:hover .pw-arrow{color:var(--link)}
+ #app #plan-root .pw-body h2{font-size:17px;line-height:26px;font-weight:580}
+ #app #plan-root .pw-body .pw-first{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:16px;gap:12px}
+ #app #plan-root .pw-body .pw-first h2{font-size:14px}
+ #app #plan-root .pw-body :is(.pw-labels,.pw-due-table thead th){background:var(--soft);font-size:12px;font-weight:500;color:var(--sub)}
+ #app #plan-root .pw-body .pw-due{margin-top:28px}
+ #app #plan-root .pw-tally progress{width:clamp(40px,6vw,100px);height:6px;border:0;border-radius:6px;overflow:hidden;vertical-align:middle;margin:0 10px 2px 0;accent-color:var(--success)}
+ #app #plan-root .pw-tally progress::-webkit-progress-bar{background:#edeff2}
+ #app #plan-root .pw-tally progress::-webkit-progress-value{background:var(--success)}
+ #app #plan-root .pw-conflicts{background:#fff6df;border:1px solid #f3dfb1;color:#73400e;padding:14px 16px;border-radius:8px;margin:12px 0;overflow-wrap:anywhere}
+ #app #plan-root .pw-conflicts ul{padding:6px 0 6px 16px}
+ #app #plan-root .pw-body .pw-steps [aria-current=step]{color:var(--link);font-weight:570}
+ #app #plan-root .pw-message{scroll-margin-top:calc(var(--bar) + 14px)}
+ #app #plan-root .pw-body .pw-button[aria-pressed=true]{background:var(--picked);color:var(--link);border-radius:6px}
+ #app #plan-root .pw-body .pw-button.pw-primary{background:var(--accent);border-color:var(--accent);box-shadow:0 1px 2px #0001}
+ #app #plan-root .pw-body .pw-button.pw-primary:enabled:hover{background:#154ec8}
+}
+@media screen and (min-width:761px){
+ #app #positions-root .ps-posts thead th:first-child{width:18%}
+ #app #positions-root .ps-posts thead th:nth-child(2){width:26%}
+ #app #positions-root .ps-posts :is(td,th){padding:13px 12px}
+ #app #positions-root .ps-posts thead th{font-size:12px;color:var(--sub);padding-block:10px;background:var(--soft)}
+ #app #positions-root .ps-posts .ps-people{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+ #app #positions-root .ps-posts th strong{font-size:14px;font-weight:560}
+ #app #positions-root .ps-people small{font-size:12px}
+ #app #plan-root .pw-body .pw-button,#app #plan-root .pw-body :is(input:not([type=checkbox]),select){
+   border-radius:7px;min-height:34px;font-size:13px;padding-block:6px;line-height:20px;
+ }
+ #app #plan-root .pw-body .pw-panel{padding:16px 20px;background:white;border:1px solid var(--line);border-radius:9px}
+ #app #plan-root .pw-due-table :is(td,th){padding-block:8px;font-size:14px}
+ #app #plan-root .pw-body .pw-due-table tbody tr:hover{background:var(--soft)}
+ #app #plan-root .pw-body .pw-metrics{margin:16px 0;border-radius:8px;border:1px solid var(--line);padding:14px 4px;background:var(--soft)}
+ #app #plan-root .pw-body .pw-metrics>div{padding:0 16px}
+ #app #plan-root .pw-body .pw-metrics dd{font-size:20px}
+ #app #plan-root .pw-member .pw-link .pw-button{color:var(--link);background:var(--picked);border:0}
+}
+@media screen and (max-width:760px){
+ #app #positions-root h1,#app #plan-root .pw-head h1,#app .desk-shell+#main #shell-body>.hero h1,#app #stats-root .ohm-header h1{font-size:22px;line-height:30px}
+ #app #plan-root .pw-body .pw-first{padding:12px}
+}
+
+/* Keep the inbox and the compact table on one query, keyboard model and reader. */
+@media screen{
+ #app #main #shell-body>.inbox-table.inbox-grid{--summary-cols:minmax(76px,1.8fr) minmax(50px,1fr) 76px 58px}
+ #app #main #shell-body>.inbox-table.inbox-grid :is(.inbox-item.brief-row,.brief-head){
+   display:grid;grid-template-columns:var(--summary-cols);grid-auto-rows:auto;grid-template-rows:auto;
+   gap:3px 10px;align-items:center;text-align:left;min-height:0;padding:10px 14px;
+ }
+ #app #main #shell-body>.inbox-table.inbox-grid .brief-head{
+   position:sticky;z-index:1;top:0;color:var(--sub);background:var(--soft);font-size:12px;padding-block:7px;
+   border-bottom:1px solid var(--line)
+ }
+ #app #main #shell-body>.inbox-table .brief-row :is(.when,.row-status,.brief-owner){
+   display:block;grid-area:auto;justify-self:start;text-align:left;max-width:100%
+ }
+ #app .brief-row .inbox-reminder{grid-column:1/-1}
+ #app .brief-name{min-width:0}
+ #app .brief-row :is(.brief-owner,.brief-name strong,.brief-name small){
+   display:block;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:13px;line-height:20px;font-weight:430
+ }
+ #app .brief-row .brief-name strong{font-size:14px;font-weight:530}
+ #app .brief-row .brief-name small{font-size:12px;color:var(--sub)}
+ .oh-intake-dialog .post-check{
+   margin:14px 0 0;padding:10px 13px;color:var(--sub);background:var(--soft);border-radius:7px;
+   font:400 13px/1.6 var(--desk-font);overflow-wrap:anywhere;
+ }
+ .oh-intake-dialog .post-check[data-match=found]{color:#146c56;background:#eaf7f1}
+ .oh-intake-dialog .post-check:is([data-match=unknown],[data-match=unavailable]){color:#8a4e0c;background:#fff6e8}
+ .oh-intake-dialog label.oh-in-field.position-picker{margin-bottom:8px;min-width:0}
+ .oh-intake-dialog .position-picker select{max-width:100%}
+ .oh-intake-dialog .post-confirmation:not([hidden]){
+   display:flex;align-items:flex-start;gap:8px;margin-top:8px;color:var(--ink);font-size:13px;
+ }
+ .oh-intake-dialog .post-confirmation input{flex:none;margin:4px 0 0}
+ #roster-work [data-r=positions]{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ #roster-work [data-r=positions] dl{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+ #roster-work [data-r=positions] dt{font-weight:620;margin-top:6px}
+ dialog.oh-intake-dialog::backdrop,dialog.find-box::backdrop{background:rgb(18 26 39 / .26);backdrop-filter:blur(2px)}
+ .oh-intake-dialog .oh-intake-head h2{letter-spacing:0;font-size:19px;font-weight:600}
+ .oh-intake-dialog .oh-intake-foot .btn{min-height:36px;font-weight:500;font-size:14px;border-radius:7px}
+}
+@media screen and (min-width:761px){
+ #app #main #shell-body>.review-grid.inbox-grid.inbox-table{grid-template-columns:minmax(336px,46%) minmax(0,1fr)}
+}
+@media screen and (max-width:1100px){
+ #app #main #shell-body>.inbox-table.inbox-grid{--summary-cols:minmax(76px,1fr) minmax(44px,.7fr) 65px 48px}
+ #app #main #shell-body>.inbox-table.inbox-grid :is(.inbox-item.brief-row,.brief-head){column-gap:6px;padding-inline:6px}
+}
+@media screen and (max-width:355px){
+ #app #main #shell-body>.inbox-table.inbox-grid{--summary-cols:minmax(70px,1fr) 65px 48px}
+ #app #main #shell-body>.inbox-table.inbox-grid :is(.brief-row .brief-owner,.brief-head span:nth-child(2)){display:none}
+}
+
+@media screen and (min-width:761px){
+ /* Keep the exact-number example readable at projector widths. */
+ #app #plan-root .pw-list-tools #pw-query{width:208px}
+}
+@media screen and (max-width:1150px){
+ #app #plan-root .pw-list-tools .pw-filters{display:none}
+ #app #plan-root .pw-list-tools #pw-stage{display:block;width:162px}
+ #app #plan-root .pw-list-tools .pw-search{margin-left:auto}
+}
+@media screen and (max-width:640px){
+ #app #plan-root .pw-list-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #app #plan-root .pw-list-tools .pw-search{grid-column:1/-1;grid-row:1;margin:0;width:100%}
+ #app #plan-root .pw-list-tools :is(#pw-stage,#pw-order,#pw-query){width:100%;height:40px;min-height:40px;font-size:14px}
+ #app #plan-root .pw-list-tools #pw-query{font-size:16px}
+ #app #plan-root .pw-list-tools #pw-stage{width:100%}
+ #app #plan-root .pw-list-tools #pw-order{width:100%}
+ #app #plan-root .pw-plan .pw-name strong{font-size:15px}
+ #app #plan-root .pw-plan .pw-period{font-size:13px}
+ #app #plan-root .pw-body .pw-head{margin-bottom:12px}
+}
+
+/* Compact desktop shell and a common master/detail geometry for all three queues. */
+@media screen{
+ html[data-typeface=native]{--desk-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei UI",system-ui,SourceHanUI,sans-serif}
+ #app .desk-shell .deskbar{background:rgba(249,250,252,.94);border-color:#e2e5e9;backdrop-filter:blur(16px) saturate(140%)}
+ #app .deskbar .site-name .sample-flag,#app .deskbar .course-mode{font-size:11px;color:var(--hint);background:#e9edf2;border-radius:5px;padding:3px 6px;font-weight:450}
+ #app .deskbar .course-wordmark{display:flex;align-items:center;gap:9px;flex:none}
+ #app .deskbar .course-wordmark .site-name{position:static}
+ #app .deskbar .course-mode{color:var(--sub);white-space:nowrap}
+ #app .desk-shell #desk-rail{background:#f4f6f9}
+ #app .desk-shell .deskbar .global-tools .search-open{background:#ffffffde;border:1px solid #dadfe6;border-radius:10px}
+ #app .deskbar .global-tools .search-open:hover{border-color:#bcc6d1}
+ #app #plan-root .pw-tally .pw-left{display:block;color:var(--sub);font-size:12px;line-height:18px;margin:2px 0 0}
+ #app .inbox-title .harbor-summary{display:contents}
+ #app .inbox-title .harbor-tabs{
+   display:flex;align-items:center;justify-content:center;margin:0;padding:3px;gap:0;min-width:0;
+   border:0;background:#ebedf1;border-radius:11px;isolation:isolate
+ }
+ #app #main .inbox-title .harbor-tab{
+   position:relative;isolation:isolate;flex-direction:row;align-items:center;justify-content:center;flex:1 1 auto;
+   gap:7px;height:31px;min-height:31px;margin:0;padding:0 15px;
+   font-size:14px;line-height:20px;font-weight:480;color:#555d69;white-space:nowrap;
+   border:0;border-radius:8px;background:none
+ }
+ #app #main .inbox-title .harbor-tab::after{
+   inset:0;width:auto;height:auto;border-radius:8px;z-index:-1;background:transparent;opacity:1;
+   transform-origin:left;transform:scaleX(1);transition:none
+ }
+ #app #main .inbox-title .harbor-tab[aria-pressed=true]::after{
+   background:white;box-shadow:0 1px 4px #1f2b441f,0 0 0 1px #1a273909;
+ }
+ #app #main .inbox-title .harbor-tab[aria-pressed=true]{color:var(--ink);font-weight:590}
+ #app #main .inbox-title .harbor-tab b{color:var(--hint);font:500 13px/20px var(--desk-font);letter-spacing:0;font-variant-numeric:tabular-nums}
+ #app #main .inbox-title .harbor-tab[aria-pressed=true] b{color:var(--accent);font-weight:600}
+ #app #main .inbox-title .harbor-tab:focus-visible::before{inset:0;border-radius:8px}
+ #app .inbox-title .work-context time{color:var(--sub)}
+ #app .inbox-title .calendar-disclosure{position:relative;grid-area:1/3;justify-self:end;margin-right:107px}
+ #app .inbox-title .calendar-disclosure summary{font-size:13px;gap:5px}
+ #app #main .inbox-title .calendar-disclosure :is(.check-dates,.mini-calendar){
+   box-sizing:border-box;width:348px;max-width:none;min-width:348px;min-height:0;max-height:calc(100dvh - 150px);
+   overflow:auto;top:calc(100% + 10px);justify-content:flex-start;z-index:10;
+ }
+ #app #shell-body .ar-reader{background:white}
+ #app #shell-body .ar-reader .ar-list-head,#app .ar-reader .ar-bar{
+  display:flex;align-items:center;justify-content:space-between;min-height:49px;box-sizing:border-box;
+  padding:0 18px;border-bottom:1px solid var(--line);color:var(--sub);font-size:13px;font-weight:450
+ }
+ #app #shell-body .ar-reader .ar-day select{font-size:13px;font-weight:500}
+ #app #shell-body .ar-reader .ar-group,#app #shell-body .inbox-queue .due-heading{
+  display:flex;align-items:center;gap:6px;margin:0;padding:9px 18px 5px;font-size:12px;line-height:19px;
+  color:var(--sub);font-weight:550;background:transparent;
+ }
+ #app .ar-group span{font-weight:450;color:var(--hint)}
+ #app #shell-body .ar-reader .attention-row{
+  min-height:60px;padding:9px 18px;row-gap:1px;scroll-margin:4px;font-size:15px;
+  border-color:transparent;border-top:0
+ }
+ #app #shell-body .ar-reader .attention-row .ar-position{font-size:13px}
+ #app #shell-body .ar-reader [data-priority=urgent] time{color:var(--alert);font-weight:500}
+ #app #shell-body .ar-reader [data-priority=today] time{color:#925007;font-weight:500}
+ #app .ar-reader .ar-bar{position:sticky;top:0;background:#fff;z-index:1;padding-left:28px}
+ #app .ar-reader .ar-paging{display:flex;gap:4px;align-items:center}
+ #app .ar-reader .ar-paging span{margin-right:8px;font-variant-numeric:tabular-nums}
+ #app .ar-reader .ar-flag{font-size:13px;line-height:22px;border-radius:6px;padding:1px 8px;font-weight:500;color:var(--link);background:var(--picked)}
+ #app .ar-reader [data-priority=urgent] .ar-flag{background:#fff0ec;color:var(--alert)}
+ #app .ar-reader [data-priority=today] .ar-flag{background:#fff4dc;color:#8b5008}
+ #app #shell-body .ar-reader .ar-paper time{color:inherit;font-weight:inherit;font-variant-numeric:tabular-nums}
+ #app .ar-reader .ar-paper .ar-heading h2{font-size:23px;line-height:32px;letter-spacing:0}
+ #app .ar-reader .ar-paper .ar-dept{font-size:14px}
+ #app .ar-reader .ar-paper .ar-next{display:flex;align-items:center;gap:15px;margin:24px 0 18px}
+ #app .ar-next h3{font-size:17px;line-height:25px;margin:0;font-weight:590;color:var(--ink)}
+ #app .ar-reader .ar-next p{font-size:14px;color:var(--sub);margin:4px 0 0}
+ #app .ar-stamp{display:grid;text-align:center;min-width:52px;border:1px solid #e2e4e9;box-shadow:0 1px 3px #1018280f;border-radius:11px;background:white}
+ #app .ar-stamp span{color:var(--alert);font-size:11px;padding-top:4px;line-height:15px;font-weight:600}
+ #app .ar-stamp b{font-size:23px;line-height:28px;font-weight:540;padding-bottom:4px;color:var(--ink)}
+ #app .ar-operate{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+ #app .ar-operate .btn{font-size:14px;font-weight:500;min-height:35px;padding:6px 13px;border-radius:9px}
+ #app .ar-reader .ar-operate .primary{background:var(--accent);border-color:var(--accent);color:white}
+ #app .ar-reader .ar-operate .primary:hover{background:#1952cc}
+ #app .ar-reader .ar-paper section,#app .ar-reader .ar-history{padding:19px 0;border-top:1px solid var(--line)}
+ #app .ar-reader .ar-paper dl{font-size:14px;margin:0}
+ #app .ar-reader .ar-paper :is(dt,dd){line-height:23px}
+ #app .ar-reader .ar-paper dl>div{grid-template-columns:102px minmax(0,1fr);padding-block:6px}
+ #app .ar-reader .ar-window{display:inline-block;margin-left:12px;font-size:13px;color:var(--sub)}
+ #app .ar-reader .ar-history summary{cursor:pointer;color:var(--sub);font-size:14px}
+ #app .ar-reader .ar-history summary:hover{color:var(--link)}
+ #app .ar-reader .ar-history[open] summary{margin-bottom:10px}
+ #app #shell-body .ar-compact .attention-row{grid-template-columns:minmax(72px,1fr) minmax(82px,1.6fr) auto;grid-template-areas:"who place when";min-height:42px;gap:6px;font-size:14px}
+ #app #shell-body .ar-compact .ar-position{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #app #shell-body .ar-compact .attention-row.ar-receipt-distinct{grid-template-columns:minmax(72px,1fr) minmax(0,1.6fr) max-content}
+ #app #shell-body .ar-reader .ar-position.ar-position-identity{display:flex;min-width:0;align-items:baseline;gap:6px}
+ #app .ar-position-identity .ar-position-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #app .ar-position-identity .ar-exam-id{flex:none;max-inline-size:calc(100% - 6px);white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ #app #shell-body .ar-compact .attention-row>svg{display:none}
+}
+@media screen and (min-width:761px){
+ html[data-fold]{--rail:64px}
+ html[data-fold]:not([data-peek]) #app #desk-rail #nav-global-links{padding:10px 7px}
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-group+.rail-group{margin-top:6px;padding-top:6px}
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short]{
+   height:clamp(40px,calc((100dvh - 220px)/11),50px);flex-direction:column;gap:3px;border-radius:10px;
+ }
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short] svg{width:19px;height:19px;stroke-width:1.65}
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short]::after{
+  content:attr(data-short);font-size:12px;line-height:15px;letter-spacing:.03em;font-weight:500
+ }
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[aria-current=page]::after{font-weight:620}
+ #app .deskbar .site-name{left:63px}
+ #app .deskbar .course-wordmark{position:absolute;left:63px}
+ #app .deskbar .plain[data-layout=fold],html[data-fold] #app .deskbar .plain[data-layout=fold]{position:static;margin:0 0 0 -4px}
+ #app .deskbar .global-tools{margin:0 0 0 232px}
+ #app .deskbar .desk-right{margin-left:auto}
+ #app .desk-shell+#main.edge.content:has(.inbox-title){
+   --work-pad:22px;--work-gap:18px;--work-height:38px;
+   --work-grid:clamp(324px,32%,414px) minmax(0,1fr);
+   padding-block:calc(var(--bar) + var(--work-pad)) var(--work-pad)
+ }
+ #app #main #shell-body .inbox-title{
+   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+   gap:10px;height:var(--work-height);align-items:center
+ }
+ #app #main .inbox-title .harbor-tabs{grid-area:1/2;justify-self:center}
+ #app #main .inbox-title .inbox-actions{grid-area:1/3;justify-self:end}
+ #app #main .inbox-title .inbox-actions:has(.new-exam){gap:6px}
+ #app #main #shell-body>:is(.attention.ar-reader,.review-grid.inbox-grid){
+   height:max(420px,calc(100dvh - var(--bar) - 2 * var(--work-pad) - var(--work-height) - var(--work-gap)));
+   margin:var(--work-gap) 0 0;border:1px solid #dfe3e9;border-radius:15px;box-shadow:0 2px 6px #192b4705;
+   grid-template-rows:minmax(0,1fr);grid-template-columns:var(--work-grid);overflow:hidden;
+ }
+ #app #main #shell-body>.review-grid.inbox-grid.inbox-table{--work-grid:minmax(336px,46%) minmax(0,1fr)}
+ #app #main #shell-body .ar-list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:0}
+ #app #main .ar-list .ar-rows{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;flex:1}
+ #app #main #shell-body .ar-reader #attention-detail{
+  position:relative;top:0;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;align-self:stretch
+ }
+ #app #main .ar-paper,#app #shell-body>.review-grid>.preview.task-reader .reading-body{
+   max-width:760px;padding:clamp(18px,2vw,30px) clamp(20px,3vw,46px);margin:0 auto
+ }
+ #app #main #shell-body .ar-reader .ar-list,#app #shell-body>.inbox-grid>.inbox-queue{background:#fafbfc}
+ #app #main #shell-body .ar-reader .ar-list-head,#app #shell-body .inbox-queue .queue-header{min-height:50px;border-bottom:1px solid var(--line)}
+ #app #main #shell-body #workbench-list,#app #main #shell-body .ar-rows{padding:4px 8px 10px}
+ #app #main #shell-body .ar-reader .attention-row,#app #main #shell-body>.inbox-grid .inbox-item.task-row{
+  margin:1px 0;border-radius:10px;padding-inline:12px;border:0;box-shadow:none
+ }
+ #app #main #shell-body>.inbox-grid:not(.inbox-table) .inbox-item.task-row{min-height:72px;padding-block:11px}
+ #app #main #shell-body .ar-reader .attention-row:hover,#app #main #shell-body>.inbox-grid .inbox-item.task-row:hover{background:#eef1f5}
+ #app #main #shell-body .ar-reader .attention-row[aria-pressed=true],#app #main #shell-body>.inbox-grid .inbox-item.task-row[aria-pressed=true]{background:#e7efff;box-shadow:inset 3px 0 var(--accent);color:var(--ink)}
+ #app #main #shell-body .ar-reader .attention-row[aria-pressed=true] strong{color:var(--link)}
+ #app #main #shell-body :is(.ar-group,.inbox-queue .due-heading){padding:10px 12px 5px}
+ #app #main #shell-body .ar-reader .ar-group:first-child,#app #main #shell-body .inbox-queue .due-heading:first-child{color:var(--sub)}
+}
+
+#app .ar-reader .ar-empty .ar-schedule-fallback{display:none}
+@media screen and (max-width:1060px){
+ #app .ar-reader .ar-empty .ar-schedule-fallback{display:flex;width:fit-content;margin-block-start:7px}
+ #app .deskbar .course-wordmark{display:grid;gap:0;align-content:center}
+ #app .deskbar .course-mode{justify-self:start;padding:0;background:none;font-size:12px;line-height:1.15}
+}
+@media screen and (max-width:760px) and (pointer:coarse){
+ /* Preserve the touch header; the standalone text remains available to AT. */
+ #app .deskbar .course-wordmark{display:flex}
+ #app .deskbar .course-mode{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}
+}
+@media screen and (min-width:1061px){
+ #app .desk-shell .deskbar .global-tools{position:absolute;left:50%;transform:translateX(-50%);margin:0}
+}
+/* In the course desktop shell, the header already identifies the data mode. */
+@media screen and (min-width:761px){
+ #app .desk-shell:has(> .deskbar:not([hidden],[inert]) .course-mode:not([hidden])) > #desk-rail .local-id > span{display:none}
+}
+@media screen and (min-width:761px) and (max-width:1060px){
+ #app .deskbar .site-name .sample-flag,#app #main .inbox-title .work-context,#app #main .inbox-title .inbox-actions button span,#app #main .inbox-title .calendar-disclosure{display:none}
+ #app .desk-shell .deskbar .global-tools{margin-left:119px}
+ #app #main .inbox-title .inbox-actions .new-exam{font-size:0;gap:0}
+ #app .desk-shell+#main.edge.content:has(.inbox-title){--work-grid:minmax(265px,39%) minmax(0,1fr)}
+ #app #main .inbox-title .harbor-tab{padding:0 10px}
+}
+@media screen and (min-width:761px) and (max-height:805px){
+ #app .desk-shell+#main.edge.content:has(.inbox-title){--work-pad:16px;--work-gap:14px}
+ #app #main .ar-paper,#app #shell-body>.review-grid>.preview.task-reader .reading-body{padding-block:17px}
+}
+@media screen and (max-width:760px){
+ #app .deskbar .sample-flag,#app .inbox-title .calendar-disclosure{display:none}
+ #app #main #shell-body .inbox-title{display:flex;flex-wrap:wrap;gap:12px}
+ #app #main .inbox-title .harbor-tabs{width:100%;order:5;margin-bottom:6px;justify-content:space-between}
+ #app #main .inbox-title .harbor-tab{height:35px;font-size:14px;gap:5px;padding:0 4px}
+ #app #shell-body .ar-reader :is(.ar-list-head,.attention-row,.ar-group){padding-inline:4px}
+ #app #shell-body .ar-reader .attention-row{border-bottom:1px solid var(--line);min-height:65px}
+ #app #plan-root .pw-plan .pw-outcome{font-size:12px}
+ #app #main .ar-reader .ar-group{background:var(--soft);border-radius:6px;padding:6px 8px;margin-top:6px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #app :is(.rail-item,.harbor-tab,.attention-row,.inbox-item,.btn,.layout-control){transition:background-color .14s ease,color .12s ease,box-shadow .14s ease}
+ #app .btn:active:enabled{transform:scale(.985)}
+ #app .ar-paper{animation:open-reading .14s ease-out}
+}
+
+@media screen {
+ #app #main .inbox-title .harbor-tabs{
+   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;
+   width:350px;box-sizing:border-box
+ }
+ #app #main .inbox-title .harbor-tab{padding-inline:6px;isolation:auto}
+ #app #main .inbox-title .harbor-tab::after{display:none}
+ #app #main .inbox-title .harbor-tabs::before{
+  position:absolute;z-index:-1;pointer-events:none;content:'';top:3px;bottom:3px;left:3px;
+  width:calc((100% - 6px)/3);background:white;border-radius:8px;
+  box-shadow:0 1px 4px #1f2b441f,0 0 0 1px #1a273909
+ }
+ #app .harbor-tabs:has([data-board=soon][aria-pressed=true])::before{transform:translateX(100%)}
+ #app .harbor-tabs:has([data-board=awaiting][aria-pressed=true])::before{transform:translateX(200%)}
+ #app .inbox-title .harbor-tabs .harbor-tab:hover{color:var(--ink)}
+ #app .ar-list .ar-rows,#app #workbench-list{scrollbar-color:#d8dce3 transparent}
+ #app #shell-body .ar-today{color:var(--warm)}
+ #app #main #shell-body .ar-reader .ar-bar,#app #shell-body .inbox-grid .task-reader .reader-bar{height:50px}
+ #app #main #shell-body>.inbox-grid .inbox-item.task-row[aria-pressed=false]:not(:hover){background:transparent}
+}
+@media screen and (min-width:761px) and (max-width:1100px){
+ #app #main .inbox-title .harbor-tabs{width:300px}
+ #app #main .inbox-title .harbor-tab{font-size:13px}
+ #app #main .inbox-title .work-context{display:none}
+ #app #main .inbox-title .inbox-actions .new-exam{font-size:13px;gap:4px}
+}
+@media screen and (min-width:761px) and (max-width:870px){
+ #app #main .inbox-title .inbox-actions .new-exam{font-size:0;gap:0}
+}
+@media screen and (max-width:760px){
+ #app #main .inbox-title .harbor-tabs{width:100%}
+}
+@media screen and (max-width:370px){
+ #app #main .inbox-title .harbor-tab{font-size:13px;gap:3px;padding:0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #app .inbox-title .harbor-tabs::before{transition:transform .22s cubic-bezier(.2,.8,.24,1)}
+ #app .desk-pop:popover-open{animation:show-tools .14s ease-out;transform-origin:center top}
+ @keyframes show-tools{from{opacity:.45;transform:translateY(-3px) scale(.99)}}
+}
+
+/* In a queue the person, owner and deadline have the same visual anchors across records. */
+@media screen{
+ #app #main .inbox-title .inbox-actions .layout-control{order:2;color:var(--sub)}
+ #app #shell-body .ar-reader:not(.ar-compact) .attention-row{
+  grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"tile who when" "tile place place";column-gap:12px
+ }
+ #app #main .ar-reader .attention-row .name-tile{grid-area:tile}
+ #app #main .ar-reader.ar-compact .name-tile{display:none}
+ #app #main .inbox-title .inbox-actions .new-exam{font-weight:500;color:var(--link);border-color:#d6deeb}
+ #app .attention-row>.name-tile,#app .subject-line .name-tile{
+    display:grid;place-items:center;border-radius:50%;height:34px;width:34px;font-size:15px;line-height:1;font-weight:550;
+    color:#31599a;background:#e3ecff
+ }
+ #app :is(.attention-row,.subject-line) .name-tile[data-hue="1"]{background:#e1eef9;color:#285b87}
+ #app :is(.attention-row,.subject-line) .name-tile[data-hue="2"]{background:#e6e3f9;color:#62519b}
+ #app :is(.attention-row,.subject-line) .name-tile[data-hue="3"]{background:#dff2eb;color:#236c58}
+ #app :is(.attention-row,.subject-line) .name-tile[data-hue="4"]{background:#fcebdc;color:#86522b}
+ #app .reader-exam .record-hop svg,#app .ar-person svg,#app .ar-link svg,#app .subject-line .record-hop svg{
+   opacity:.45;transition:opacity .13s ease
+ }
+ #app :is(.record-hop,.ar-person,.ar-link):is(:hover,:focus-visible) svg{opacity:1}
+ #app #main .ar-basis .ar-link{font-weight:500}
+ #app .ar-basis .ar-window{line-height:20px}
+ #app .pw-plan .pw-tally small{white-space:nowrap}
+ #app #main .ar-operate .btn:not(.primary){border:1px solid var(--desk-control);color:var(--text);background:white}
+ #app #main .ar-operate .btn:not(.primary):hover{background:var(--soft)}
+ #app #main .task-reader .reading-body .subject-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+ #app #main .task-reader .reading-body .subject-line .record-hop{font-size:16px;font-weight:550;color:var(--ink)}
+ #app #main .task-reader .reading-body .subject-line .reader-role{font-size:14px}
+ #app #main #shell-body .task-reader .reading-body dl.task-context{
+   display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;margin:14px 0 20px
+ }
+ #app #main #shell-body .task-reader .task-context>div{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:24px;max-width:100%
+ }
+ #app #main #shell-body .task-reader .task-context dt{font-size:13px;white-space:nowrap}
+ #app #main #shell-body .task-reader .task-context dd{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+ #app #main #shell-body .task-reader .reader-exam{margin-top:20px;padding-top:18px}
+ #app #main #shell-body .task-reader .reader-exam .exposure-context{margin:9px 0 0;padding:0}
+ #app #main #shell-body .exposure-context .record-hop{color:var(--sub)}
+ #app #main #shell-body .exposure-context .record-hop:hover{color:var(--link)}
+ #app #main #shell-body .task-reader .reading-body .preview-tools .btn{font-size:14px;border-radius:9px;min-height:36px}
+ #app #main #shell-body .task-reader .reader-heading h2{font-size:24px;line-height:34px;letter-spacing:-.01em}
+ #app #main #shell-body .task-reader .reader-exam h3{font-size:16px}
+ #app #main #shell-body .task-reader .reading-body .followups:not(:has(details[open])){
+    display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;
+    padding:0;border:0;margin-top:16px
+ }
+ #app #main #shell-body .task-reader .reading-body .followups:not(:has(details[open])) .fu-meta{margin:0}
+ #app #main #shell-body .ar-reader .ar-day select{font-size:14px}
+ #app #main #shell-body .inbox-item .case-subject{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;text-align:left}
+ #app #main .ar-list .ar-day select,#app #main .queue-header select{font-weight:460}
+ #app #main .inbox-title .harbor-tab{font-weight:500}
+ #app #main .inbox-title .harbor-tab[aria-pressed=true]{font-weight:620;color:var(--link)}
+}
+@media screen and (min-width:761px) and (max-height:805px){
+ #app #main #shell-body .task-reader .reading-body .subject-line{margin-top:12px}
+ #app #main #shell-body .task-reader .reading-body dl.task-context{margin:12px 0 16px}
+ #app #main #shell-body .task-reader .reading-body .reader-exam{margin-top:14px;padding-top:12px}
+ #app #main #shell-body .task-reader .exam-path li{min-height:34px}
+}
+@media screen and (max-width:760px){
+ #app #shell-body .ar-reader:not(.ar-compact) .attention-row{
+  grid-template-columns:34px 1fr auto 14px;grid-template-areas:"tile who when arrow" "tile place place arrow";column-gap:8px
+ }
+ #app #main .inbox-title .inbox-actions:has(.new-exam){gap:5px}
+}
+@media (prefers-reduced-motion:no-preference){
+ #app #main .task-reader .reading-body,#app .ar-paper{animation-duration:.15s}
+ #app #main:has(.inbox-item:focus-visible,.attention-row:focus-visible) :is(.reading-body,.ar-paper){animation:none}
+}
+
+@media screen{
+ #app #shell-body .ar-reader[data-view=awaiting] .ar-list-head{gap:2px 6px;padding-inline:14px;line-height:18px}
+ #app .ar-reader[data-view=awaiting] .ar-list-head span{color:var(--ink);font-weight:540}
+ #app .ar-reader[data-view=awaiting] .ar-list-head small{display:block;font-size:12px;font-weight:420}
+ #app .ar-reader .ar-unnotified{display:inline-flex;align-items:center;gap:3px;min-height:44px;
+  border:0;border-radius:6px;padding:0 4px;font-size:13px;font-weight:500;
+  background:none;color:var(--link)}
+ #app .ar-reader .ar-unnotified:hover{background:var(--hover)}
+ #app .ar-reader .ar-unnotified svg{width:16px;height:16px}
+}
+
+/* Align urgency headings with dates in both daily queues. */
+@media screen and (min-width:761px) {
+ #app #main #shell-body :is(.ar-rows .ar-group,.inbox-queue .due-heading) {
+   font-size:13px;line-height:20px;font-weight:600;gap:7px;
+ }
+ #app #main #shell-body :is(.ar-rows .ar-group,.inbox-queue .due-heading)::after {
+   content:"";flex:1;border-top:1px solid var(--line);margin-inline-start:5px;
+ }
+ #app #main #shell-body :is(.ar-rows .ar-group,.inbox-queue .due-heading) span {
+   color:inherit;font-variant-numeric:tabular-nums;font-weight:520;
+ }
+ #app #main #shell-body :is(.ar-reader .ar-group:has(+ [data-priority=urgent]),.inbox-queue .due-heading[data-urgency=overdue]) {
+   color:var(--alert);
+ }
+ #app #main #shell-body :is(.ar-reader .ar-group:has(+ [data-priority=today]),.inbox-queue .due-heading[data-urgency=today]) {
+   color:var(--warm);
+ }
+ @container (max-width:690px) {
+   #app #main #shell-body .ar-reader:not(.ar-compact) .attention-row{
+     grid-template-columns:34px minmax(0,1fr) auto 14px;
+     grid-template-areas:"tile who when arrow" "tile place place arrow";column-gap:9px;
+   }
+ }
+}
+
+/* Desktop feedback: keep layout stable; motion follows the control, not the page. */
+@media screen and (min-width:761px) {
+ #app .desk-shell {
+   --touch-ease:cubic-bezier(.2,.78,.24,1);
+ }
+ #app #desk-rail :is(.rail-item,[data-layout=group]),
+ #app .deskbar :is([data-layout=fold],.scope-open,.search-open,.account,.icon-action),
+ #app .desk-pop .pop-link {
+   transition:background-color 150ms var(--touch-ease),color 150ms var(--touch-ease),
+     box-shadow 150ms var(--touch-ease),transform 150ms var(--touch-ease);
+ }
+ #app #desk-rail :is(.rail-item,[data-layout=group]):focus-visible,
+ #app .deskbar :is([data-layout=fold],.scope-open,.search-open,.account,.icon-action):focus-visible,
+ #app .desk-pop .pop-link:focus-visible {
+   outline:2px solid var(--accent,#1c54d1);outline-offset:-2px;
+ }
+ #app #desk-rail .rail-group [data-layout=group]:hover {background:#eaedf2}
+ #app .deskbar [popovertarget]:has(+ .desk-pop:popover-open) {
+   background:var(--picked);box-shadow:inset 0 0 0 1px rgb(31 53 85 / .08);
+ }
+ /* Selected is a location, not a hover state. Retain the marker on both
+    the full rail and the compact icon rail without shifting either layout. */
+ #app #desk-rail .rail-fold .rail-item[aria-current=page],
+ #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false] {
+   position:relative;color:#194998;background:#e5edfb;
+ }
+ #app #desk-rail .rail-fold .rail-item[aria-current=page]::before,
+ #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false]::before {
+   display:block;position:absolute;content:"";inline-size:3px;block-size:14px;
+   inset-inline-start:0;inset-block-start:50%;translate:0 -50%;
+   border-radius:2px;background:currentColor;pointer-events:none;
+ }
+ #app #desk-rail .rail-fold .rail-item[aria-current=page]:hover,
+ #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false]:hover {
+   background:#dce8fb;
+ }
+ #app #desk-rail .rail-item[aria-current=page] b {color:#194998;background:#fff}
+ #app .deskbar .global-tools .search-open:focus-visible {border-color:var(--focus)}
+
+ /* The panels scroll independently under pinned headers. Reserve those
+    headers' footprint when bringing a keyboard target back into view. */
+ #app #shell-body>.review-grid>.preview.task-reader,
+ #app #shell-body .ar-reader #attention-detail,
+ #app #shell-body .inbox-table #workbench-list {
+   scroll-padding-block:60px 10px;
+ }
+ #app #main #shell-body>.inbox-grid .task-row.inbox-item[aria-pressed=true]:hover {
+   background:#e3edfc;
+ }
+}
+@media screen and (min-width:761px) and (forced-colors:active) {
+ #app #desk-rail :is(.rail-item,[data-layout=group]):focus-visible {
+   outline:2px dashed Highlight;outline-offset:-3px;
+ }
+ #app #desk-rail .rail-fold .rail-item[aria-current=page]::before,
+ #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false]::before {
+   forced-color-adjust:none;background:Highlight;
+ }
+}
+@media screen and (min-width:761px) and (prefers-reduced-motion:no-preference) {
+ #app #desk-rail :is(.rail-item,[data-layout=group]):active,
+ #app .deskbar :is([data-layout=fold],.scope-open,.search-open,.account,.icon-action):active,
+ #app .desk-pop .pop-link:active {
+   transform:scale(.98);transition-duration:65ms;
+ }
+ #app #desk-rail .rail-fold {
+   transition:grid-template-rows 215ms var(--touch-ease),opacity 145ms var(--touch-ease);
+ }
+ #app .desk-pop:popover-open {
+   animation:desk-touch-open 175ms cubic-bezier(.2,.78,.24,1);
+ }
+ @keyframes desk-touch-open {
+   from {opacity:0;transform:translateY(-5px) scale(.985)}
+   to {opacity:1;transform:none}
+ }
+}
+
+/* Entry: the workspace is the product; keep the login visually quiet. */
+#app .entry-refined {
+ --entry-ink:#192736;
+ --entry-muted:#536476;
+ --entry-border:#d9e0e7;
+ display:block; min-block-size:100dvh;padding:0;
+ background:radial-gradient(ellipse at 51% 12%,#fff 0,#f9fbfc 37%,transparent 72%),#eff3f6;
+ color:var(--entry-ink);
+}
+#app .entry-refined .entry-pair {
+ display:grid;grid-template: auto 1fr auto / minmax(0,1fr);
+ width:min(100%,1440px);min-height:100dvh;margin-inline:auto;padding:0 clamp(20px,5vw,76px);
+ border:0;border-radius:0;overflow:visible;background:none;box-shadow:none;
+}
+.entry-refined .entry-shell-head {
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ min-height:78px;border-bottom:1px solid #dce3e8;
+}
+.entry-refined .entry-shell-name {display:flex;align-items:center;gap:10px;font-size:14px;font-weight:610}
+.entry-refined .entry-shell-name svg {width:23px;height:23px;color:#184c86}
+.entry-refined .entry-shell-mode {
+ display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid #d9e2e9;border-radius:999px;
+ background:#ffffffaf;color:#4b6074;font-size:12px;white-space:nowrap;
+}
+.entry-refined .entry-shell-mode::before {content:"";width:6px;height:6px;border-radius:50%;background:#3a806e}
+#app .entry-refined .login-box {
+ --ink:var(--entry-ink);--sub:var(--entry-muted);
+ width:min(100%,440px);margin:clamp(24px,6vh,72px) auto;padding:clamp(22px,3.2vw,36px);
+ border:1px solid #e1e6ec;border-radius:22px;background:#fff;
+ box-shadow:0 22px 65px #142f4810,0 2px 4px #142f4808;
+}
+.entry-refined .entry-emblem {
+ width:48px;height:48px;display:grid;place-items:center;margin:0 0 22px;
+ border:1px solid #dae6f1;border-radius:14px;color:#184c86;background:#f1f6fb;
+ box-shadow:inset 0 1px 0 #fff;
+}
+.entry-refined .entry-emblem svg{width:25px;height:25px}
+#app .entry-refined .login-box h1 {
+ color:var(--entry-ink);font-size:clamp(26px,3vw,32px);font-weight:650;line-height:1.22;letter-spacing:-.042em;margin:0 0 8px;
+}
+#app .entry-refined .entry-lead {color:var(--entry-muted);font-size:14px;line-height:1.55}
+#app .entry-refined form {margin-top:25px;gap:15px}
+#app .entry-refined .auth-control input {
+ min-height:46px;border:1px solid var(--entry-border);border-radius:10px;
+ background:#fbfcfd;box-shadow:none;
+ transition:background-color 145ms ease,border-color 145ms ease,box-shadow 145ms ease;
+}
+#app .entry-refined #login .auth-control input:is([name=username],[name=password])::placeholder {color:var(--entry-muted)}
+#app .entry-refined .auth-control input:focus {
+ background:#fff;border-color:#5181b8;outline:2px solid #275b9636;outline-offset:1px;
+}
+#app .entry-refined form .primary {
+ min-height:46px;border:1px solid #153e68;border-radius:10px;background:#194d7e;color:#fff;
+ box-shadow:0 1px 2px #19395724;
+ transition:background-color 145ms ease,transform 145ms cubic-bezier(.2,.78,.24,1);
+}
+#app .entry-refined form .primary:enabled:hover {background:#143d67}
+#app .entry-refined .demo-label {margin:23px 0 11px;color:var(--entry-muted);font-size:12px}
+#app .entry-refined .demo button {
+ min-height:42px;border-color:var(--entry-border);border-radius:10px;background:#fff;color:#304557;
+ box-shadow:none;transition:background-color 145ms ease,transform 145ms cubic-bezier(.2,.78,.24,1);
+}
+#app .entry-refined .demo button:hover {background:#f0f5f9}
+#app .entry-refined button:focus-visible {outline:2px solid #28629f;outline-offset:3px}
+#app .entry-refined .entry-foot {margin-top:22px;color:var(--entry-muted);text-align:center;line-height:1.45}
+.entry-refined .entry-shell-foot {
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;
+ min-height:64px;padding:12px 0;border-top:1px solid #dce3e8;color:#506377;font-size:12px;text-align:center;
+}
+@media(prefers-reduced-motion:no-preference) {
+ #app .entry-refined :is(form .primary,.demo button):enabled:active{transform:scale(.985);transition-duration:65ms}
+}
+@media(max-width:540px) {
+ .entry-refined .entry-shell-head {min-height:61px}
+ #app .entry-refined .login-box {margin:24px auto;border-radius:18px}
+ .entry-refined .entry-shell-foot {min-height:49px}
+}
+
+/* Blue-hour campus artwork uses the existing login-only image route. */
+#app .entry-refined {
+ background-color:#14243a;
+ background-image:linear-gradient(180deg,rgba(9,18,33,.38),rgba(10,24,43,.08) 34%,rgba(10,22,39,.10) 62%,rgba(7,15,27,.74)),url("./factory.png");
+ background-repeat:no-repeat;background-size:cover;background-position:center 56%;
+}
+#app .entry-refined .entry-shell-head,
+#app .entry-refined .entry-shell-foot {border-color:#dce9fa36;color:#ecf3ff}
+#app .entry-refined .entry-shell-name svg {color:#f1f7ff}
+#app .entry-refined .entry-shell-mode {
+ background:#102036a8;border-color:#b0c9eb52;color:#edf5ff;
+}
+#app .entry-refined .entry-shell-mode::before {background:#83c9ae}
+#app .entry-refined .login-box {
+ box-shadow:0 28px 90px #07122273,0 3px 10px #07122228;
+}
+@media(max-width:540px) {
+ #app .entry-refined {background-position:66% center}
+}
+
+/* Preserve space for the existing login caution below an error on short desktop screens. */
+@media screen and (min-width:961px) and (max-height:760px) {
+ #app .entry-refined .login-box {margin-block-start:12px}
+}
+
+/* Audit wording: identifiers are secondary to the action and typed at the target. */
+#app .ledger[data-table="audit"] .audit-explainer {
+ margin:0 0 12px;color:var(--sub,#526171);font-size:13px;line-height:1.5;
+}
+#app .ledger[data-table="audit"] :is(.audit-reading,.audit-target) {
+ display:grid;gap:3px;min-width:0;line-height:1.36;white-space:normal;
+}
+#app .ledger[data-table="audit"] :is(.audit-reading,.audit-target) strong {
+ font-weight:560;font-size:inherit;
+}
+#app .ledger[data-table="audit"] :is(.audit-reading,.audit-target) small {
+ color:var(--sub,#526171);font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;
+}
+
+/* At projector widths, share excess timestamp space with the record description. */
+@media screen and (min-width: 961px) and (forced-colors: none) {
+ @container (min-width: 767px) and (width < 880px) {
+  #app .ledger[data-table="audit"] #ledger-results:not([data-custom-columns]) th:has(> .ledger-sort[data-column="2"]) { width: 23%; }
+  #app .ledger[data-table="audit"] #ledger-results:not([data-custom-columns]) th:has(> .ledger-sort[data-column="4"]) { width: 23.5%; }
+ }
+}
+
+/* Give audit targets room at desk widths; leave custom column sets and compact panes alone. */
+@media screen and (forced-colors: none) {
+ @container (min-width: 880px) {
+  #app .ledger[data-table="audit"] #ledger-results:not([data-custom-columns]) th:has(> .ledger-sort[data-column="0"]) { width: 28%; }
+  #app .ledger[data-table="audit"] #ledger-results:not([data-custom-columns]) th:has(> .ledger-sort[data-column="2"]) { width: 20%; }
+  #app .ledger[data-table="audit"] #ledger-results:not([data-custom-columns]) th:has(> .ledger-sort[data-column="4"]) { width: 24%; }
+ }
+}
+
+/* One compact switcher connects the three queues to the work below.
+   The label names the group; all three segments keep a visible affordance. */
+@media screen {
+ #app #main .inbox-title .harbor-overview {
+  display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:stretch;
+  width:fit-content;max-width:100%;min-width:0;padding:0;gap:0;
+  background:#f5f7fa;border:1px solid #cbd5e2;border-radius:9px;
+ }
+ #app #main .inbox-title .harbor-overview::before {display:none}
+ #app #main .inbox-title .harbor-queue-label {
+  display:flex;align-items:center;padding-inline:12px;
+  color:#4b5d71;font-size:12px;font-weight:550;line-height:18px;white-space:nowrap;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab {
+  display:inline-flex;flex:0 0 auto;justify-content:center;align-items:center;gap:8px;
+  height:auto;min-height:44px;max-width:100%;padding:7px 12px;
+  color:#344a62;font-weight:570;line-height:20px;cursor:pointer;
+  border:0;border-inline-start:1px solid #cbd5e2;border-radius:0;background:#fff;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab:last-child {border-radius:0 8px 8px 0}
+ #app #main .inbox-title .harbor-overview .harbor-tab-label {font-weight:inherit}
+ #app #main .inbox-title .harbor-overview .harbor-tab-meaning {
+  position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab-count {
+  display:inline-flex;gap:3px;align-items:baseline;justify-content:center;
+  min-width:26px;padding:1px 6px;border:1px solid transparent;border-radius:999px;
+  background:#edf1f5;color:#41546a;white-space:nowrap;line-height:16px;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab b {
+  color:inherit;font-size:12px;line-height:16px;font-weight:620;white-space:nowrap;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab-count small:not(.visually-hidden) {font-size:11px;color:inherit}
+ #app #main .inbox-title .harbor-overview .harbor-tab:not([aria-pressed=true]):hover {
+  color:var(--ink);background:#edf1f6;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true] {
+  color:#193f76;font-weight:660;background:#e7effb;border-inline-start-color:#cbd5e2;
+  box-shadow:inset 0 -3px #2c66a6;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true]:hover {background:#dce9fc}
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true] .harbor-tab-count {
+  color:#204777;background:#d4e4f7;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab:focus-visible {
+  outline:2px solid var(--focus,#2967ee);outline-offset:-5px;position:relative;z-index:1;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab:focus-visible::before {content:none}
+}
+@media screen and (min-width:761px) {
+ #app #main #shell-body .inbox-title:has(.harbor-overview) {
+  height:auto;min-height:var(--work-height);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+  grid-template-rows:minmax(38px,max-content) auto;gap:5px 12px;
+ }
+ #app #main .inbox-title .harbor-overview {grid-area:2/1/3/-1;justify-self:start}
+}
+@media screen and (max-width:760px) {
+ #app #main .inbox-title .harbor-overview {
+  display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ #app #main .inbox-title .harbor-queue-label {
+  position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab {
+  flex-wrap:wrap;align-content:center;gap:2px 4px;padding:7px 3px;font-size:13px;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab[data-board=tasks] {
+  border-inline-start:0;border-radius:8px 0 0 8px;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab-count {padding-inline:4px}
+}
+@media screen and (forced-colors:active) {
+ #app #main .inbox-title .harbor-overview {border-color:ButtonText}
+ #app #main .inbox-title .harbor-overview .harbor-tab {border-inline-start-color:ButtonText}
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true] {
+  color:HighlightText;background:Highlight;forced-color-adjust:none;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab:focus-visible {
+  outline-color:Highlight;outline-style:dashed;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true]:focus-visible {outline-color:HighlightText}
+ #app #main .inbox-title .harbor-overview .harbor-tab-count {border-color:ButtonText}
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true] .harbor-tab-count {
+  color:HighlightText;background:Highlight;border-color:HighlightText;
+ }
+}
+
+#app .ledger-active-filters:not([hidden]) {
+ display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:0 0 100%;margin:1px 0 3px;
+}
+#app .ledger-active-filters .active-ledger-filter {
+ display:inline-flex;align-items:center;gap:8px;min-height:29px;padding:3px 8px;
+ border:1px solid #d6e4f1;border-radius:7px;background:#f1f6fb;color:#244c70;font-size:12px;
+}
+#app .ledger-active-filters .active-ledger-filter:hover {background:#e4eff8}
+#app .ledger-active-filters .active-ledger-filter:focus-visible {outline:2px solid #326c9e;outline-offset:2px}
+#app .ledger-active-filters .ledger-chip-undo {
+ background:none;border:0;color:var(--link,#285986);min-height:29px;padding:3px 8px;
+ font-size:12px;text-decoration:underline;text-underline-offset:2px;
+}
+
+/* A desktop zoom can show the compact fixed toolbar. Keep the focused
+   workbench row above it when returning from the directory with the keyboard. */
+@media screen and (max-width:760px){
+ #app #main #shell-body>.inbox-grid #workbench-list .task-row.inbox-item{
+  scroll-margin-block-end:calc(72px + env(safe-area-inset-bottom));
+ }
+}
+
+/* A confirmed examination receipt is not the amber message used for warnings. */
+@media screen and (min-width:761px) {
+ #app #list-exam-receipt.notice {
+  background-color:#eef7f3;color:var(--text);
+  border-inline-start:3px solid var(--success);
+  padding-block:8px;
+ }
+ #app #list-exam-receipt h2 {
+  margin:0;color:var(--ink);font-size:18px;font-weight:640;line-height:1.3;
+ }
+ #app #list-exam-receipt p {margin:3px 0 0;line-height:1.45}
+}
+
+/* 今日工作 · Desktop reading hierarchy. Shared record drawers and mobile
+   views keep their own layout. Real urgency is written, not color-only. */
+@media screen and (min-width:761px) {
+ #app .desk-shell+#main.edge.content:has(.inbox-title .harbor-overview) {
+   --work-pad:14px;--work-height:89px;--work-gap:10px;
+   --day-neutral:#f2f4f6;--day-marker:#455568;--day-quiet:#526273;--day-overdue:#a3352b;
+ }
+ #app #main .inbox-title h1{font-size:28px;line-height:36px;letter-spacing:-.025em}
+ #app #main .inbox-title .work-context time{color:var(--day-quiet,var(--sub));font-variant-numeric:tabular-nums}
+ #app #main .inbox-title .inbox-actions .new-exam{
+   color:var(--day-quiet,var(--text));border-color:var(--desk-control);box-shadow:none
+ }
+ #app #main .inbox-title .inbox-actions .new-exam:hover{color:var(--ink);background:var(--soft)}
+ #app #main #shell-body:has(>.inbox-title) > :is(.inbox-grid,.ar-reader) .name-tile{
+   color:#48596a;background:#e9edf1
+ }
+ #app #main #shell-body:has(>.inbox-title) > .inbox-grid .inbox-item.task-row[aria-pressed=true],
+ #app #main #shell-body:has(>.inbox-title) > .ar-reader .attention-row[aria-pressed=true] {
+   background:var(--day-neutral);box-shadow:inset 3px 0 var(--day-marker);
+ }
+ #app #main #shell-body:has(>.inbox-title) > .inbox-grid .inbox-item.task-row[aria-pressed=true]:hover,
+ #app #main #shell-body:has(>.inbox-title) > .ar-reader .attention-row[aria-pressed=true]:hover {background:#e9edf1}
+ #app #main #shell-body:has(>.inbox-title) > .inbox-grid .inbox-item.task-row[aria-pressed=true] .task-title strong,
+ #app #main #shell-body:has(>.inbox-title) > .ar-reader .attention-row[aria-pressed=true] strong{
+   color:var(--ink);font-weight:620
+ }
+ #app #main #shell-body:has(>.inbox-title) > .inbox-grid .inbox-item.task-row :is(.when.late,[data-priority=urgent]),
+ #app #main #shell-body:has(>.inbox-title) > .inbox-grid .due-heading[data-urgency=overdue],
+ #app #main #shell-body:has(>.inbox-title) > .inbox-grid #workbench-task-preview .reader-overdue {
+   color:var(--day-overdue)
+ }
+ #app #main #shell-body > .inbox-grid #workbench-task-preview .reader-overdue {
+   background:none;padding:0;color:var(--day-overdue);font-weight:590
+ }
+ #app #main #shell-body > .inbox-grid #workbench-task-preview .reader-status[data-status=open] {
+   background:#f6f1e8;color:#7c5428
+ }
+ #app #main #shell-body > .inbox-grid #workbench-task-preview .reading-body .followups .fu-handoff{
+   margin:0;padding:6px 0 4px;border:0;border-block-start:1px solid var(--line);border-radius:0;background:none
+ }
+ #app #main #shell-body > .inbox-grid #workbench-task-preview .followups:not(:has(.fu-log[open])) .fu-handoff-latest{
+   display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0;padding:1px 0 0;border:0
+ }
+ #app #main #shell-body > .inbox-grid #workbench-task-preview .followups:not(:has(.fu-log[open])) .fu-handoff-latest > p{
+   flex:1 1 225px;margin:0
+ }
+ #app #main #shell-body > .inbox-grid #workbench-task-preview .fu-handoff-head button.fu-next,
+ #app #main #shell-body > .inbox-grid #workbench-task-preview .fu-log>summary,
+ #app #main #shell-body > .inbox-grid #workbench-task-preview .reader-exam .record-hop {color:#375b79}
+ #app #main #shell-body > .inbox-grid #workbench-task-preview :is(.fu-handoff-head button.fu-next,.fu-log>summary,.reader-exam .record-hop):hover {
+   color:var(--link);text-decoration:underline;text-underline-offset:3px
+ }
+}
+@media screen and (min-width:761px) and (forced-colors:active){
+ #app #main #shell-body:has(>.inbox-title) > .inbox-grid .inbox-item.task-row[aria-pressed=true],
+ #app #main #shell-body:has(>.inbox-title) > .ar-reader .attention-row[aria-pressed=true]{border-inline-start:3px solid Highlight}
+}
+
+/* Feedback only while a workbench detail button is held. */
+@media screen {
+  #app #main #shell-body > .inbox-grid #workbench-task-preview :is(
+    .reader-ticket > button.record-hop[data-kind=actions],
+    .reader-exam > .reader-heading > button.record-hop[data-kind=exams]
+  ):enabled:active {
+    background-color: var(--picked);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Workbench notice/signature only: native held paint, with no motion. */
+@media screen {
+  #app #main #shell-body > .inbox-grid #workbench-task-preview
+    .reader-exam .exam-path > li[data-stage=next] button.track-action[data-a=quick-note]:is([data-command=notice],[data-command=receipt]):enabled:active {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference) {
+  #app #main #shell-body > .inbox-grid #workbench-task-preview
+    .reader-exam .exam-path > li[data-stage=next] button.track-action[data-a=quick-note]:is([data-command=notice],[data-command=receipt]):enabled:active {
+    background-color: var(--picked);
+  }
+}
+
+@property --oh-desk-rail-edge {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@media screen and (min-width:961px) and (prefers-reduced-motion:no-preference) {
+ html {
+   --oh-desk-rail-edge: var(--rail);
+ }
+ html:has(#app .desk-shell):not([data-sizing],[data-breakpoint]) {
+   transition: --oh-desk-rail-edge var(--rail-anim);
+ }
+ html:not([data-peek]) #app .desk-shell #desk-rail {
+   width: var(--oh-desk-rail-edge);
+   overflow-x: clip;
+ }
+ #app .desk-shell + #main.edge.content {
+   margin-left: var(--oh-desk-rail-edge);
+   transition-property: none;
+ }
+ #app #rail-grip {
+   left: calc(var(--oh-desk-rail-edge) - 4px);
+   transition-property: none;
+ }
+}
+
+/* Keep the date beside Today even at projector widths. Only enlarged text can grow this row. */
+@media screen and (min-width:761px) and (max-width:1060px) {
+ #app #main #shell-body .inbox-title:has(.harbor-overview){
+  height:auto;min-height:var(--work-height);grid-template-rows:minmax(38px,max-content) auto
+ }
+ #app #main #shell-body .inbox-title:has(.harbor-overview)>.today-label{
+  grid-column:1 / 3;min-width:0
+ }
+ #app #main #shell-body .inbox-title>.today-label>.work-context{display:block;min-width:0}
+ #app #main #shell-body .inbox-title>.today-label>.work-context>time{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* The folded desktop directory stays readable without competing with the work area. */
+@media screen and (min-width:961px) and (forced-colors:none) {
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-group+.rail-group {
+   border-top-color:transparent;
+   background:linear-gradient(var(--line),var(--line)) top center / 24px 1px no-repeat;
+ }
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short]:not([aria-current=page]) svg {
+   width:17px;height:17px
+ }
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short]:not([aria-current=page])::after {
+   font-weight:450
+ }
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short][aria-current=page] svg {
+   width:20px;height:20px
+ }
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short][aria-current=page]::after {
+   font-weight:650
+ }
+}
+
+/* Today's Work: one task workspace, not cards inside cards. The toolbar
+   separates keyboard controls from the records; the active task action
+   stands on its own and keeps the existing order and hit size. */
+@media screen and (min-width:761px) and (forced-colors:none) {
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > :is(.review-grid.inbox-grid,.ar-reader) {
+  border-color:#d5dfe9;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid .queue-header,
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader .ar-list-head {
+  background:#eef2f7;border-bottom-color:#d7e0eb;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid .task-reader .reader-bar,
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader .ar-bar {
+  background:#fafbfd;border-bottom-color:#dce4ee;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid #workbench-task-preview .reading-body .preview-tools {
+  background:none;border:0;border-radius:0;padding:0;gap:10px;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid #workbench-task-preview .preview-tools .btn:not(.primary):not(:hover,:focus-visible) {
+  border-color:#d7e0eb;background:white;
+ }
+}
+
+/* 今日工作 · Typography roles apply across the three queues, not the
+   navigation rail, cross-record drawers, or the chosen system typeface. */
+@media screen and (min-width:761px) {
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) {
+  --today-display:30px;--today-record:23px;--today-section:15px;
+  --today-text:14px;--today-control:13px;--today-meta:12px;
+ }
+ #app #main #shell-body > .inbox-title:has(.harbor-overview) h1 {
+  font-size:var(--today-display);font-weight:660;line-height:36px;letter-spacing:0;
+ }
+ #app #main #shell-body > .inbox-title:has(.harbor-overview) .work-context time {
+  font-size:var(--today-control);line-height:19px;font-weight:450;letter-spacing:0;
+ }
+ #app #main #shell-body > .inbox-title:has(.harbor-overview) .harbor-tab {
+  font-size:var(--today-text);line-height:20px;
+ }
+ #app #main #shell-body > .inbox-title:has(.harbor-overview) .harbor-tab-count small:not(.visually-hidden) {
+  font-size:var(--today-meta);
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid #workbench-task-preview .reader-heading h2,
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader .ar-paper .ar-heading h2 {
+  font-size:var(--today-record);line-height:31px;font-weight:620;letter-spacing:0;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid #workbench-task-preview :is(.reader-exam h3,.fu-handoff-head strong),
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader .ar-paper h3 {
+  font-size:var(--today-section);line-height:22px;font-weight:620;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid .inbox-queue :is(.inbox-item.task-row .task-title strong,.brief-name strong),
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader .attention-row strong {
+  font-size:var(--today-text);line-height:21px;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid #workbench-task-preview .subject-line .record-hop {
+  font-size:var(--today-section);line-height:22px;font-weight:600;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid #workbench-task-preview :is(.task-context dd,.fu-handoff-latest>p),
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader .ar-paper dd {
+  font-size:var(--today-text);line-height:21px;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+  :is(.task-row .case-subject,.queue-header select,.queue-more,#workbench-task-preview .reader-ticket,#workbench-task-preview .reader-role,
+      #workbench-task-preview .reader-overdue,#workbench-task-preview .reader-due,#workbench-task-preview .reader-exam .record-hop),
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader
+  :is(.attention-row .ar-position,.attention-row time,.ar-day select,.ar-bar,.ar-paper dt,.ar-paper .ar-heading span,.ar-dept,.ar-next p) {
+  font-size:var(--today-control);line-height:19px;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+  :is(.task-row .when,.task-row .row-status,.brief-name small,#workbench-task-preview .fu-handoff-latest>span),
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader .ar-group {
+  font-size:var(--today-meta);line-height:18px;
+ }
+}
+
+/* Keep the short deadline label readable when the adjacent native select
+   sizes itself from a particularly long responsibility name. */
+@media screen and (min-width:761px) {
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+   .queue-filter-controls:has(>.owner-choice) > .deadline-choice:not(.owner-choice) {
+  flex-shrink:0;min-inline-size:calc(4 * var(--today-control) + 45px);
+ }
+}
+
+/* A wide Today's Work table keeps useful scan distances; the detail takes
+   the remaining space. Narrow layouts and all four table tracks stay intact. */
+@media screen and (min-width:761px) {
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .review-grid.inbox-grid.inbox-table {
+  grid-template-columns:minmax(336px,min(46%,540px)) minmax(0,1fr);
+ }
+}
+
+/* The unfiltered Today toolbar needs only its two selected labels.
+   Once a filter changes, restore natural space for the chosen option and
+   let the ledger/reset actions wrap together rather than clipping them. */
+@media screen and (min-width:761px) {
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+   .queue-header:not(:has([data-a=clear-queue])) > .queue-filter-controls {
+  flex-basis:auto;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+   .queue-header:not(:has([data-a=clear-queue])) .queue-filter-controls > .deadline-choice {
+  min-inline-size:auto;flex:none;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+   .queue-header:not(:has([data-a=clear-queue])) .queue-filter-controls select {
+  inline-size:calc(var(--today-filter-glyphs,4) * 1em + 41px);
+  padding-inline-end:17px;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+   .queue-header:not(:has([data-a=clear-queue])) .queue-filter-controls .owner-choice {
+  --today-filter-glyphs:5;
+ }
+}
+
+/* With room on the projector, keep the actual task view switch identifiable. */
+@supports (container-type: inline-size) {
+ @media screen and (min-width: 961px) and (max-width: 1060px) {
+  #app #main #shell-body > .inbox-title:has(> .harbor-summary > .harbor-overview [data-board="tasks"][aria-pressed="true"]) {
+   container: today-header / inline-size;
+  }
+  @container today-header (min-width: 740px) {
+   #app #main #shell-body > .inbox-title:has(> .harbor-summary > .harbor-overview [data-board="tasks"][aria-pressed="true"]) > .inbox-actions .layout-control > span {
+    display: inline;
+   }
+  }
+ }
+}
+
+
+/* Provide readable labels on a projected or wide desktop without changing
+   the expanded directory or the narrow/mobile navigation. */
+@media screen and (min-width:1100px) {
+ /* Hover preview overlays the ledger; keep its folded offset in either state. */
+ html[data-fold] {--rail:76px}
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short]::after {
+  font-size:13px;line-height:16px;letter-spacing:0
+ }
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item[data-short="三维厂区"]::after {
+  font-weight:600
+ }
+}
+
+
+/* First-use desktop directory: full names, a quiet group hierarchy and a
+   unmistakable selected page. Keep the existing palette, focus and rail resize. */
+@media screen and (min-width:1200px) and (forced-colors:none) {
+ html:not([data-fold]) #app #desk-rail #nav-global-links {
+   padding:14px 13px;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-group+.rail-group {
+   margin-top:12px;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-group [data-layout=group] {
+   color:#526071;
+   margin-bottom:4px;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-group [data-layout=group] span {
+   font-weight:600;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-fold .rail-item {
+   height:40px;
+   font-size:14px;
+   font-weight:500;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-fold .rail-item[aria-current=page],
+ html:not([data-fold]) #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false] {
+   background:#dce8fb;
+   color:#194998;
+   font-weight:650;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-fold .rail-item[aria-current=page]:hover {background:#d3e2fa}
+}
+/* The four-character compact labels distinguish workplace hazards, exposure
+   measurements and employee exams even when the user intentionally folds. */
+@media screen and (min-width:761px) {
+ html[data-fold]:not([data-peek]) #app #desk-rail .rail-item:is([data-revisit=measurements],[data-revisit=hazards],[data-revisit=exams])::after {
+   white-space:nowrap;
+   letter-spacing:0;
+ }
+}
+
+/* Short desktop/projector: keep the complete expanded directory discoverable.
+   Compact/tablet/mobile navigation and normal tall-desktop spacing are unchanged.
+   The directory remains scrollable for added modules or an even shorter window. */
+@media screen and (min-width:961px) and (max-height:830px) {
+ html:not([data-fold]) #app #desk-rail #nav-global-links {
+   padding-block:8px;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-group+.rail-group {
+   margin-top:7px;
+   padding-top:0;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-group [data-layout=group] {
+   margin-bottom:2px;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-fold .rail-item {
+   height:37px;
+   min-height:37px;
+ }
+ html:not([data-fold]) #app #desk-rail .rail-fold .rail-item:first-child {
+   margin-top:1px;
+ }
+}
+
+/* Blue selection and primary actions. Light selected surfaces with a thin
+   blue accent preserve the original navigation hierarchy without adding dark
+   panels. Keep existing control dimensions and responsive behavior. */
+@media screen and (forced-colors:none) {
+ #app #desk-rail .rail-group [data-layout=group] {color:#303a47}
+ #app #desk-rail .rail-group [data-layout=group] span {font-weight:620}
+ #app #desk-rail .rail-fold .rail-item:not([aria-current=page]) {color:#303843}
+ #app #desk-rail .rail-fold .rail-item:not([aria-current=page]) svg {color:#585f6a}
+ #app #desk-rail .rail-fold .rail-item[aria-current=page],
+ #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false],
+ html:not([data-fold]) #app #desk-rail .rail-fold .rail-item[aria-current=page],
+ html:not([data-fold]) #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false] {
+   background:#e5eefc;color:#2054af;font-weight:620;
+ }
+ #app #desk-rail .rail-fold .rail-item[aria-current=page]:hover,
+ #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false]:hover,
+ html:not([data-fold]) #app #desk-rail .rail-fold .rail-item[aria-current=page]:hover,
+ html:not([data-fold]) #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false]:hover {
+   background:#d7e6fc;color:#194998;
+ }
+ #app #desk-rail .rail-fold .rail-item[aria-current=page]::before,
+ #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false]::before {
+   background:#3574dc;
+ }
+ #app #desk-rail .rail-fold .rail-item[aria-current=page]:focus-visible,
+ #app #desk-rail .rail-group:has(.rail-item[aria-current=page]) [data-layout=group][aria-expanded=false]:focus-visible {
+   outline-color:#2864d6;
+ }
+ #app #desk-rail .rail-fold .rail-item[aria-current=page] b {
+   background:#d2e2fc;color:#2454a0;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-queue-label {
+   color:#424b57;font-weight:610;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab:not([aria-pressed=true]) {
+   color:#293545;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true] {
+   background:#e5eefc;color:#2054af;box-shadow:inset 0 -3px #3574dc;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true]:hover {
+   background:#d7e6fc;color:#194998;
+ }
+ #app #main #shell-body > .inbox-title .harbor-overview .harbor-tab[aria-pressed=true] .harbor-tab-count {
+   color:#2054af;background:#d3e3fc;
+ }
+ #app #main #shell-body > .inbox-title .harbor-overview .harbor-tab[aria-pressed=true] .harbor-tab-count b {
+   color:inherit;background:none;
+ }
+ #app #main #shell-body > .inbox-title .harbor-overview .harbor-tab[aria-pressed=true] .harbor-tab-count small:not(.visually-hidden) {
+   color:#36598b;
+ }
+ #app #main .inbox-title .harbor-overview .harbor-tab[aria-pressed=true]:focus-visible {
+   outline-color:#2864d6;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+  :is(.task-row .when:not(.late),.task-row .row-status,.brief-name small,#workbench-task-preview .reader-due,
+      #workbench-task-preview .reader-role,#workbench-task-preview .fu-handoff-latest>span),
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader
+  :is(.ar-group:not(:has(+[data-priority=urgent],+[data-priority=today])),.attention-row:not([data-priority=urgent],[data-priority=today]) time) {color:#444f5e}
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid .task-row .when.late {
+   color:#a02d26;font-weight:600;
+ }
+}
+@media screen and (min-width:1180px) {
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) {
+   --today-meta:13px;
+ }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+ #app #main .inbox-title .harbor-overview .harbor-tab {
+   transition:background-color 150ms ease,color 150ms ease;
+ }
+}
+
+/* R5 · Daily-work and ledger touch targets. Keep actual control boxes
+   at least 44px (not a pseudo-element over adjoining controls). */
+@media screen and (max-width:760px) {
+ #app #main .inbox-title .inbox-actions :is(.layout-control,.new-exam) {
+   min-width:44px;min-height:44px;min-block-size:44px;
+ }
+ #app #main .inbox-title .inbox-actions .layout-control {
+   padding:8px;justify-content:center;
+ }
+ #app #main .inbox-title .inbox-actions .layout-control > span {display:inline}
+ #app #main #shell-body > .inbox-grid .inbox-queue .queue-header-actions :is(.queue-more,button[data-a=clear-queue]) {
+   min-height:44px;min-block-size:44px;padding-block:7px;padding-inline:6px;
+ }
+ #app #main #shell-body > .inbox-grid .inbox-queue .queue-filter-controls select {
+   min-height:44px;min-block-size:44px;
+ }
+ #app #main #shell-body .ledger-hero .doc-tools > .btn,
+ #app #main .ledger[data-table] .table-tools :is(input[type=search],select,.btn,.catalog-tool),
+ #app #main #ledger-results .pager :is(button,#ledger-size),
+ #app #main .ledger-active-filters :is(.active-ledger-filter,.ledger-chip-undo) {
+   min-height:44px;min-block-size:44px;
+ }
+ #app #main .ledger[data-table] .table-tools :is(input[type=search],select) {font-size:16px}
+ #app #main .ledger[data-table] .table-tools .ledger-filters {align-items:stretch}
+ #app #main #ledger-results .pager button {min-width:44px}
+ /* Keep the search prompt fully available on compact handsets. */
+ #app #main .ledger[data-table] .table-tools .ledger-search {
+   flex:1 1 100%;max-width:none;
+ }
+}
+@media screen and (max-width:355px) {
+ /* At the smallest handset width, two labelled filters still fit. The
+    native arrow remains visible and the controls retain their 44px height. */
+ #app #main .ledger[data-table] .table-tools .ledger-filters select {
+   font-size:14px;padding-inline:8px 23px;
+ }
+ #app #main #shell-body > .inbox-grid .inbox-queue .queue-filter-controls {
+   flex-basis:180px;
+ }
+ #app #main #shell-body > .inbox-grid .inbox-queue .queue-filter-controls > .deadline-choice {
+   flex:1 1 0;max-inline-size:none;
+ }
+ #app #main #shell-body > .inbox-grid .inbox-queue .queue-filter-controls select {
+   width:100%;padding-inline:4px 16px;
+ }
+ #app #main #shell-body > .inbox-grid .inbox-queue .queue-filter-controls .deadline-choice > svg:first-child {
+   display:none;
+ }
+}
+/* On a wide page, emphasise the column labels and operational dates that
+   a presenter actually reads aloud; leave incidental metadata unchanged. */
+@media screen and (min-width:1100px) {
+ #app #main .ledger[data-table] #ledger-results .ledger-scroll thead th,
+ #app #main .ledger[data-table] #ledger-results .ledger-scroll .ledger-sort {
+   font-size:14px;font-weight:600;
+ }
+ #app #main .ledger[data-table] #ledger-results .ledger-scroll tbody
+   :is(td[data-label="检查日期"],td[data-label="下次检查"],td[data-label="下次检查日期"],td[data-label="截止日期"],.ledger-current-followup time) {
+   font-size:14px;font-variant-numeric:tabular-nums;
+ }
+ #app #main #shell-body > .inbox-title:has(.harbor-overview) .work-context time {
+   font-size:14px;line-height:21px;
+ }
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .inbox-grid
+   :is(.task-row .when,#workbench-task-preview .reader-due,#workbench-task-preview .reader-overdue),
+ #app #main #shell-body:has(>.inbox-title .harbor-overview) > .ar-reader .attention-row time {
+   font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;
+ }
+}

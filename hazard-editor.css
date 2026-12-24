@@ -1,0 +1,127 @@
+/* Source-agnostic, isolated hazard editor. Optional theme aliases match the new local shell. */
+.hazard-editor {
+  --haz-panel: var(--white,#fff);
+  --haz-paper: var(--paper,#fbfaf8);
+  --haz-ink: var(--ink,#202123);
+  --haz-muted: var(--muted,#626671);
+  --haz-edge: var(--line,#deddd9);
+  --haz-accent: var(--ink-accent,#383c65);
+  --haz-on: var(--accent-on,#fff);
+  --haz-focus: var(--focus,#46559b);
+  --haz-hover: var(--hover,#eeedea);
+  --haz-quiet: var(--quiet,#f2f0eb);
+  --haz-attention: #704800;
+  --haz-attention-bg: #fcf1db;
+  --haz-danger: #992a38;
+  --haz-danger-bg: #fbebee;
+  --haz-radius: 7px;
+  color-scheme: light;
+  font-family: var(--font,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif);
+  font-size: 14px; line-height: 1.55;
+  color: var(--haz-ink); background: var(--haz-panel);
+  width:min(650px,calc(100vw - 28px)); max-width:650px;
+  max-height:calc(100dvh - 24px);
+  margin:auto;padding:0;border:1px solid var(--haz-edge);border-radius:11px;
+  overflow:auto; overscroll-behavior:contain;
+  box-shadow:0 14px 44px #24243930;
+}
+.hazard-editor::backdrop{background:#27273a55}
+.hazard-editor *,.hazard-editor *::before,.hazard-editor *::after{box-sizing:border-box}
+.hazard-editor [hidden]{display:none!important}
+.hazard-editor :is(h2,h3,p,dl,dd){margin:0}
+.hazard-editor :is(button,input,textarea,select){font:inherit;color:inherit}
+.hazard-editor :is(button,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--haz-focus);outline-offset:2px}
+.hazard-editor .haz-form{margin:0;min-width:0}
+.hazard-editor .haz-head,.hazard-editor .haz-foot{
+  position:sticky;z-index:2;background:var(--haz-panel);
+  min-width:0;padding:13px 19px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.hazard-editor .haz-head{top:0;border-bottom:1px solid var(--haz-edge)}
+.hazard-editor .haz-foot{bottom:0;border-top:1px solid var(--haz-edge)}
+.hazard-editor .haz-head h2{font-size:24px;line-height:1.28;font-weight:660;letter-spacing:0}
+.hazard-editor .haz-kicker{font-size:12px;color:var(--haz-muted);font-variant-numeric:tabular-nums;margin-bottom:3px}
+.hazard-editor .haz-close{min-width:44px;padding-inline:0;font-size:23px;font-weight:420;line-height:1}
+.hazard-editor .haz-content{padding:16px 19px;display:grid;gap:15px}
+.hazard-editor .haz-fields{display:grid;gap:15px;min-width:0}
+.hazard-editor fieldset{border:0;min-width:0;margin:0;padding:0}
+.hazard-editor fieldset+fieldset{border-top:1px solid var(--haz-edge);padding-top:5px}
+.hazard-editor legend{font-size:15px;font-weight:660;color:var(--haz-ink);padding:0 8px 0 0;max-width:100%}
+.hazard-editor .haz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:11px;margin-top:6px}
+.hazard-editor .haz-field{min-width:0;display:grid;align-content:start;gap:4px;font-size:13px;font-weight:590}
+.hazard-editor .haz-field.wide{grid-column:1 / -1}
+.hazard-editor .haz-field>span{display:block;min-width:0;overflow-wrap:anywhere}
+.hazard-editor .haz-field b{color:var(--haz-danger)}
+.hazard-editor .haz-field small,.hazard-editor :is(.haz-match,.haz-policy,.haz-draft){font-size:12px;color:var(--haz-muted);font-weight:400}
+.hazard-editor .haz-policy{margin-top:8px}
+.hazard-editor .haz-match{margin-top:5px;line-height:1.55;color:var(--haz-accent);font-weight:600}
+.hazard-editor .haz-field-scroll{scroll-margin-block:66px 74px}
+.hazard-editor .haz-field :is(input,textarea,select){
+  width:100%;min-width:0;min-height:44px;padding:7px 9px;
+  background:var(--haz-paper);border:1px solid var(--haz-edge);border-radius:var(--haz-radius);
+  font-size:15px;font-weight:430;color:var(--haz-ink);scroll-margin-block:67px 75px;
+}
+.hazard-editor textarea{resize:vertical;min-height:95px;line-height:1.6}
+.hazard-editor .haz-field :is(input,select)[aria-invalid=true]{border-color:var(--haz-danger)}
+.hazard-editor .haz-field .haz-field-error{color:var(--haz-danger)}
+.hazard-editor .haz-alert{scroll-margin-block:67px 75px;padding:11px 12px;border:1px solid var(--haz-edge);border-inline-start:3px solid var(--haz-accent);
+  border-radius:var(--haz-radius);background:var(--haz-quiet);overflow-wrap:anywhere}
+.hazard-editor .haz-alert[data-tone=attention]{background:var(--haz-attention-bg);border-inline-start-color:var(--haz-attention)}
+.hazard-editor .haz-alert h3{font-size:15px;font-weight:650;scroll-margin-block:67px 75px}
+.hazard-editor .haz-alert>p{font-size:13px;line-height:1.6;margin-top:4px}
+.hazard-editor .haz-sent{margin-top:7px}
+.hazard-editor .haz-sent summary{cursor:pointer; min-height:39px;padding:8px 0;color:var(--haz-accent);font-size:13px;font-weight:600}
+.hazard-editor .haz-sent dl{display:grid;grid-template-columns:minmax(65px,110px) minmax(0,1fr);gap:5px 8px;font-size:13px}
+.hazard-editor .haz-sent dd,.hazard-editor .haz-compare p{white-space:pre-wrap;overflow-wrap:anywhere}
+.hazard-editor .haz-compare{margin-top:8px;font-size:13px}
+.hazard-editor .haz-compare-row{
+  display:grid;grid-template-columns:minmax(75px,105px) minmax(0,1fr);gap:6px;
+  border-top:1px solid var(--haz-edge);padding:6px 0;
+}
+.hazard-editor .haz-compare-row dt{font-weight:590}
+.hazard-editor .haz-compare-row dt small{display:block;color:var(--haz-attention);font-size:11px}
+.hazard-editor .haz-compare-row dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hazard-editor .haz-compare-row dd span{color:var(--haz-muted);font-size:11px}
+.hazard-editor .haz-choices,.hazard-editor .haz-main-actions,.hazard-editor .haz-leave>div{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.hazard-editor .haz-choices:not(:has(>button:not([hidden]))){display:none}
+.hazard-editor .haz-choices{margin-top:9px}
+.hazard-editor .haz-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;
+  border-radius:var(--haz-radius);border:1px solid transparent;background:transparent;
+  font-weight:600;cursor:pointer;transition:background-color .13s ease,color .13s ease;
+  scroll-margin-block:64px 70px;
+}
+.hazard-editor .haz-btn:hover{background:var(--haz-hover)}
+.hazard-editor .haz-primary{background:var(--haz-accent);color:var(--haz-on);border-color:var(--haz-accent)}
+.hazard-editor .haz-primary:hover{background:color-mix(in srgb,var(--haz-accent),black 13%)}
+.hazard-editor .haz-secondary{background:var(--haz-panel);border-color:var(--haz-edge)}
+.hazard-editor .haz-danger{background:var(--haz-panel);border-color:var(--haz-danger);color:var(--haz-danger)}
+.hazard-editor .haz-danger:hover{background:var(--haz-danger-bg)}
+.hazard-editor .haz-btn:disabled{background:var(--haz-quiet);color:var(--haz-muted);border-color:var(--haz-edge);cursor:not-allowed}
+.hazard-editor .haz-leave{min-width:0}
+.hazard-editor .haz-foot:has(.haz-leave:not([hidden])){background:var(--haz-attention-bg)}
+.hazard-editor .haz-foot:has(.haz-leave:not([hidden])) .haz-draft{display:none}
+.hazard-editor .haz-leave p{font-size:12px;color:var(--haz-attention);margin-bottom:5px}
+@media(max-width:460px){
+  .hazard-editor .haz-head,.hazard-editor .haz-foot{padding:10px 12px;gap:6px}
+  .hazard-editor .haz-head h2{font-size:21px}
+  .hazard-editor .haz-content{padding:12px;gap:12px}
+  .hazard-editor .haz-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hazard-editor .haz-foot{flex-wrap:wrap}
+  .hazard-editor .haz-main-actions{margin-left:auto}
+  .hazard-editor .haz-compare-row{grid-template-columns:minmax(0,1fr)}
+  .hazard-editor .haz-field :is(input,textarea,select){font-size:16px}
+}
+@media(max-height:277px){
+  .hazard-editor{max-height:calc(100dvh - 8px)}
+  .hazard-editor .haz-head,.hazard-editor .haz-foot{position:static}
+  .hazard-editor :is(.haz-alert,.haz-alert h3,.haz-btn,.haz-field input,.haz-field textarea,.haz-field select){scroll-margin:0}
+}
+@media(prefers-reduced-motion:reduce){.hazard-editor .haz-btn{transition:none}}
+@media(forced-colors:active){
+  .hazard-editor{--haz-panel:Canvas;--haz-paper:Canvas;--haz-quiet:Canvas;--haz-ink:CanvasText;--haz-muted:CanvasText;
+    --haz-edge:ButtonBorder;--haz-accent:ButtonText;--haz-on:ButtonFace;--haz-focus:Highlight;--haz-hover:Canvas;
+    --haz-attention:CanvasText;--haz-attention-bg:Canvas;--haz-danger:ButtonText}
+  .hazard-editor .haz-btn{border-color:ButtonBorder}
+  .hazard-editor .haz-primary,.hazard-editor .haz-danger{border-width:2px;background:ButtonFace;color:ButtonText}
+}

@@ -1,0 +1,277 @@
+/* Narrow panes use a single native sort menu over the same data and row order. */
+@media screen {
+  .content .hero.ledger-hero {
+    display:flex;
+    flex-flow:row wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin:0 0 20px;
+  }
+  .ledger-hero .doc-tools {gap:8px}
+  .ledger-hero .doc-tools:empty {display:none}
+  .content .ledger-hero .doc-tools .btn {min-height:36px;min-block-size:36px;padding:7px 12px}
+  .ledger-hero .btn.primary {background:var(--desk-primary);border-color:var(--desk-primary)}
+  .ledger-hero .btn.primary:hover {background:var(--desk-primary-hover);border-color:var(--desk-primary-hover)}
+  .ledger-hero .btn svg {width:16px;height:16px}
+  .ledger[data-table] {
+    container-type:inline-size;
+    border:0;
+    box-shadow:none;
+    background:transparent;
+    border-radius:0;
+    overflow:visible;
+    color:var(--text);
+    font-variant-numeric:tabular-nums;
+  }
+  .ledger .table-tools {display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 0 15px}
+  .ledger .ledger-search {min-width:0;flex:1 1 200px;max-width:330px}
+  .ledger .ledger-search input,.ledger .ledger-filter select,.ledger .ledger-filters .btn {font-size:14px;height:36px;border-radius:7px}
+  .ledger .ledger-filter select {text-overflow:ellipsis;max-width:166px}
+  .ledger .ledger-filter:has(option:checked:not([value=""])) select {background-color:var(--soft);border-color:#abafb7;color:var(--ink)}
+  .ledger .ledger-filters {gap:8px}
+  .ledger .ledger-filters .btn {color:var(--sub);font-weight:450}
+  .ledger .table-tools:has(input:placeholder-shown):not(:has(option:checked:not([value=""]))) .ledger-filters .btn {display:none}
+  .ledger .ledger-scroll {overflow:visible}
+  .ledger .ledger-scroll table {min-width:0;width:100%;text-align:left;font-size:14px}
+  .ledger .ledger-scroll :is(th,td) {
+    padding:8px 12px;
+    min-width:0;
+    height:49px;
+    vertical-align:middle;
+    color:var(--text);
+    border-color:var(--line);
+    font-size:14px;
+    overflow-wrap:anywhere;
+  }
+  .ledger .ledger-scroll tr>:first-child {padding-left:10px}
+  .ledger .ledger-scroll tr>:last-child {padding-right:10px}
+  .ledger .ledger-scroll th {height:40px;background:var(--soft);padding-block:0;color:var(--sub);font-weight:500}
+  .ledger .ledger-scroll th:last-child {width:14%}
+  .ledger .ledger-sort {
+    display:inline-flex;
+    align-items:center;
+    justify-content:start;
+    gap:5px;
+    padding:0;
+    border:0;
+    border-radius:3px;
+    min-height:34px;
+    background:none;
+    color:inherit;
+    font-size:13px;
+    font-weight:500;
+  }
+  .ledger .ledger-sort svg {width:14px;height:14px;opacity:.55}
+  .ledger :is([aria-sort] .ledger-sort,.ledger-sort:hover,.ledger-sort:focus-visible) {color:var(--ink)}
+  .ledger :is([aria-sort] .ledger-sort,.ledger-sort:hover,.ledger-sort:focus-visible) svg {opacity:1}
+  .ledger .compact-sort,.ledger .ledger-column-name,.ledger .ledger-order {display:none}
+  .ledger tbody tr {position:relative}
+  .ledger .ledger-scroll tbody tr:has(.text-action) td:last-child {padding-right:32px}
+  .ledger tbody tr:has(.text-action)::after {
+    content:"";
+    position:absolute;
+    right:12px;
+    top:50%;
+    width:6px;
+    height:6px;
+    transform:translateY(-50%) rotate(45deg);
+    border-top:1.4px solid currentColor;
+    border-right:1.4px solid currentColor;
+    pointer-events:none;
+    color:#93969e;
+  }
+  .ledger .ledger-name {min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 8px;color:var(--ink);font-weight:500}
+  .ledger .ledger-name small {color:var(--sub);font-size:12px;font-weight:400}
+  .ledger .ledger-name .text-action {font-size:14px;padding:4px 0;margin:0;text-align:left;font-weight:560;line-height:1.45}
+  .ledger .ledger-scroll tbody tr:has(.text-action):is(:hover,:focus-within) {background:var(--hover)}
+  .ledger .ledger-scroll tbody tr:has(.text-action):is(:hover,:focus-within)::after {color:var(--ink)}
+  .ledger .ledger-scroll tbody tr:hover .text-action {color:var(--ink);text-decoration:none}
+  .ledger .ledger-scroll tbody tr .text-action:hover {text-decoration:underline}
+  .ledger .pill[data-tone] {background:none;color:var(--text);font-size:13px;font-weight:460;padding:0;gap:7px}
+  .ledger .pill::before {width:7px;height:7px;background:#969aa4}
+  .ledger .pill[data-tone=closed]::before {background:#16a169}
+  .ledger .pill[data-tone=open]::before {background:#de9716}
+  .ledger .pill[data-tone=progress]::before {background:#4877da}
+  .ledger .pill[data-tone=late]::before {background:#ce4236}
+  .ledger .pager {padding:14px 0;gap:8px}
+  .ledger .pager small {font-size:13px}
+  .ledger .empty {border-block:1px solid var(--line);padding:50px 16px;text-align:center;font-size:14px}
+  .ledger .empty .btn {display:flex;margin:14px auto 0}
+  .ledger[data-table=actions] td:first-child {width:36%}
+  .ledger[data-table=exams] .ledger-name {display:grid;gap:0}
+  .ledger[data-table=exams] .text-action {padding:0}
+  .ledger[data-table=exams] .ledger-scroll :is(th,td):last-child {width:17%}
+  .ledger[data-table=audit] .ledger-scroll td:nth-child(3) {white-space:nowrap}
+  @container (max-width:800px) {
+    .ledger .ledger-search {flex-basis:100%;max-width:none}
+    .ledger .ledger-filters {flex:1;min-width:0;flex-wrap:wrap}
+    .ledger .ledger-filter {min-width:0}
+    .ledger .ledger-filter select {max-width:100%;text-overflow:ellipsis}
+  }
+  @container (max-width:720px) {
+    .ledger .table-tools {padding-bottom:11px;gap:8px}
+    .ledger .ledger-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .ledger .ledger-filters>.caption {grid-column:1/-1;overflow-wrap:anywhere}
+    .ledger .ledger-order {display:grid}
+    .ledger .ledger-order select,.ledger .ledger-filter select {height:40px}
+    .ledger .ledger-order select {font-variant-numeric:tabular-nums}
+    .ledger .table-tools:has(input:placeholder-shown):not(:has([data-ledger-filter] option:checked:not([value=""]))) .ledger-filters .btn {display:none}
+    .ledger .ledger-filters .btn {justify-self:start;min-height:36px}
+    .ledger .ledger-filter {flex:1 1 86px}
+    .ledger .ledger-filter select {width:100%;padding-inline:9px 24px;background-position:right 5px center;font-size:13px}
+    .ledger .ledger-filters .btn {font-size:13px;padding-inline:6px}
+    .ledger .ledger-search input {font-size:16px;height:40px}
+    .ledger .ledger-search input::placeholder {font-size:14px}
+    .ledger .ledger-scroll :is(table,thead,tbody) {display:block}
+    .ledger .ledger-scroll table {border-top:1px solid var(--line)}
+    /* Keep actual column headings available to screen readers. Hidden desktop
+       buttons must not introduce invisible stops in the phone's tab order. */
+    .ledger .ledger-scroll thead {
+      position:absolute;
+      inline-size:1px;
+      block-size:1px;
+      margin:-1px;
+      padding:0;
+      overflow:hidden;
+      clip-path:inset(50%);
+      white-space:nowrap;
+    }
+    .ledger .ledger-scroll thead .ledger-sort {display:none}
+    .ledger .ledger-column-name {display:inline}
+    .ledger .ledger-scroll thead tr {display:flex;justify-content:space-between;align-items:center;gap:2px;border-block:1px solid var(--line)}
+    .ledger .ledger-scroll thead tr::before {
+      content:"";
+      width:16px;
+      height:16px;
+      background-color:var(--sub);
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 14V2M2 5l3-3 3 3M11 2v12M8 11l3 3 3-3' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .ledger .ledger-scroll thead tr th:nth-child(n) {
+      display:block;
+      flex:0 1 auto;
+      width:auto;
+      height:auto;
+      padding:0;
+      border:0;
+      background:transparent;
+    }
+    .ledger .ledger-sort {gap:1px;min-height:40px;padding:0 2px;font-size:13px}
+    .ledger .ledger-sort>span:first-child,.ledger th:not([aria-sort]) .ledger-sort svg {display:none}
+    .ledger .ledger-sort .compact-sort {display:inline}
+    .ledger .ledger-scroll tbody tr {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+      grid-template-areas:"title code flag" "department job job";
+      align-items:center;
+      padding:12px 22px 12px 0;
+      gap:5px 10px;
+      border-bottom:1px solid var(--line);
+      scroll-margin-block-end:calc(84px + env(safe-area-inset-bottom));
+    }
+    .ledger tbody tr:has(.text-action)::after {right:6px}
+    .ledger .ledger-scroll tbody tr td:nth-child(n) {
+      display:block;
+      height:auto;
+      width:auto;
+      min-width:0;
+      padding:0;
+      border:0;
+      color:var(--sub);
+      font-size:13px;
+      line-height:1.45;
+      white-space:normal;
+    }
+    .ledger .ledger-name {gap:2px 7px;align-items:center}
+    .ledger .ledger-name .text-action {padding:0;font-size:15px}
+    .ledger tbody td:first-child {grid-area:title}
+    .ledger tbody td:nth-child(2) {grid-area:code}
+    .ledger tbody td:nth-child(3) {grid-area:department}
+    .ledger tbody td:nth-child(4) {grid-area:job}
+    .ledger tbody td:nth-child(5) {grid-area:flag}
+    .ledger tbody td:nth-child(6) {grid-area:receipt}
+    .ledger[data-table=exams] .ledger-name {display:flex}
+    .ledger[data-table=exams] .ledger-scroll tbody tr {
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+      grid-template-areas:"title title job" "code department department" "flag flag receipt";
+    }
+    .ledger[data-table=exams] td:nth-child(5)::before {content:"下次 "}
+    .ledger[data-table=actions] .ledger-scroll tbody tr {
+      grid-template-columns:minmax(0,1fr) auto auto;
+      grid-template-areas:"title title job" "code department flag";
+    }
+    .ledger[data-table=actions] td:nth-child(3)::before {content:"截止 "}
+    .ledger[data-table=audit] .ledger-scroll tbody tr {
+      padding-right:0;
+      grid-template-columns:minmax(0,1fr) auto auto;
+      grid-template-areas:"title title title" "code job flag" "department department department";
+    }
+    .ledger[data-table=audit] td:nth-child(5)::before {content:"编号 "}
+    .ledger .pager .btn {font-size:13px;padding-inline:10px;min-height:36px}
+  }
+  @container (min-width:580px) and (max-width:720px) {
+    .ledger:is([data-table=actions],[data-table=exams]) .ledger-filters {grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @container (max-width:345px) {
+    .ledger .ledger-filter {flex-basis:80px}
+    .ledger .ledger-sort {font-size:12px}
+    .ledger .ledger-scroll thead tr::before {display:none}
+    .ledger[data-table=actions] td:nth-child(3)::before {content:""}
+    .ledger[data-table=actions] .ledger-scroll tbody tr {grid-template-areas:"title title job" "code code flag" "department department department"}
+  }
+}
+@media screen and (max-width:760px) {
+  .desk-shell+.edge.content:has(.ledger[data-table]) {padding-bottom:calc(134px + env(safe-area-inset-bottom))}
+  /* Keep the page-size control as reachable as the pager buttons. */
+  .ledger :is(.text-action,.pager button,.pager #ledger-size) {scroll-margin-bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+@media screen and (max-width:520px) {
+  .content .hero.ledger-hero {margin-bottom:15px}
+  .content .hero.ledger-hero h1 {font-size:22px}
+  .content .hero.ledger-hero .doc-tools {gap:6px}
+  .content .hero.ledger-hero .doc-tools .btn {font-size:13px;padding:7px 10px;min-height:38px;min-block-size:38px}
+}
+@media screen and (max-width:355px) {
+  .content .hero.ledger-hero .doc-tools .btn {padding:7px 8px}
+  .content .hero.ledger-hero .doc-tools .btn svg {display:none}
+}
+
+/* Desktop: read the record first, its identifiers second, and exceptions last. */
+@container (min-width: 721px) {
+  #app .ledger[data-table=exams] #ledger-results:not([data-custom-columns]) .ledger-scroll th:first-child {
+    width: 24%;
+  }
+  #app .ledger:is([data-table=exams],[data-table=hazards]) #ledger-results .ledger-name .text-action {
+    font-size: 15px;
+    font-weight: 620;
+  }
+  @media (forced-colors: none) {
+    #app .ledger:is([data-table=exams],[data-table=hazards]) #ledger-results .ledger-scroll .pill[data-tone=closed] {
+      background: transparent;
+      color: #4c5c55;
+    }
+    #app .ledger:is([data-table=exams],[data-table=hazards]) #ledger-results .ledger-scroll .pill[data-tone=closed]::before {
+      background: #628578;
+    }
+  }
+}
+
+/* Staff and examination lists: identity first, record code second.
+   Match the existing title treatment at desktop and mobile sizes without
+   increasing the minimum row width or changing column/filter/status layouts. */
+@media screen {
+  #app .ledger:is([data-table=employees],[data-table=exams]) #ledger-results .ledger-name > .text-action {
+    font-size: 15px;
+    font-weight: 620;
+  }
+  #app .ledger:is([data-table=employees],[data-table=exams]) #ledger-results .ledger-name small {
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.45;
+  }
+  #app .ledger:is([data-table=employees],[data-table=exams]) #ledger-results .ledger-name > small {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}

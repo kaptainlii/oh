@@ -1,0 +1,233 @@
+/* Reading pane only. The queue owns column sizing, the divider and the mobile drawer. */
+@media screen {
+  #app #shell-body>.review-grid>.preview.task-reader {
+    --reader-blue: var(--link, #5063cc);
+    --reader-ink: #213449;
+    --reader-muted: #50647a;
+    --reader-stroke: #dae3ed;
+    container-type: inline-size;
+    color: var(--reader-ink);
+    font-family: var(--desk-font);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader :is(.reader-bar,.reader-heading) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-bar {
+    min-height: 34px;
+    color: var(--reader-muted);
+    font-size: 14px;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-ticket { margin-inline-end: auto; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-position { white-space: nowrap; font-size: 13px; }
+  #app #shell-body>.review-grid>.preview.task-reader .queue-arrows { gap: 3px; margin: 0; }
+  #app #shell-body>.review-grid>.preview.task-reader .queue-arrows button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: var(--reader-ink);
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .queue-arrows button:enabled:hover { color: var(--reader-blue); background: #e8f6ff; }
+  #app #shell-body>.review-grid>.preview.task-reader .queue-arrows button:disabled { opacity: .34; cursor: default; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-heading { justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-bar + .reader-heading { margin-top: 16px; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-heading :is(h2,h3) {
+    margin: 0;
+    font: inherit;
+    color: var(--reader-ink);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-heading h2 { font-size: 24px; line-height: 1.4; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--reader-muted);
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-status[data-status=open] { color: var(--warm, #8d4b00); }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-status[data-status=in_progress] { color: var(--reader-blue); }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-status[data-status=closed] { color: var(--success, #256f3a); }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-facts {
+    display: grid;
+    row-gap: 10px;
+    margin: 20px 0 22px;
+    font-size: 15px;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-facts > div {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-facts dt { color: var(--reader-muted); font-size: 14px; font-weight: 400; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-facts dd {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 3px 14px;
+    margin: 0;
+    color: var(--reader-ink);
+    font-weight: 400;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-role { font-size: 14px; color: var(--reader-muted); }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-overdue { color: var(--alert, #bb3020); font-size: 14px; font-weight: 500; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-due { color: var(--warm, #8d4b00); font-size: 14px; font-weight: 500; }
+  #app #shell-body>.review-grid>.preview.task-reader .preview-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .preview-tools .btn {
+    min-height: 38px;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+    background: #fff;
+    color: var(--reader-ink);
+    border: 1px solid #c1ccd7;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .preview-tools .btn:hover { color: var(--reader-blue); border-color: var(--reader-blue); }
+  #app #shell-body>.review-grid>.preview.task-reader .preview-tools .btn.primary { background: var(--reader-blue); border-color: var(--reader-blue); color: #fff; }
+  #app #shell-body>.review-grid>.preview.task-reader .preview-tools .btn.primary:hover { background: #004d9e; border-color: #004d9e; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-exam {
+    margin-top: 26px;
+    border-top: 1px solid var(--reader-stroke);
+    padding-block: 20px 0;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader :is(.record-hop,.track-action) {
+    color: var(--reader-blue);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    min-height: 26px;
+    padding: 0;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-ticket .record-hop { color: var(--reader-muted); font-weight: 400; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-facts .record-hop { font-size: 15px; }
+  #app #shell-body>.review-grid>.preview.task-reader :is(.record-hop,.track-action):hover { color: var(--reader-blue); text-decoration: underline; text-underline-offset: 3px; }
+  #app #shell-body>.review-grid>.preview.task-reader :is(button,h2):focus-visible { outline: 2px solid var(--reader-blue); outline-offset: 3px; }
+  #app #shell-body>.review-grid>.preview.task-reader .record-hop svg { color: currentColor; margin-left: 3px; }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path {
+    margin: 10px 0 0;
+    padding: 0;
+    border: 0;
+    animation: none;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li {
+    grid-template-columns: 17px minmax(0,1fr) auto;
+    column-gap: 14px;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--reader-ink);
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li > span:last-child { color: var(--reader-muted); font-size: 14px; font-weight: 400; }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li:not(:last-child)::before { background: var(--reader-stroke); }
+  /* Only the already-designated workflow step takes focus here. Leave other
+     task priorities, row geometry and reachability exactly as before. */
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[aria-current=step] {
+    border-radius: 7px;
+    background: #edf4f9;
+    box-shadow: inset 2px 0 #4c7797;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[aria-current=step] > span:nth-child(2) {
+    color: #1c3e58;
+    font-weight: 650;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[aria-current=step] > i {
+    box-shadow: 0 0 0 4px #edf4f9;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[aria-current=step] > span:last-child {
+    padding-inline-end: 8px;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li:has(+li[aria-current=step])::before {
+    height: 50%;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[aria-current=step]::before {
+    display: none;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[data-stage=next] > i { border-color: var(--reader-blue); }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[data-stage=next] > i::after { background: var(--reader-blue); }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[data-stage=later] { color: var(--reader-muted); }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path .exam-label { display: inline-block; margin: 0 0 0 12px; font-size: 13px; font-weight: 500; }
+  #app #shell-body>.review-grid>.preview.task-reader .reader-unavailable { margin: 12px 0; color: var(--reader-muted); font-size: 14px; }
+
+  @container (max-width: 420px) {
+    #app #shell-body>.review-grid>.preview.task-reader .reader-bar + .reader-heading { margin-top: 12px; }
+    #app #shell-body>.review-grid>.preview.task-reader .reader-heading h2 { font-size: 21px; }
+    #app #shell-body>.review-grid>.preview.task-reader .reader-facts { margin-block: 16px 18px; row-gap: 8px; }
+    #app #shell-body>.review-grid>.preview.task-reader .reader-facts > div { grid-template-columns: 62px minmax(0,1fr); gap: 10px; }
+    #app #shell-body>.review-grid>.preview.task-reader .reader-facts dd { column-gap: 9px; }
+    #app #shell-body>.review-grid>.preview.task-reader .reader-exam { margin-top: 20px; padding-block-start: 16px; }
+    #app #shell-body>.review-grid>.preview.task-reader .exam-path li { min-height: 43px; column-gap: 10px; font-size: 14px; }
+    #app #shell-body>.review-grid>.preview.task-reader .exam-path .exam-label { margin-inline-start: 7px; }
+    #app #shell-body>.review-grid>.preview.task-reader .preview-tools .btn { padding-inline: 12px; }
+  }
+  @container (max-width: 310px) {
+    #app #shell-body>.review-grid>.preview.task-reader .reader-bar { font-size: 13px; gap: 4px; }
+    #app #shell-body>.review-grid>.preview.task-reader .reader-ticket .record-hop { font-size: 13px; }
+    #app #shell-body>.review-grid>.preview.task-reader .reader-ticket svg { display: none; }
+    #app #shell-body>.review-grid>.preview.task-reader .exam-path .exam-label { display: block; margin: 2px 0; }
+    #app #shell-body>.review-grid>.preview.task-reader .exam-path li { padding-block: 4px; }
+  }
+}
+@media screen and (forced-colors: active) {
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li > i { border: 1px solid CanvasText; }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[aria-current=step] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+  #app #shell-body>.review-grid>.preview.task-reader .exam-path li[data-stage=next] > i { outline: 2px solid Highlight; }
+  #app #shell-body>.review-grid>.preview.task-reader .preview-tools .btn { border-color: ButtonBorder; }
+  #app #shell-body>.review-grid>.preview.task-reader :is(button,h2):focus-visible { outline-color: Highlight; }
+}
+
+/* Keep task actions together, and let the eye and Tab follow the same direction. */
+@media screen and (min-width: 961px) {
+  #app #main #shell-body #workbench-task-preview.task-reader .task-context:has(+ .preview-tools [data-a=quick-case]) {
+    margin-block-end: 14px;
+  }
+  #app #main #shell-body #workbench-task-preview.task-reader .preview-tools:has(> [data-a=quick-case]) {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 7px 8px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--soft);
+  }
+  #app #main #shell-body #workbench-task-preview.task-reader .preview-tools:has(> [data-a=quick-case]):focus-within {
+    border-color: var(--desk-control);
+  }
+}
+@media screen and (min-width: 961px) and (forced-colors: active) {
+  #app #main #shell-body #workbench-task-preview.task-reader .preview-tools:has(> [data-a=quick-case]) {
+    border-color: ButtonBorder;
+  }
+}

@@ -1,0 +1,30 @@
+/* Course-only door affordance, loaded with the optional control. */
+.fx-staff-course-prompt[hidden],
+.fx-staff-course-prompt [hidden] {display:none}
+.fx-staff-course-prompt {
+ position:absolute; z-index:8; inset:auto 12px 64px;
+ display:grid; justify-items:center; gap:6px;
+ pointer-events:none; color:#edf4f0;
+}
+#factory-root .fx-stage .fx-staff-course-action[hidden] {display:none}
+#factory-root .fx-stage .fx-staff-course-action,
+.fx-staff-course-feedback,.fx-staff-course-approach {
+ font:inherit; line-height:1.25; background:#152720; color:#f7faf6;
+ border:1px solid #7b9890; border-radius:10px; box-shadow:0 2px 8px #131b148c;
+}
+#factory-root .fx-stage .fx-staff-course-action {
+ pointer-events:auto; display:flex; align-items:center; gap:9px;
+ padding:8px 12px; min-block-size:40px; font-size:.87rem; cursor:pointer;
+}
+.fx-staff-course-action kbd {
+ font:600 .82rem ui-monospace,monospace; padding:2px 5px;
+ border:1px solid #a1b7b0; border-radius:4px;
+}
+.fx-staff-course-action:focus-visible {outline:2px solid #dbe5d5; outline-offset:2px}
+#factory-root .fx-stage .fx-staff-course-action:not(:disabled):hover {background:#243a32}
+.fx-staff-course-action:disabled {cursor:default}
+.fx-staff-course-feedback {margin:0; padding:5px 10px; font-size:.77rem}
+.fx-staff-course-approach {
+ margin:0;padding:5px 8px;border-radius:7px;font-size:.75rem;max-width:100%;
+ text-align:center;pointer-events:none;
+}

@@ -1,0 +1,314 @@
+/* 检查日期和告知日期来自业务记录，操作日志单独展示。 */
+@media screen {
+  #case-root.cw {
+    --cw-paper: var(--sheet);
+    --cw-line: var(--line);
+    --cw-ink: var(--ink);
+    --cw-muted: var(--sub);
+    --cw-accent: var(--link);
+    --cw-focus: var(--focus);
+    --cw-mono: var(--desk-font);
+    container-type: inline-size;
+  }
+  #case-root .cw-sub { overflow-wrap: anywhere; color: var(--sub); line-height: 1.65; }
+  #case-root .cw-sub .cw-mono { font-variant-numeric: tabular-nums; }
+  #case-root .cw-link.cw-person {
+    min-height: 28px;
+    padding: 0;
+    max-width: 100%;
+    font-size: 14px;
+    font-weight: 550;
+    vertical-align: baseline;
+  }
+  #case-root .cw-person span { padding-inline-start: 3px; font-size: 13px; }
+  #case-root .cw-readonly { margin: 0 0 10px; }
+  #case-root .cw-deadline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 8px;
+  }
+  #case-root :is(.cw-overdue,.cw-due-today) {
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.5;
+  }
+  #case-root .cw-due-today { color: var(--warm); }
+  #case-root .cw-grid.cw-task {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
+    grid-template-areas: "flow relation" "trace trace";
+    grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+    align-items: stretch;
+    gap: 0;
+  }
+  #case-root .cw-task .cw-doc {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    animation: none;
+  }
+  #case-root .cw-task .cw-relation {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 12px;
+    align-content: start;
+    align-items: center;
+    border-inline-start: 1px solid var(--line);
+  }
+  #case-root .cw-task .cw-section-title h2 { font-size: 16px; line-height: 24px; }
+  #case-root .cw-task .cw-relation .cw-section-title { margin: 0; }
+  #case-root .cw-task .cw-relation > .cw-link {
+    grid-area: 1 / 2;
+    font-size: 13px;
+    min-height: 32px;
+    padding: 0;
+  }
+  #case-root .cw-task .cw-relation > :is(.cw-related-facts,.cw-meta) { grid-column: 1 / -1; }
+  #case-root .cw-related-facts > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-block: 6px;
+    font-size: 13px;
+  }
+  #case-root .cw-related-facts dt { font-size: inherit; margin: 0; color: var(--sub); }
+  #case-root .cw-related-facts dd { font-size: 14px; font-weight: 500; color: var(--ink); }
+  #case-root .cw-history {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  /* 抽屉复用工作台的 exam-path 标记和连线，普通历史列表保留原有样式。 */
+  #case-root .cw-history.exam-path li {
+    grid-template-columns: 17px minmax(0,1fr) auto;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  #case-root .cw-history.exam-path li:not(:last-child)::before { background: var(--desk-control); }
+  #case-root .cw-history.exam-path li[data-stage=next] > i { border-color: var(--link); }
+  #case-root .cw-history.exam-path li[data-stage=next] > i::after { background: var(--link); }
+  #case-root .cw-history.exam-path li[data-stage=next] > span:last-child { color: var(--link); font-weight: 500; }
+  #case-root .cw-history.exam-path li[data-stage=later] { color: var(--sub); font-weight: 400; }
+  #case-root .cw-history.exam-path li[data-stage=later] > i { border-color: var(--desk-control); }
+  #case-root .cw-history.exam-path .exam-label { display: inline-block; margin: 0 0 0 8px; font-weight: 500; }
+  #case-root .cw-task .cw-flow:has(.exam-path) .cw-section-title { margin-bottom: 8px; }
+  #case-root .cw-history:not(.exam-path) li {
+    display: flex;
+    position: relative;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding-inline-start: 21px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+  #case-root .cw-history:not(.exam-path) li:not(:last-child) { padding-block-end: 20px; }
+  #case-root .cw-history:not(.exam-path) li::before {
+    content: "";
+    position: absolute;
+    inset: 8px auto auto 1px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sub);
+  }
+  #case-root .cw-history:not(.exam-path) li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: 18px auto -5px 4px;
+    border-inline-start: 1px solid var(--line);
+  }
+  #case-root .cw-history strong { font-weight: 550; }
+  #case-root .cw-history-mark {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.15;
+    margin-inline-start: 11px;
+    border-inline-start: 1px solid var(--line);
+    padding-inline-start: 11px;
+  }
+  #case-root.cw .cw-history time {
+    font-size: 13px;
+    font-weight: 450;
+    color: var(--sub);
+    white-space: normal;
+  }
+  #case-root .cw-history-result {
+    margin-block-start: 16px;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--line);
+  }
+  #case-root .cw-history-result h3 {
+    margin-block-end: 6px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  #case-root :is(.cw-task,.cw-registration) .cw-editor { margin: 0; padding-block: 0; border: 0; }
+  #case-root .cw-task .cw-flow:has(.cw-editor) .cw-section-title { display: none; }
+  #case-root :is(.cw-task,.cw-registration) .cw-editor h3 { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  #case-root .cw-registration [data-cw-help] { font-size: 13px; line-height: 1.65; text-wrap: pretty; }
+  #case-root .cw-registration .cw-form-buttons { margin-block-start: 20px; }
+  #case-root .cw-task .cw-trace {
+    padding-block: 10px;
+    border-block-start: 1px solid var(--line);
+  }
+  #case-root .cw-task .cw-trace .cw-section-title { display: none; }
+  #case-root .cw-task .cw-trace summary { font-size: 13px; }
+
+  @container (max-width: 730px) {
+    #case-root .cw-grid.cw-task {
+      grid-template-columns: minmax(0,1fr);
+      grid-template-areas: "flow" "relation" "trace";
+    }
+    #case-root .cw-task .cw-relation {
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--line);
+    }
+  }
+  dialog #case-root.cw {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+    background: var(--sheet);
+  }
+  dialog #case-root .cw-path:not(:has([data-cw-command=back])) + .cw-head { padding-block-start: 0; }
+  dialog #case-root .cw-path .cw-link { font-size: 13px; }
+  dialog #case-root .cw-facts,
+  dialog #case-root .cw-grid.cw-task,
+  dialog #case-root .cw-doc.cw-registration,
+  dialog #case-root .cw-exam .cw-doc {
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+  }
+  dialog #case-root .cw-facts {
+    margin-bottom: 0 !important;
+    border-block: 1px solid var(--line);
+    padding-inline: 0;
+  }
+  dialog #case-root .cw-doc { padding: 20px 0; }
+  dialog #case-root .cw-exam { gap: 0; }
+  dialog #case-root .cw-exam .cw-doc + .cw-doc { border-block-start: 1px solid var(--line); }
+  dialog #case-root .cw-editor { scroll-margin-block: 12px; }
+  #case-root .cw-editor .cw-form-buttons { justify-content: flex-end; gap: 8px; }
+  #record-drawer:has(#case-root [data-cw-editor]) .drawer-toolbar > :is(span,[data-a="drawer-step"]) {
+    display: none;
+  }
+
+  @container (max-width: 540px) {
+    #case-root.cw .cw-heading > h1 { font-size: 20px; line-height: 1.4; }
+    #case-root .cw-head { padding-block: 12px 16px; }
+    #case-root .cw-heading { gap: 12px; }
+    #case-root .cw-heading .cw-actions { gap: 8px; }
+    #case-root.cw .cw-heading .cw-button { font-size: 13px; padding-inline: 12px; min-height: 36px; }
+    #case-root .cw-section-title h2 { font-size: 16px; }
+    #case-root .cw-task .cw-relation { row-gap: 8px; }
+    #case-root .cw-facts > div + div { padding-inline-start: 10px; }
+    #case-root .cw-facts > div { padding-inline-end: 7px; }
+    #case-root .cw-facts > div:last-child { padding-inline-end: 0; }
+    #case-root .cw-history:not(.exam-path) li:not(:last-child) { padding-block-end: 15px; }
+    #case-root .cw-history.exam-path li { min-height: 40px; }
+  }
+  @container (min-width: 344px) and (max-width: 540px) {
+    #case-root .cw-facts {
+      grid-template-columns: minmax(98px,1.1fr) minmax(0,1fr) minmax(0,1fr);
+    }
+    #case-root .cw-facts:has(+ .cw-task) {
+      grid-template-columns: minmax(75px,.8fr) minmax(0,1.85fr) minmax(0,1.12fr);
+    }
+    #case-root .cw-facts > div:last-child {
+      grid-column: auto;
+      border-inline-start: 1px solid var(--line);
+      padding-inline-start: 10px;
+    }
+  }
+  @container (max-width: 343px) {
+    #case-root .cw-facts > div:last-child { padding-inline-start: 0; }
+    #case-root .cw-task .cw-relation { column-gap: 4px; }
+    #case-root .cw-history:not(.exam-path) li { padding-inline-start: 16px; }
+    #case-root .cw-history.exam-path li { column-gap: 7px; }
+  }
+  @container (max-width: 270px) {
+    #case-root .cw-history.exam-path .exam-label { display: block; margin: 2px 0; }
+  }
+}
+/* Carry the workbench's current-step cue into the desktop drawer. The
+   trailing value is informational here, unlike the preview's action link. */
+@media screen and (min-width: 761px) {
+  #record-drawer #case-root .cw-history.exam-path li[aria-current=step] {
+    --case-current-step: #edf4f9;
+    border-radius: 7px;
+    background: var(--case-current-step);
+    box-shadow: inset 2px 0 #4c7797;
+  }
+  #record-drawer #case-root .cw-history.exam-path li[aria-current=step] > span:nth-child(2) {
+    color: #1c3e58;
+    font-weight: 650;
+  }
+  #record-drawer #case-root .cw-history.exam-path li[aria-current=step] > span:last-child {
+    color: #42576b;
+    padding-inline-end: 8px;
+  }
+  #record-drawer #case-root .cw-history.exam-path li[aria-current=step] > i {
+    box-shadow: 0 0 0 4px var(--case-current-step);
+  }
+}
+@media screen and (min-width: 761px) and (forced-colors: active) {
+  #record-drawer #case-root .cw-history.exam-path li[aria-current=step] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+@media (forced-colors: active) {
+  #case-root .cw-history:not(.exam-path) li::before,
+  #case-root .cw-history.exam-path li > i { border: 1px solid CanvasText; }
+  #case-root .cw-history.exam-path li[data-stage=next] > i { outline: 2px solid Highlight; }
+}
+
+/* Keep the exam's identifying facts distinct from the dates of later steps. */
+@media screen and (min-width: 761px) {
+  dialog#record-drawer #case-root > .cw-facts:has(+ :is(.cw-exam,.cw-registration)) {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--soft);
+  }
+  dialog#record-drawer #case-root > .cw-facts:has(+ :is(.cw-exam,.cw-registration)) dd {
+    font-size: 17px;
+    font-weight: 610;
+    line-height: 1.35;
+  }
+  dialog#record-drawer #case-root > .cw-facts:has(+ :is(.cw-exam,.cw-registration)) > :first-child dd {
+    font-size: 20px;
+    font-weight: 620;
+    font-variant-numeric: tabular-nums;
+  }
+  dialog#record-drawer #case-root > .cw-facts:has(+ :is(.cw-exam,.cw-registration)) .cw-dot {
+    font-size: 13px;
+    font-weight: 610;
+  }
+  @container (max-width: 390px) {
+    dialog#record-drawer #case-root > .cw-facts:has(+ :is(.cw-exam,.cw-registration)) {
+      padding-inline: 9px;
+    }
+    dialog#record-drawer #case-root > .cw-facts:has(+ :is(.cw-exam,.cw-registration)) dd {
+      font-size: 15px;
+    }
+    dialog#record-drawer #case-root > .cw-facts:has(+ :is(.cw-exam,.cw-registration)) > :first-child dd {
+      font-size: 17px;
+    }
+  }
+}

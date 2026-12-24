@@ -1,0 +1,494 @@
+[data-hazard-measurements] .linked-list li { align-items:start; flex-wrap:wrap; }
+[data-hazard-measurements] .linked-list :is(time,strong) { font-variant-numeric:tabular-nums; }
+[data-hazard-measurements] .linked-list time { white-space:nowrap; }
+[data-hazard-measurements] :is([data-hm-load],[data-hm-write]) { margin-block:8px; }
+[data-hazard-measurements] [data-hm-write]:empty { margin:0; }
+[data-hazard-measurements] details { margin-top:8px; }
+[data-hazard-measurements] summary { display:list-item; width:fit-content; min-height:36px; padding-block:7px; cursor:pointer; }
+[data-hazard-measurements] form { border-top:1px solid var(--line); margin-top:5px; padding-top:10px; }
+[data-hazard-measurements] form > p { margin:8px 0; }
+[data-hazard-measurements] .hm-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+[data-hazard-measurements] .hm-fields label { display:grid; gap:4px; min-width:0; font-size:13px; }
+[data-hazard-measurements] .hm-fields input { width:100%; box-sizing:border-box; min-height:44px; font-size:16px; }
+[data-hazard-measurements] .hm-fields input:read-only { background:var(--soft); }
+[data-hazard-measurements] .hm-original-check { display:flex; align-items:flex-start; gap:8px; padding:8px 0; font-size:13px; line-height:1.55; cursor:pointer; }
+[data-hazard-measurements] .hm-original-check input { flex:none; width:18px; height:18px; margin:2px 0; accent-color:var(--accent); }
+[data-hazard-measurements] [hidden] { display:none!important; }
+@media (max-width:520px) {
+  [data-hazard-measurements] .hm-fields { grid-template-columns:minmax(0,1fr); }
+  [data-hazard-measurements] summary { min-height:44px; }
+}
+
+.hm-ledger { padding:20px 22px; }
+.hm-ledger-header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.hm-ledger-header h2 { margin:0; font-size:17px; line-height:1.5; }
+.hm-ledger-header h2 small { font-size:12px; font-weight:500; color:var(--sub); margin-inline-start:10px; }
+.hm-ledger-tools { display:flex; gap:8px; flex-wrap:wrap; }
+.hm-ledger-tools .btn { white-space:nowrap; }
+.hm-table-wrap { margin-top:16px; overflow:auto; }
+.hm-table { width:100%; border-collapse:collapse; text-align:left; font-size:14px; line-height:1.5; font-variant-numeric:tabular-nums; }
+.hm-table th, .hm-table td { padding:14px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.hm-table thead th { font-size:12px; font-weight:600; background:var(--soft); }
+.hm-table tbody th { font-weight:600; white-space:nowrap; background:transparent; }
+.hm-table td time { white-space:nowrap; }
+.hm-table tbody tr { scroll-margin-bottom:90px; }
+.hm-table tbody td strong { font-size:16px; }
+.hm-ledger details[data-hm-editor] > summary { display:none; }
+.hm-ledger details[data-hm-editor] { margin-top:16px; }
+@media (max-width:740px) {
+ .hm-ledger { padding:14px; }
+ .hm-table-wrap { overflow:visible; }
+ .hm-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .hm-table tbody, .hm-table tbody tr { display:block; }
+ .hm-table tbody tr { display:grid; grid-template-columns: minmax(2.5rem,auto) minmax(0,1fr) auto; gap:6px 10px; padding:12px 0; border-bottom:1px solid var(--line); }
+ .hm-table tbody :is(td,th) { padding:0; border:0; min-width:0; }
+ .hm-table tbody td:nth-child(2) { grid-column:2; }
+ .hm-table tbody td:nth-child(3) { grid-column:3; text-align:right; }
+ .hm-table tbody td:nth-child(4) { grid-column:2; }
+ .hm-table tbody td:nth-child(4)::after { content:' mg/m³'; font-size:12px; }
+ .hm-table tbody td:nth-child(5) { grid-column:2 / -1; }
+ .hm-table tbody td time { white-space:normal; }
+}
+/* Keep the exact record filters next to the table, never in the entry form. */
+.hm-ledger .hm-filters { display:flex; align-items:flex-end; gap:8px 12px; flex-wrap:wrap; margin:14px 0 6px; }
+.hm-ledger .hm-filters label { display:grid; gap:4px; color:var(--sub); font-size:12px; min-width:0; }
+.hm-ledger .hm-filters input { width:100%; min-height:38px; padding:7px 9px; font-size:14px; }
+.hm-ledger .hm-filters label:first-child { flex:0 1 122px; }
+.hm-ledger .hm-filters label:nth-child(2) { flex:0 1 170px; }
+.hm-ledger .hm-filters [data-hm-results] { margin-inline-start:auto; align-self:center; padding-top:17px; }
+.hm-ledger .hm-filters .btn { white-space:nowrap; }
+.hm-ledger .hm-receipt:not(:has([data-hm-write]:empty)) { display:flex; align-items:baseline; gap:6px 12px; flex-wrap:wrap; }
+.hm-ledger .hm-receipt [data-hm-write] { overflow-wrap:anywhere; }
+.hm-ledger [data-hm-record]:focus { outline:2px solid var(--focus); outline-offset:-2px; background:var(--picked); }
+@media (max-width:740px) {
+ .hm-ledger .hm-filters label:first-child { flex:1 1 90px; }
+ .hm-ledger .hm-filters label:nth-child(2) { flex:1 1 148px; }
+ .hm-ledger .hm-filters input { min-height:44px; font-size:16px; }
+ .hm-ledger .hm-filters .btn { min-height:44px; }
+ .hm-ledger .hm-filters [data-hm-results] { padding-top:0; margin-inline-start:0; }
+}
+[data-hazard-measurements] .hm-recovery { margin-block:10px; border:1px solid var(--line); background:var(--soft); border-radius:7px; padding:10px 12px; }
+[data-hazard-measurements] .hm-recovery p { overflow-wrap:anywhere; }
+[data-hazard-measurements] .hm-recovery > div { display:flex; flex-wrap:wrap; gap:6px; }
+[data-hazard-measurements] .hm-recovery button { margin-top:6px; }
+
+/* Course-only audited concentration corrections. The original evidence remains readable. */
+[data-hazard-measurements] .hm-mode { margin:0 0 12px; }
+[data-hazard-measurements] :is(.hm-mode,.hm-correction,.hm-correction-proof) > label:not(.hm-original-check) { display:grid; gap:5px; font-size:13px; }
+[data-hazard-measurements] .hm-mode select { width:min(100%,22rem); }
+[data-hazard-measurements] :is(.hm-mode,.hm-correction) select { min-height:44px; max-width:100%; font-size:15px; }
+[data-hazard-measurements] .hm-correction { padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--soft); margin-bottom:10px; }
+[data-hazard-measurements] .hm-target-summary { font-size:14px; line-height:1.55; margin:9px 0 0; overflow-wrap:anywhere; }
+[data-hazard-measurements] .hm-correction-proof > label > input:not([type=checkbox]) { min-height:44px; font-size:16px; width:100%; }
+[data-hazard-measurements] .hm-record-state { display:block; width:fit-content; margin-top:5px; padding:2px 7px; border:1px solid var(--line); border-radius:5px; background:var(--soft); font-size:12px; font-weight:600; }
+[data-hazard-measurements] .hm-record-state.retired { color:var(--sub); font-weight:500; }
+[data-hazard-measurements] .hm-retired strong { color:var(--sub); }
+[data-hazard-measurements] .hm-reason { display:block; margin-top:5px; overflow-wrap:anywhere; max-width:30em; }
+[data-hazard-measurements] .hm-correct-button { display:block; margin-top:7px; min-height:36px; white-space:nowrap; font-size:12px; }
+@media(min-width:1000px) {
+ .hm-table thead th { font-size:14px; }
+ .hm-table tbody td .caption { font-size:14px; }
+ .hm-table tbody td strong { font-size:18px; }
+ .hm-ledger .hm-filters label { font-size:13px; }
+ .hm-ledger .hm-filters input { min-height:40px; }
+ .hm-ledger .hm-filters .btn { min-height:40px; }
+ .hm-ledger .hm-table td:nth-child(5) { min-width:10em; }
+ .hm-ledger .hm-table th:nth-child(4) { white-space:nowrap; }
+}
+@media(max-width:740px) {
+ [data-hazard-measurements] .hm-correct-button { min-height:44px; }
+ [data-hazard-measurements] .hm-correction { padding:10px; }
+ [data-hazard-measurements] :is(.hm-mode,.hm-correction) select { width:100%; font-size:16px; }
+}
+[data-hazard-measurements] .hm-form-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+[data-hazard-measurements] :is(.hm-mode,.hm-correction) select { border:1px solid var(--line); border-radius:6px; padding:7px 10px; }
+[data-hazard-measurements] :is(.hm-mode,.hm-correction) select:focus-visible { outline:2px solid var(--focus); outline-offset:1px; }
+
+/* Explicit mobile grid rows defeat the generic ledger's named grid areas and fixed
+   54px cells. A lineage note must expand its own card, never cover the next row. */
+@media(max-width:740px) {
+ #app .hm-ledger .hm-table, #app .hm-ledger .hm-table tbody { display:block; width:100%; }
+ #app .hm-ledger .hm-table tbody tr { display:grid; grid-template-columns:2.5rem minmax(0,1fr) auto; grid-template-rows:auto auto auto; align-items:start; height:auto; gap:5px 8px; padding:12px 0; }
+ #app .hm-ledger .hm-table tbody :is(th,td) { display:block; height:auto; min-height:0; min-width:0; padding:0; border:0; white-space:normal; overflow-wrap:anywhere; }
+ #app .hm-ledger .hm-table tbody th { grid-area:1 / 1 / 2 / 2; }
+ #app .hm-ledger .hm-table tbody td:nth-child(2) { grid-area:1 / 2 / 2 / 3; }
+ #app .hm-ledger .hm-table tbody td:nth-child(3) { grid-area:1 / 3 / 2 / 4; text-align:right; white-space:nowrap; }
+ #app .hm-ledger .hm-table tbody td:nth-child(4) { grid-area:2 / 2 / 3 / 4; }
+ #app .hm-ledger .hm-table tbody td:nth-child(5) { grid-area:3 / 2 / 4 / 4; }
+ #app [data-hazard-measurements] .hm-correct-button,
+ #app [data-hazard-measurements] .hm-form-actions .btn { min-height:44px; }
+}
+@media(max-width:740px) {
+ #app [data-hazard-measurements] :is(input,select,button,.hm-original-check) { scroll-margin-block:66px 88px; }
+ #app [data-hazard-measurements] .hm-original-check { min-height:44px; }
+}
+
+/* Detection ledger: contrast between the last effective reading, comparison
+   baseline and correction lineage. Numerical changes do not imply risk levels. */
+#app .hm-ledger {
+ --hm-ink:#172435;
+ --hm-muted:#546477;
+ --hm-rule:#dce4ee;
+ --hm-blue:#2555bf;
+ --hm-tint:#f1f5fc;
+ padding:18px 22px 20px;
+ color:var(--hm-ink);
+}
+#app .hm-ledger .hm-ledger-header {margin:0 0 12px; gap:9px 12px;}
+#app .hm-ledger .hm-ledger-header h2 {letter-spacing:.005em; font-size:18px;line-height:1.4;}
+#app .hm-ledger .hm-ledger-header h2 small {margin-inline-start:10px; color:var(--hm-muted);font-size:12px; font-weight:550;}
+#app .hm-ledger .hm-ledger-tools .btn {font-size:13px;font-weight:600;min-height:36px;}
+#app .hm-ledger #hm-terms {margin:0 0 9px;line-height:1.45;color:var(--hm-muted);font-size:12px;}
+#app .hm-ledger .hm-metric-grid {
+ display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr) minmax(0,1fr);
+ background:#fff;border:1px solid #d8e1ec;border-radius:12px;overflow:hidden;
+ margin:12px 0;gap:0;
+ font-variant-numeric:tabular-nums;
+}
+#app .hm-ledger .hm-metric {
+ min-width:0; padding:13px 18px 12px;display:flex;flex-direction:column;justify-content:center;gap:4px;
+ background:#fff;color:var(--hm-ink);
+}
+#app .hm-ledger .hm-metric + .hm-metric { border-inline-start:1px solid #dce4ee; }
+#app .hm-ledger .hm-metric-primary {background:#edf4ff;color:#194ca9;border-inline-start:0;box-shadow:inset 3px 0 #3874d8;}
+#app .hm-ledger .hm-metric-label {font-size:12px;line-height:1.35;letter-spacing:.02em;font-weight:600;color:var(--hm-muted);}
+#app .hm-ledger .hm-metric-primary .hm-metric-label {color:#36598b;}
+#app .hm-ledger .hm-metric-value {display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;font-size:31px;line-height:1.08;font-weight:730;letter-spacing:-.045em;overflow-wrap:anywhere;}
+#app .hm-ledger .hm-metric-primary .hm-metric-value {font-size:37px;line-height:1.06;color:#194ca9;}
+#app .hm-ledger .hm-metric-value :is(small,.hm-unit), #app .hm-ledger .hm-metric-unit {
+ font-size:12px;line-height:1.35;font-weight:550;letter-spacing:0;color:var(--hm-muted);white-space:nowrap;
+}
+#app .hm-ledger .hm-metric-primary :is(.hm-unit,.hm-metric-unit,.hm-metric-value small) {color:#496386;}
+#app .hm-ledger .hm-metric-sub {font-size:12px;line-height:1.45;color:var(--hm-muted);overflow-wrap:anywhere;}
+#app .hm-ledger .hm-metric-primary .hm-metric-sub {color:#3e5678;}
+#app .hm-ledger .hm-metric-delta .hm-metric-value {color:var(--hm-blue);}
+#app .hm-ledger [data-hm-load] {color:var(--hm-muted);font-size:12px;line-height:1.45;margin:5px 0 9px;}
+#app .hm-ledger .hm-filters {margin:10px 0 7px;gap:8px 10px;}
+#app .hm-ledger .hm-filters label {font-size:12px;font-weight:550;color:var(--hm-muted);gap:4px;}
+#app .hm-ledger .hm-filters input,#app .hm-ledger .hm-filters button {min-height:35px; height:35px;}
+#app .hm-ledger .hm-filters input {font-size:13px;}
+#app .hm-ledger .hm-filters [data-hm-results] {font-size:12px;color:var(--hm-muted);}
+#app .hm-ledger .hm-date-box {position:relative;display:block;min-width:0}
+#app .hm-ledger .hm-date-box .hm-date-empty {
+ color:var(--hm-muted);position:absolute;inset:0 auto 0 9px;
+ display:flex;align-items:center;font-size:13px;pointer-events:none;
+}
+#app .hm-ledger .hm-date-box:has(input:placeholder-shown) .hm-date-empty {display:flex}
+#app .hm-ledger .hm-date-box:has(input:focus) .hm-date-empty {display:none}
+#app .hm-ledger .hm-date-box:has(input:not([data-hm-date-empty="true"])) .hm-date-empty {display:none}
+#app .hm-ledger .hm-date-box input[data-hm-date-empty="true"]:not(:focus)::-webkit-datetime-edit {color:transparent;}
+#app .hm-ledger .hm-table-wrap {margin-top:7px;border:1px solid var(--hm-rule);border-radius:10px;overflow:hidden;}
+#app .hm-ledger .hm-table {border:none;border-collapse:separate;border-spacing:0;line-height:1.35;font-size:13px;}
+#app .hm-ledger .hm-table :is(th,td) {padding:10px 13px;border:0;border-bottom:1px solid #e2e8ef;vertical-align:middle;}
+#app .hm-ledger .hm-table thead th {background:#f4f6f9;font-size:12px;font-weight:650;color:#526176;line-height:1.35;padding-block:11px;}
+#app .hm-ledger .hm-table thead th:nth-child(4) {white-space:normal;}
+#app .hm-ledger .hm-table tbody tr:last-child :is(th,td) {border-bottom:none;}
+#app .hm-ledger .hm-table tbody tr {background:#fff;}
+#app .hm-ledger .hm-table tbody th {font-size:14px;color:#526176;font-weight:650;}
+#app .hm-ledger .hm-table tbody .hm-latest {background:#f7faff;}
+#app .hm-ledger .hm-table tbody .hm-latest th {box-shadow:inset 3px 0 var(--hm-blue);color:var(--hm-blue);}
+#app .hm-ledger .hm-table tbody .hm-retired {background:#f7f8fa;}
+#app .hm-ledger .hm-table tbody .hm-retired :is(th,td,strong) {color:#647083;}
+#app .hm-ledger .hm-table tbody td strong {font-size:20px;color:var(--hm-ink);font-weight:700;letter-spacing:-.025em;}
+#app .hm-ledger .hm-table tbody td .caption {font-size:12px;line-height:1.4;color:var(--hm-muted);}
+#app .hm-ledger .hm-period {min-width:0;line-height:1.35;display:grid;gap:4px;}
+#app .hm-ledger .hm-period-delta {color:var(--hm-ink);font-size:15px;line-height:1.3;font-weight:650;white-space:nowrap;}
+#app .hm-ledger .hm-period .hm-period-ref {font-size:12px;color:var(--hm-muted);}
+#app .hm-ledger .hm-provenance {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}
+#app .hm-ledger .hm-record-state {display:inline-flex;align-items:center;gap:4px;margin:0;font-size:12px;padding:2px 6px;border:1px solid #cbd9ef;background:#edf3fd;color:#274b91;border-radius:5px;font-weight:650;white-space:nowrap;line-height:1.15;}
+#app .hm-ledger .hm-record-state.retired {border-color:#d8dee7;background:#e9edf2;color:#586475;}
+#app .hm-ledger .hm-record-state.original {border-color:#dce4ed;background:#f1f4f8;color:#556276;}
+#app .hm-ledger .hm-reason {margin:0;max-width:34em;overflow-wrap:anywhere;color:var(--hm-muted);font-size:12px;}
+#app .hm-ledger details.hm-reason {display:block;margin:0;}
+#app .hm-ledger details.hm-reason summary {min-height:26px;padding:3px 1px;font-size:12px;font-weight:550;color:var(--hm-blue);white-space:nowrap;}
+#app .hm-ledger details.hm-reason[open] > :not(summary) {padding:4px 6px 2px;border-inline-start:2px solid #ced9ec;margin:0;}
+#app .hm-ledger .hm-correct-button {margin:0;min-height:32px;font-size:12px;padding:6px 10px;border-radius:6px;}
+#app .hm-ledger .hm-action {text-align:right;}
+#app .hm-ledger .hm-action .hm-correct-button {margin-inline-start:auto;}
+#app .hm-ledger .hm-receipt:not(:has([data-hm-write]:empty)) {
+ border:1px solid #d5e1f2;background:#f5f8fe;padding:6px 12px;
+ border-radius:7px;gap:4px 10px;line-height:1.35;margin:7px 0;
+}
+#app .hm-ledger .hm-receipt [data-hm-write] {font-size:12px;color:#304965;margin:0;}
+#app .hm-ledger .hm-receipt [data-hm-locate] {font-size:12px;font-weight:600;padding-block:4px;min-height:28px;}
+#app .hm-ledger [data-hm-record]:focus {outline:2px solid var(--focus);outline-offset:-2px;background:var(--picked);}
+@media (max-width:900px) {
+ #app .hm-ledger {padding:14px;}
+ #app .hm-ledger .hm-metric {padding:11px 12px;}
+ #app .hm-ledger .hm-metric-value {font-size:26px;}
+ #app .hm-ledger .hm-metric-primary .hm-metric-value {font-size:30px;}
+ #app .hm-ledger .hm-table :is(th,td) {padding:9px 8px;}
+}
+@media (max-width:740px) {
+ #app .hm-ledger .hm-ledger-header {align-items:flex-start;margin-bottom:8px;}
+ #app .hm-ledger .hm-ledger-header h2 {font-size:16px;}
+ #app .hm-ledger .hm-ledger-tools {width:100%;display:flex;}
+ #app .hm-ledger .hm-ledger-tools .btn {min-height:44px;flex:1 1 auto;}
+ #app .hm-ledger .hm-metric-grid {grid-template-columns:repeat(2,minmax(0,1fr));border-radius:9px;margin:8px 0;}
+ #app .hm-ledger .hm-metric-primary {grid-column:1/-1;}
+ #app .hm-ledger .hm-metric-primary .hm-metric-value {font-size:31px;}
+ #app .hm-ledger .hm-metric-reference {border-inline-start:0;border-block-start:1px solid var(--hm-rule);}
+ #app .hm-ledger .hm-metric-delta {border-block-start:1px solid var(--hm-rule);}
+ #app .hm-ledger .hm-metric {padding:9px 11px;gap:3px;}
+ #app .hm-ledger .hm-metric-value {font-size:25px;}
+ #app .hm-ledger .hm-metric-sub {font-size:11px;}
+ #app .hm-ledger .hm-filters {align-items:stretch;}
+ #app .hm-ledger .hm-filters input,#app .hm-ledger .hm-filters button {min-height:44px;height:auto;font-size:16px;}
+ #app .hm-ledger .hm-filters button {font-size:13px;}
+ #app .hm-ledger .hm-filters [data-hm-results] {align-self:center;margin-inline-start:0;}
+ #app .hm-ledger .hm-table-wrap {overflow:visible;border:0;border-radius:0;}
+ #app .hm-ledger .hm-table tbody tr {border:1px solid var(--hm-rule);border-radius:9px;margin-bottom:7px;grid-template-columns:minmax(38px,auto) minmax(0,1fr) minmax(0,auto);grid-template-rows:auto auto auto;gap:5px 7px;padding:10px 10px 8px;}
+ #app .hm-ledger .hm-table tbody .hm-latest {border-color:#b6c9eb;box-shadow:inset 3px 0 var(--hm-blue);}
+ #app .hm-ledger .hm-table tbody .hm-latest th {box-shadow:none;}
+ #app .hm-ledger .hm-table tbody :is(th,td) {padding:0;border:0;}
+ #app .hm-ledger .hm-table tbody td strong {font-size:20px;}
+ #app .hm-ledger .hm-table tbody :is(td,th) {overflow-wrap:break-word;}
+ #app .hm-ledger :is(.hm-correct-button,details.hm-reason summary,[data-hm-locate]) {min-height:44px;}
+ #app .hm-ledger details.hm-reason summary {display:list-item;padding-block:14px;}
+ #app .hm-ledger .hm-correct-button {margin:0;font-size:13px;}
+ #app .hm-ledger .hm-provenance {gap:5px 7px;}
+ #app .hm-ledger .hm-receipt:not(:has([data-hm-write]:empty)) {font-size:12px;padding:8px;}
+}
+
+#app .hm-ledger .hm-summary {margin:10px 0;}
+#app .hm-ledger .hm-summary h3 {font-size:14px;color:var(--hm-ink);font-weight:650;margin:0;display:inline-block;}
+#app .hm-ledger .hm-summary-sample {margin:0 0 0 9px;display:inline;font-size:12px;color:var(--hm-muted);}
+#app .hm-ledger .hm-summary > .hm-metric-grid {margin:7px 0 6px;}
+#app .hm-ledger .hm-summary-provenance {
+ border:1px solid #dce4ef;background:#f8faff;border-radius:7px;gap:5px 8px;
+ padding:6px 10px;font-size:12px;line-height:1.45;color:#475870;
+}
+#app .hm-ledger .hm-summary-provenance > strong {font-weight:650;color:#304966;}
+#app .hm-ledger .hm-summary-provenance > :first-child {padding-inline-end:9px;border-inline-end:1px solid #ccd7e8;}
+#app .hm-ledger .hm-id-link {min-height:25px;min-width:26px;display:inline-flex;justify-content:center;align-items:center;color:#234eaf;border:0;background:transparent;padding:1px 3px;font-variant-numeric:tabular-nums;font-size:12px;font-weight:650;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border-radius:4px;}
+#app .hm-ledger .hm-id-link:hover {background:#e0ebff;}
+#app .hm-ledger .hm-rules {margin:4px 0 0;color:var(--hm-muted);font-size:12px;line-height:1.4;}
+#app .hm-ledger .hm-rules summary {padding:2px 0;min-height:25px;color:var(--hm-blue);font-size:12px;font-weight:550;}
+#app .hm-ledger .hm-rules p {margin:4px 0 6px;}
+#app .hm-ledger .hm-period-reference {display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;font-size:12px;color:var(--hm-muted);}
+#app .hm-ledger .hm-relation {display:inline-flex;align-items:center;gap:3px;font-size:12px;line-height:1.3;color:var(--hm-muted);white-space:normal;}
+#app .hm-ledger .hm-table .hm-row-value {white-space:normal;word-break:break-word;}
+#app .hm-ledger .hm-table th:nth-child(1) {width:7.5%;}
+#app .hm-ledger .hm-table th:nth-child(2) {width:25%;}
+#app .hm-ledger .hm-table th:nth-child(3) {width:16%;}
+#app .hm-ledger .hm-table th:nth-child(4) {width:21.5%;white-space:normal;}
+#app .hm-ledger .hm-table th:nth-child(5) {width:30%;}
+#app .hm-ledger .hm-table td:nth-child(5) {min-width:0;}
+#app .hm-ledger .hm-sample-period {font-size:13px;line-height:1.4;}
+#app .hm-ledger .hm-sample-period time {white-space:normal;}
+#app .hm-ledger .hm-sample-period .caption {font-size:12px;}
+#app .hm-ledger .hm-table .hm-provenance {display:flex;flex-wrap:wrap;gap:4px 8px;}
+#app .hm-ledger .hm-table .hm-provenance .hm-reason {display:block;}
+#app .hm-ledger .hm-table .hm-provenance .hm-correct-button {margin-inline-start:auto;}
+@media (max-width:740px) {
+ #app .hm-ledger .hm-summary h3{display:block;}
+ #app .hm-ledger .hm-summary-sample{margin:3px 0 0;display:block;}
+ #app .hm-ledger .hm-summary-provenance{padding:8px;gap:4px 6px;}
+ #app .hm-ledger .hm-summary-provenance > :first-child{padding-inline-end:6px;}
+ #app .hm-ledger .hm-summary-provenance .hm-reason{flex-basis:100%;}
+ #app .hm-ledger .hm-id-link{min-width:44px;min-height:44px;font-size:13px;}
+ #app .hm-ledger .hm-rules summary{min-height:44px;padding-block:12px;}
+ #app .hm-ledger .hm-table tbody tr {grid-template-columns:37px minmax(0,1fr) minmax(74px,auto);grid-template-rows:auto auto auto;gap:5px 7px;}
+ #app .hm-ledger .hm-table tbody :is(th,td) {width:auto;}
+ #app .hm-ledger .hm-table tbody td:nth-child(2) {grid-area:1 / 2 / 2 / 3;}
+ #app .hm-ledger .hm-table tbody td:nth-child(3) {grid-area:1 / 3 / 2 / 4;align-self:start;text-align:right;white-space:normal;}
+ #app .hm-ledger .hm-table tbody td:nth-child(3)::after {content:'mg/m³';display:block;font-size:11px;color:var(--hm-muted);}
+ #app .hm-ledger .hm-table tbody td:nth-child(4) {grid-area:2 / 2 / 3 / 4;}
+ #app .hm-ledger .hm-table tbody td:nth-child(4)::after {content:none;}
+ #app .hm-ledger .hm-table tbody td:nth-child(5) {grid-area:3 / 1 / 4 / 4;padding-top:4px;border-top:1px solid #e2e8ef;}
+ #app .hm-ledger .hm-table tbody td:nth-child(5) .hm-provenance {gap:4px 5px;}
+ #app .hm-ledger .hm-table td:nth-child(5) .hm-provenance .hm-correct-button {margin-inline-start:auto;}
+ #app .hm-ledger .hm-table tbody .hm-period {display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;}
+ #app .hm-ledger .hm-table .hm-period-reference {gap:0;}
+ #app .hm-ledger .hm-table .hm-period-delta {font-size:14px;}
+ #app .hm-ledger .hm-table .hm-row-value strong {font-size:18px;}
+}
+#app .hm-ledger .hm-metric-primary .hm-id-link {color:#234eaf;}
+#app .hm-ledger .hm-metric-primary .hm-id-link:hover {color:#194998;background:#d7e6fc;}
+#app .hm-ledger .hm-table tbody .hm-provenance strong {font-size:13px;line-height:1.35;letter-spacing:0;font-weight:650;color:inherit;}
+#app .hm-ledger .hm-table tbody .hm-period-delta {font-size:15px;letter-spacing:0;line-height:1.3;}
+#app .hm-ledger .hm-period-delta small {font-size:11px;font-weight:550;letter-spacing:0;}
+#app .hm-ledger .hm-provenance > .hm-record-state {flex:none;}
+#app .hm-ledger .hm-table tbody .hm-retired .hm-period-delta {color:#647083;}
+#app .hm-ledger .hm-summary .hm-reason {margin-inline-start:auto;}
+@media(max-width:740px) {
+ #app .hm-ledger .hm-table tbody .hm-provenance strong {font-size:13px;}
+ #app .hm-ledger .hm-table tbody .hm-period-delta {font-size:14px;}
+ #app .hm-ledger .hm-summary .hm-reason {margin-inline-start:0;}
+}
+
+/* Keep the three-record exercise on one 768 px presentation screen; align
+   the ledger with the page heading rather than adding nested panel padding. */
+#app #shell-body:has(>.hm-ledger) > .ledger-hero {margin-bottom:11px;}
+#app .hm-ledger{padding:0 0 11px;}
+#app .hm-ledger .hm-ledger-header{margin-bottom:6px;}
+#app .hm-ledger .hm-ledger-header h2{font-size:16px;}
+#app .hm-ledger #hm-terms{margin:0 0 4px;}
+#app .hm-ledger .hm-summary{margin:6px 0 4px;}
+#app .hm-ledger .hm-summary>.hm-metric-grid{margin:5px 0 5px;}
+#app .hm-ledger .hm-metric{padding:9px 15px 7px;gap:3px;}
+#app .hm-ledger .hm-metric-value{line-height:1.05;font-size:30px;}
+#app .hm-ledger .hm-metric-primary .hm-metric-value{font-size:35px;}
+#app .hm-ledger .hm-summary-provenance{padding:4px 10px;}
+#app .hm-ledger [data-hm-load]:empty{display:none;}
+#app .hm-ledger .hm-rules{margin:3px 0 0;}
+#app .hm-ledger .hm-rules summary{min-height:23px;padding-block:1px;}
+#app .hm-ledger .hm-receipt:has([data-hm-write]:empty):has([data-hm-locate][hidden]){display:none;}
+#app .hm-ledger .hm-filters{margin:4px 0 5px;}
+#app .hm-ledger .hm-table-wrap{margin-top:5px;}
+#app .hm-ledger .hm-table :is(th,td){padding:7px 12px;}
+#app .hm-ledger .hm-table thead th{padding-block:8px;}
+#app .hm-ledger .hm-date-box .hm-date-empty {
+  inset:1px 28px 1px 1px;padding-left:8px;background:#fff;
+  border-radius:5px 0 0 5px;color:var(--hm-muted);
+}
+#app .hm-ledger .hm-date-box input[data-hm-date-empty="true"]:not(:focus) {
+ color:transparent;-webkit-text-fill-color:transparent;
+}
+#app .hm-ledger .hm-date-box input[data-hm-date-empty="true"]:not(:focus)::-webkit-datetime-edit :is(span,div){color:transparent;-webkit-text-fill-color:transparent;}
+#app .hm-ledger .hm-table tbody th{white-space:nowrap;}
+@media(max-width:740px) {
+ #app .hm-ledger{padding:0 0 9px;}
+ #app #shell-body:has(>.hm-ledger) > .ledger-hero{margin-bottom:8px;}
+ #app .hm-ledger .hm-ledger-header{gap:6px;margin-bottom:7px;}
+ #app .hm-ledger #hm-terms{margin-bottom:4px;}
+ #app .hm-ledger .hm-metric{padding:8px 10px;gap:2px;justify-content:flex-start;}
+ #app .hm-ledger .hm-metric-primary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;column-gap:8px;}
+ #app .hm-ledger .hm-metric-primary .hm-metric-label{grid-column:1;grid-row:1;}
+ #app .hm-ledger .hm-metric-primary .hm-metric-value{grid-column:1;grid-row:2;font-size:29px;}
+ #app .hm-ledger .hm-metric-primary .hm-metric-sub{grid-column:2;grid-row:1/3;text-align:right;align-self:center;font-size:11px;line-height:1.3;}
+ #app .hm-ledger .hm-metric-primary .hm-metric-sub .hm-id-link{vertical-align:middle;}
+ #app .hm-ledger .hm-metric-value {font-size:24px;}
+ #app .hm-ledger .hm-metric-sub {line-height:1.3;}
+ #app .hm-ledger .hm-metric-reference .hm-metric-sub{display:flex;align-items:center;gap:1px;flex-wrap:wrap;}
+ #app .hm-ledger .hm-summary-provenance {padding:5px 7px;gap:2px 5px;}
+ #app .hm-ledger .hm-summary-provenance > .hm-reason {flex-basis:auto;margin-inline-start:auto;}
+ #app .hm-ledger .hm-summary-provenance> .caption {font-size:11px;}
+ #app .hm-ledger .hm-summary-provenance .hm-reason summary {min-height:44px;padding-block:13px;}
+ #app .hm-ledger .hm-rules summary{min-height:44px;padding-block:12px;}
+ #app .hm-ledger .hm-table tbody .hm-provenance .hm-reason summary{padding-block:13px;}
+ #app .hm-ledger .hm-table tbody tr{grid-template-columns:36px minmax(0,1fr) minmax(72px,auto);gap:4px 7px;padding:8px;}
+ #app .hm-ledger .hm-table tbody th{width:36px!important;min-width:36px!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;}
+ #app .hm-ledger .hm-table tbody :is(th,td){padding:0;}
+ #app .hm-ledger .hm-table tbody td:nth-child(5){padding-top:3px;}
+ #app .hm-ledger .hm-table tbody .hm-provenance strong {font-size:13px;}
+ #app .hm-ledger .hm-filters{margin:6px 0 4px;}
+}
+@media(max-width:740px) {
+ #app .hm-ledger .hm-filters{align-items:flex-end;}
+ #app .hm-ledger .hm-filters .btn{height:44px;}
+}
+/* WebKit can preserve old table-cell stretch after crossing the mobile
+   breakpoint. Size card tracks from their actual content, never viewport. */
+@media(max-width:740px) {
+ #app .hm-ledger .hm-table,#app .hm-ledger .hm-table tbody {
+   height:auto!important;min-height:0!important;max-height:none!important;
+ }
+ #app .hm-ledger .hm-table tbody tr {
+   height:max-content!important;min-height:0!important;max-height:none!important;
+   align-content:start!important;grid-template-rows:min-content min-content min-content!important;
+   grid-auto-rows:min-content!important;
+ }
+ #app .hm-ledger .hm-table tbody :is(th,td) {
+   height:auto!important;min-height:0!important;max-height:none!important;
+   align-self:start!important;
+ }
+ #app .hm-ledger [data-hm-record] {scroll-margin-top:60px;}
+}
+
+/* Presentation density: keep all three exercise rows visible after a save,
+   with stronger secondary labels instead of squeezing their type. Applied
+   only to desktop; touch dimensions and natural card height are unchanged. */
+@media (min-width:1100px) {
+ #app .hm-ledger .hm-summary>.hm-metric-grid {margin-block:4px;}
+ #app .hm-ledger .hm-metric {padding-block:7px 6px;gap:2px;}
+ #app .hm-ledger .hm-summary-provenance {padding-block:3px;}
+ #app .hm-ledger .hm-receipt:not(:has([data-hm-write]:empty)) {margin:3px 0 5px;padding:3px 10px;gap:4px 8px;}
+ #app .hm-ledger details[data-hm-editor]:not([open]) {margin:0;}
+ #app .hm-ledger .hm-table tbody :is(th,td){padding:4px 11px;}
+ #app .hm-ledger .hm-table tbody .hm-correct-button{min-height:30px;padding-block:4px;}
+ #app .hm-ledger .hm-table thead th {font-size:13px;padding-block:6px;}
+ #app .hm-ledger .hm-id-link {font-size:13px;}
+ #app .hm-ledger .hm-table tbody .hm-provenance {gap:2px 5px;}
+ #app .hm-ledger .hm-table tbody .hm-period {gap:2px;}
+ #app .hm-ledger .hm-table th:nth-child(2) {width:24%;}
+ #app .hm-ledger .hm-table th:nth-child(3) {width:14%;}
+ #app .hm-ledger .hm-table th:nth-child(4) {width:20.5%;}
+ #app .hm-ledger .hm-table th:nth-child(5) {width:34%;}
+}
+
+/* Projection: strengthen small supporting text without changing the visual
+   hierarchy, palette or the mobile card spacing. Keep compact cell padding. */
+@media (min-width:1320px) {
+ #app .hm-ledger :is(.hm-summary-sample,.hm-metric-label,.hm-metric-sub,.hm-summary-provenance,
+ .hm-period-reference,.hm-relation,.hm-record-state,.hm-reason) {font-size:13px;}
+ #app .hm-ledger :is(.hm-summary-provenance > .caption,.hm-sample-period .caption,
+ .hm-table tbody td .caption,[data-hm-write],[data-hm-results],[data-hm-locate]) {font-size:13px;}
+ #app .hm-ledger :is(.hm-rules summary,details.hm-reason summary) {font-size:13px;}
+ #app .hm-ledger .hm-id-link {font-size:14px;}
+ #app .hm-ledger .hm-period-delta small {font-size:12px;}
+}
+
+/* Temporary exact-ID navigation may be reversed without changing the summary. */
+#app .hm-ledger .hm-return-filters {
+ color:var(--hm-blue);border-color:#c4d3ef;background:#f4f7fe;
+}
+#app .hm-ledger .hm-return-filters:hover {background:#e5edfc;}
+#app .hm-ledger .hm-tied-records {display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 4px;max-width:100%;}
+@media (max-width:740px) {
+ #app .hm-ledger .hm-return-filters {flex:0 1 auto;min-height:44px;}
+}
+
+/* On handhelds, dates, reference IDs and correction context remain legible
+   without sacrificing the desktop projection's compact layout. */
+@media (max-width:740px) {
+ #app .hm-ledger :is(.hm-summary-sample,.hm-metric-label,.hm-metric-sub,
+ .hm-metric-primary .hm-metric-sub,.hm-summary-provenance,.hm-summary-provenance > .caption,
+ .hm-period-reference,.hm-relation,.hm-record-state,.hm-reason,
+ .hm-sample-period .caption,.hm-table tbody td .caption,[data-hm-write],[data-hm-results]) {
+  font-size:13px;line-height:1.4;
+ }
+ #app .hm-ledger :is(.hm-rules,.hm-rules summary,details.hm-reason summary) {font-size:13px;}
+ #app .hm-ledger .hm-period-delta small,
+ #app .hm-ledger .hm-table tbody td:nth-child(3)::after {font-size:12px;}
+ #app .hm-ledger .hm-metric-sub {overflow-wrap:anywhere;}
+}
+
+/* Separate a verified empty ledger from a query with no matching samples. */
+#app .hm-ledger .hm-load-panel:has([data-hm-load] strong),
+#app .hm-ledger .hm-no-match {
+ margin:14px 0; padding:26px 20px; border:1px solid var(--hm-rule); border-radius:10px;
+ background:#f8faff; text-align:center; font-size:13px; line-height:1.6; color:var(--hm-muted);
+}
+#app .hm-ledger .hm-load-panel [data-hm-load]:has(strong) {font-size:13px;line-height:1.6;margin:0 0 12px;}
+#app .hm-ledger :is(.hm-load-panel,.hm-no-match) strong {display:block;margin-bottom:5px;font-size:16px;color:var(--hm-ink);}
+#app .hm-ledger .hm-metric-delta .hm-metric-sub {font-weight:550;}
+#app .hm-ledger .hm-metric-source {display:flex;gap:6px;align-items:center;}
+#app .hm-ledger .hm-metric-source time {word-break:keep-all;overflow-wrap:normal;}
+#app .hm-ledger details[data-hm-editor]:not([open]) {margin:0;}
+#app .hm-ledger .hm-table .hm-sample-period {font-weight:560;line-height:1.6;}
+#app .hm-ledger .hm-table .hm-sample-period .caption {font-weight:430;}
+@media (max-width:740px) {
+ #app .hm-ledger .hm-metric-source {width:100%;gap:0 4px;}
+ #app .hm-ledger .hm-metric-primary .hm-metric-source {text-align:left;}
+ #app .hm-ledger .hm-metric-source time {min-width:0;white-space:normal;}
+ #app .hm-ledger .hm-metric-source .hm-id-link {max-width:45%;overflow-wrap:anywhere;}
+ #app .hm-ledger .hm-metric-delta .hm-metric-sub {display:flex;align-items:center;min-height:44px;}
+}
+@media (max-width:355px) {
+ #app .hm-ledger .hm-metric-source {flex-wrap:wrap;}
+}
+@media (min-width:741px) {
+ #app .hm-ledger .hm-metric-sub {min-height:25px;line-height:25px;}
+ #app .hm-ledger .hm-metric {justify-content:flex-start;}
+ #app .hm-ledger .hm-metric-value {min-height:38px;}
+ #app .hm-ledger .hm-summary {margin-top:12px;}
+ #app .hm-ledger .hm-summary>.hm-metric-grid {margin:8px 0 6px;}
+ #app .hm-ledger .hm-filters {margin-block:12px 9px;}
+ #app .hm-ledger .hm-table tbody :is(th,td) {padding-block:7px;}
+}
+@media (min-width:741px) and (min-height:810px) {
+ #app .hm-ledger .hm-metric {padding:16px 20px 12px;gap:5px;}
+ #app .hm-ledger .hm-table thead th {padding-block:10px;}
+ #app .hm-ledger .hm-table tbody :is(th,td) {padding-block:12px;}
+}

@@ -1,0 +1,83 @@
+/* Follow-up editor shared between the reading pane and the compact case drawer. */
+@media screen {
+ #app .followups {font-family:var(--desk-font);font-size:14px;line-height:1.55;font-weight:400;color:var(--text);margin-top:17px;min-width:0;container-type:inline-size}
+ #app #case-root .followups {margin:18px 0}
+ #app .followups summary,#app .followups button {display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:0;border-radius:5px;min-height:32px;background:none;color:var(--link);font:inherit;font-weight:500;padding:0;list-style:none}
+ #app .followups summary::-webkit-details-marker{display:none}
+ #app .followups summary svg,#app .followups button svg{width:16px;height:16px;flex:none}
+ #app .followups summary svg:last-child{width:14px;transition:transform .15s ease}
+ #app .followups details[open]>summary svg:last-child{transform:rotate(180deg)}
+ #app .followups .fu-write>summary{color:#365878}
+ #app .followups summary:hover,#app .followups button:hover{color:#0454ae;text-decoration:underline;text-underline-offset:4px}
+ #app .followups .fu-meta {display:flex;align-items:baseline;gap:5px 18px;flex-wrap:wrap}
+ #app .followups .fu-meta:empty{display:none}
+ #app .followups .fu-log {min-width:0}
+ #app .followups .fu-log[open]{width:100%}
+ #app .followups .fu-log article{padding:12px 0;color:var(--sub);font-size:13px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+ #app .followups .fu-log article p{margin:6px 0 0;color:var(--ink);font-size:15px;white-space:pre-wrap}
+ #app .followups .fu-editor {padding:0 14px 10px;border:1px solid #b8c9dd;border-radius:8px;margin:7px 0 10px}
+ #app .followups .fu-editor:focus-within{border-color:#6088bd;box-shadow:0 0 0 2px #e1efff}
+ #app .followups[data-place=reader] .fu-subject {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;
+  margin:8px 0 0;padding-bottom:7px;border-bottom:1px solid var(--line);
+  color:var(--sub);font-size:13px;overflow-wrap:anywhere;
+ }
+ #app .followups[data-place=reader] .fu-subject strong{color:var(--ink);font-weight:600}
+ #app .followups[data-place=reader] .fu-subject-code{font-variant-numeric:tabular-nums}
+ #app .followups .fu-editor textarea{display:block;font:inherit;font-size:15px;line-height:1.65;color:var(--ink);padding:12px 0;background:white;outline:none;border:0;border-radius:0;box-shadow:none;width:100%;resize:vertical;min-height:74px}
+ #app .followups .fu-line,#app .followups .fu-line label,#app .followups .fu-foot {display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;font-size:13px;color:var(--sub);font-weight:400}
+ #app .followups .fu-line input{border:1px solid #cbd7e4;border-radius:5px;width:auto;max-width:100%;font:inherit;color:var(--ink);min-height:32px;padding:3px 6px}
+ #app .followups .fu-foot {margin-top:10px;border-top:1px solid var(--line);padding-top:10px;gap:8px 12px}
+ #app .followups .fu-foot span{margin-right:auto}
+ #app .followups [data-fu=send]{background:var(--link);color:white;padding:5px 13px;min-height:35px;font-size:14px}
+ #app .followups [data-fu=send]:hover{background:#004ea9;text-decoration:none}
+ #app .followups [role=alert]{color:#a03220;margin:8px 0 0;font-size:14px}
+ #app .followups [role=alert]:empty{display:none}
+ #app .followups :disabled{opacity:.62;cursor:progress}
+ @container (max-width:375px){
+  #app .followups .fu-foot{justify-content:flex-end}
+  #app .followups .fu-foot span{width:100%}
+  #app .followups .fu-line label{width:100%}
+  #app .followups .fu-editor{padding-inline:10px}
+ }
+}
+@media print {.followups{display:none!important}}
+
+@media screen {
+ #app #shell-body>.review-grid>.preview.task-reader:has(.fu-write[open]) .preview-tools .btn.primary,
+ #app #record-drawer #case-root:has(.fu-write[open]) [data-cw-command=finish].cw-button,
+ #app #record-drawer #case-root:has(#cw-schedule-origin[data-current-schedule-follow]):has(.fu-write:not([open]) > summary:not([aria-disabled=true])) [data-cw-command=finish].cw-button{
+   color:#2f5379;background:white;border:1px solid #b9cbdc;box-shadow:none
+ }
+ #app #shell-body>.review-grid>.preview.task-reader:has(.fu-write[open]) .preview-tools .btn.primary:hover,
+ #app #record-drawer #case-root:has(.fu-write[open]) [data-cw-command=finish].cw-button:hover,
+ #app #record-drawer #case-root:has(#cw-schedule-origin[data-current-schedule-follow]):has(.fu-write:not([open]) > summary:not([aria-disabled=true])) [data-cw-command=finish].cw-button:hover{
+   color:var(--link);border-color:var(--link)
+ }
+ #app #record-drawer #case-root:has(#cw-schedule-origin[data-current-schedule-follow]):has(.fu-write:not([open]) > summary:not([aria-disabled=true])) .fu-write > summary {
+   color:var(--link);text-decoration:underline;text-underline-offset:4px
+ }
+}
+
+
+/* Shared handoff preview: same latest entry in the reading pane and drawer. */
+@media screen {
+ #app .followups .fu-handoff {
+   flex:1 0 100%;box-sizing:border-box;min-width:0;
+   margin:0 0 8px;padding:10px 12px;border:1px solid var(--line,#dde5ee);
+   border-inline-start:3px solid #86a4ba;border-radius:7px;background:#f5f8fb;
+ }
+ #app .followups .fu-handoff-head {
+   display:flex;align-items:baseline;justify-content:space-between;gap:2px 12px;flex-wrap:wrap;
+ }
+ #app .followups .fu-handoff-head strong {font-size:14px;font-weight:600;color:var(--ink)}
+ #app .followups .fu-handoff-head :is(.fu-next,.fu-next-none) {font-size:13px;color:var(--sub)}
+ #app .followups .fu-handoff-head button.fu-next {min-height:28px;color:var(--link)}
+ #app .followups .fu-handoff-latest {margin-top:6px;padding-top:6px;border-top:1px solid var(--line,#dde5ee)}
+ #app .followups:has(.fu-log[open]) .fu-handoff-latest {display:none}
+ #app .followups .fu-handoff-latest > span {font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+ #app .followups .fu-handoff-latest > p {
+   margin:2px 0 0;color:var(--ink);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;
+   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;
+ }
+}

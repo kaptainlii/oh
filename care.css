@@ -1,0 +1,237 @@
+/* Task details, editing and archive history. */
+@media screen {
+  #record-drawer #case-root.cw {
+    --ink: #20242b;
+    --text: #303641;
+    --sub: #656d79;
+    --line: #e6e8ec;
+    --link: #275fe2;
+    --desk-primary: var(--link);
+    --desk-primary-hover: #1c4fc4;
+    --desk-control: #d9dde4;
+    --warm: #945209;
+    --warm-bg: #fff4df;
+    --success: #167653;
+    --success-bg: #e8f6ef;
+    --alert: #bd343b;
+    --alert-bg: #fff0f0;
+    --cw-focus: #275fe2;
+    background: white;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 20px;
+    scrollbar-gutter: stable;
+  }
+  #record-drawer #case-root .cw-heading {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: start;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
+  }
+  #record-drawer #case-root .cw-heading h1 {
+    text-align: left;
+    margin-inline: 0;
+    font-size: 21px;
+    font-weight: 620;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  #record-drawer #case-root .cw-head { padding-block-end: 14px; }
+  #record-drawer #case-root .cw-actions { gap: 8px; }
+  #record-drawer #case-root .cw-button {
+    font-size: 14px;
+    font-weight: 520;
+    padding: 6px 12px;
+    min-height: 34px;
+    border-radius: 7px;
+    letter-spacing: normal;
+    line-height: 20px;
+    box-shadow: none;
+  }
+  #record-drawer #case-root .cw-button:not(.cw-strong) {
+    color: var(--text);
+    background: white;
+    border-color: var(--desk-control);
+  }
+  #record-drawer #case-root .cw-button:not(.cw-strong):enabled:hover,
+  #record-drawer #case-root .cw-quick:is(:hover,:focus-visible) { background: #f2f4f8; }
+  #record-drawer #case-root .cw-button.cw-strong { background: var(--desk-primary); border-color: var(--desk-primary); }
+  #record-drawer #case-root .cw-button.cw-strong:enabled:hover { background: var(--desk-primary-hover); }
+  #record-drawer #case-root .cw-status {
+    color: var(--success);
+    background: var(--success-bg);
+    padding: 8px 10px;
+    margin-block-start: 10px !important;
+    border-radius: 6px;
+  }
+  #record-drawer #case-root .cw-facts {
+    padding-block: 13px;
+    border-block: 1px solid var(--line);
+    align-items: start;
+  }
+  #record-drawer #case-root .cw-task-facts {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 6px;
+    border-top: 0;
+    padding-block: 0 12px;
+  }
+  #record-drawer #case-root .cw-task-facts:has(+ .cw-task-tools) { border-bottom: none; }
+  #record-drawer #case-root .cw-task-facts > div {
+    display: grid;
+    grid-template-columns: 84px minmax(0,1fr);
+    gap: 8px;
+    align-items: baseline;
+    padding: 0;
+    border: 0;
+    min-height: 26px;
+  }
+  #record-drawer #case-root .cw-task-facts dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+  #record-drawer #case-root .cw-task-facts .cw-link { min-height: 26px; padding: 0; }
+  #record-drawer #case-root .cw-task-facts :is(.cw-overdue,.cw-due-today) {
+    border-radius: 5px; padding: 1px 6px; background: var(--alert-bg); font-size: 12px;
+  }
+  #record-drawer #case-root .cw-task-facts .cw-due-today { background: var(--warm-bg); }
+  #record-drawer #case-root .cw-task-tools {
+    display: flex;
+    justify-content: flex-start;
+    border-block-end: 1px solid var(--line);
+    padding-block: 3px 16px;
+  }
+  #app #record-drawer #case-root .followups { margin: 10px 0; }
+  #record-drawer #case-root .cw-facts dt { font-size: 13px; line-height: 20px; margin: 0 0 4px; }
+  #record-drawer #case-root .cw-facts dd { font-size: 14px; font-weight: 520; line-height: 21px; }
+  #case-root .cw-quick {
+    display: inline-flex;
+    align-items: baseline;
+    text-align: start;
+    color: var(--ink);
+    background: transparent;
+    min-height: 28px;
+    max-width: 100%;
+    line-height: 20px;
+    border: 0;
+    border-radius: 5px;
+    padding: 2px 3px;
+    margin: -2px -3px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    gap: 6px;
+    text-wrap: pretty;
+  }
+  #case-root .cw-quick > [aria-hidden] { color: var(--sub); align-self: flex-start; }
+  #case-root .cw-quick .cw-dot { font-size: 13px; padding: 2px 5px; min-height: 22px; gap: 4px; }
+  #case-root .cw-quick .cw-dot.cw-neutral { background: #edf3ff; color: #2257cf; }
+  #case-root .cw-quick .cw-deadline { min-width: 0; }
+  #case-root .cw-quick .cw-deadline time { white-space: nowrap; }
+  #record-drawer #case-root .cw-doc { padding-block: 16px; }
+  #record-drawer #case-root .cw-section-title h2,
+  #record-drawer #case-root .cw-editor h3,
+  #record-drawer #case-root .cw-archives h2 {
+    font-size: 15px; font-weight: 600; line-height: 22px; color: var(--ink);
+  }
+  #record-drawer #case-root .cw-editor-fields { gap: 12px; margin-block: 12px 10px !important; }
+  #record-drawer #case-root .cw-field { font-size: 13px; color: var(--text); gap: 5px; }
+  #record-drawer #case-root .cw-field :is(input,textarea,select) {
+    width: 100%; min-height: 36px; padding: 6px 9px;
+    color: var(--ink); font-size: 14px; line-height: 21px;
+    border: 1px solid var(--desk-control); border-radius: 6px;
+    box-shadow: none;
+  }
+  #record-drawer #case-root .cw-field :is(input,textarea,select):focus {
+    outline: 0;
+    border-color: var(--link);
+    box-shadow: 0 0 0 3px #275fe21c;
+  }
+  #record-drawer #case-root .cw-field :is(input,textarea,select):disabled { color: var(--sub); }
+  #record-drawer #case-root .cw-field textarea { min-height: 88px; font-weight: 400; }
+  #record-drawer #case-root .cw-field textarea::placeholder { color: #747e8b; }
+  #record-drawer #case-root .cw-file input { color: var(--sub); padding: 5px; font-size: 13px; }
+  #case-root .cw-file input::file-selector-button {
+    background: #f2f4f8; color: var(--text); font: inherit;
+    border: 0; border-radius: 5px; padding: 3px 9px; margin-right: 9px; cursor: pointer;
+  }
+  #case-root .cw-file small { font-size: 12px; font-weight: 400; color: var(--sub); }
+  #case-root .cw-editor [data-cw-help] { font-size: 13px; line-height: 21px; }
+  #case-root .cw-editor :is([data-cw-error],[data-cw-write-state]) { font-size: 13px; border-radius: 6px; line-height: 21px; }
+  #case-root .cw-editor [data-cw-error]:focus { outline: none; }
+  #case-root .cw-archives { border-block-end: 1px solid var(--line); padding: 15px 0 8px; overflow-wrap: anywhere; }
+  #case-root .cw-archives h2 span { margin-left: 5px; font-size: 13px; color: var(--sub); }
+  #case-root .cw-archive-entry { margin-block: 5px; }
+  #case-root .cw-archive-entry summary {
+    color: var(--text); font-size: 13px; font-weight: 540;
+    cursor: pointer; padding: 7px 0; line-height: 22px;
+  }
+  #case-root .cw-archive-entry summary span { margin-inline-start: 6px; color: var(--link); }
+  #case-root .cw-archive-entry summary:hover { color: var(--link); }
+  #case-root .cw-archive-entry + .cw-archive-entry { border-block-start: 1px solid var(--line); }
+  #case-root .cw-archive-entry .cw-result { margin-block: 6px; }
+  #case-root .cw-archive-entry .cw-meta { font-size: 13px; }
+  #case-root .cw-download { display: inline-block; color: var(--link); font-size: 14px; padding-block: 7px; text-underline-offset: 3px; }
+  #case-root .cw-download:hover { text-decoration: underline; }
+  @container (max-width: 343px) {
+    #record-drawer #case-root .cw-task-facts > div { grid-template-columns: 70px minmax(0,1fr); }
+    #record-drawer #case-root .cw-task-facts > div:last-child { grid-column: 1 / -1; border: 0; padding-left: 0; }
+  }
+}
+/* Keep the linked exam visible after a populated handoff on short desktop drawers. */
+@media screen and (min-width: 761px) and (max-height: 740px) {
+  #record-drawer[data-kind=actions] > #case-root:has(> .followups .fu-handoff-latest):not(:has([data-cw-editor], .followups details[open])) > .cw-task > :is(.cw-flow,.cw-relation) {
+    padding-block: 9px;
+  }
+}
+@media screen and (max-width: 760px) {
+  #record-drawer #case-root.cw { padding: 10px 16px 28px; scrollbar-gutter: auto; }
+  #record-drawer #case-root .cw-path { display: flex; justify-content: flex-start; gap: 6px; margin-bottom: 8px; }
+  #record-drawer #case-root .cw-path .cw-link { min-height: 34px; }
+  #record-drawer #case-root .cw-path :is(i,span) { display: none; }
+  #record-drawer #case-root .cw-heading h1 { font-size: 20px; }
+  #record-drawer #case-root .cw-button { min-height: 38px; }
+  #record-drawer #case-root .cw-field :is(input,textarea,select):not([type=file]) { font-size: 16px; }
+  #record-drawer #case-root .cw-editor-fields { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #case-root :is(.cw-archive-entry[open] > p,.cw-editor,.cw-status) { animation: care-reveal 120ms ease-out; }
+  @keyframes care-reveal { from { opacity: .65; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #record-drawer[open], #record-drawer #case-root * { transition: none !important; animation: none !important; }
+}
+
+/* Preserve a keyboard focus shape when system colors discard the shadow. */
+@media screen and (forced-colors: active) {
+  #record-drawer #case-root .cw-editor[data-mode=finish] .cw-field :is(input,textarea):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* First run on a deliberately empty pilot database. */
+.pilot-welcome{margin:clamp(40px,13vh,140px) auto 24px;max-width:420px;padding:18px;text-align:center}
+.pilot-welcome>svg{width:38px;height:38px;color:var(--desk-primary,#275fe2)}
+.pilot-welcome h2{font-size:20px;font-weight:600;line-height:1.4;margin:14px 0 8px}
+.pilot-welcome p{color:#606977;line-height:1.7;margin:0 0 20px}
+.pilot-welcome button{margin:5px 8px}
+html[data-deployment=enterprise] .deskbar .shared-scope{max-width:15ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-deployment=enterprise] .desk-pop .identity span{overflow-wrap:anywhere}
+.pilot-scope-note{margin:8px 0 16px;padding:10px 14px;color:#41546e;background:#f1f6fd;font-size:13px;line-height:1.65;border-radius:9px}
+#pilot-expiry{width:min(380px,calc(100vw - 32px));padding:24px;border:1px solid #dddfe6;border-radius:18px;background:white;color:#20242b;box-shadow:0 18px 64px #14223b26}
+#pilot-expiry::backdrop{background:#162a4430}
+#pilot-expiry h2{font-size:19px;margin:0 0 9px}
+#pilot-expiry p{line-height:1.65;color:#546073}
+#pilot-expiry [role=alert]{color:#b52e33}
+#pilot-expiry button{margin-top:6px}
+
+/* An expected read-only handoff is context, not an alert. */
+@media screen and (min-width: 961px) {
+  #record-drawer[data-kind=actions]:has(> .drawer-toolbar > [data-a=drawer-close][aria-label="返回车间待办"]) > #case-root > .cw-readonly {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--soft);
+    font-size: 14px;
+  }
+}

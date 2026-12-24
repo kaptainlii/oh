@@ -1,0 +1,198 @@
+@media screen {
+  #app #plan-root .pw-start-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  #app #plan-root .pw-head:has(.pw-start-tools) { flex-wrap: wrap; }
+  #app #plan-root #pw-arrange {
+    border: 1px solid #b8cce2;
+    background: white;
+    color: var(--link, #5063cc);
+    gap: 7px;
+  }
+  #app #plan-root #pw-arrange::before {
+    content: "";
+    background: currentColor;
+    width: 17px;
+    height: 17px;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.4' y='4' width='15.2' height='13.6' rx='2'/%3E%3Cpath d='M6 2v4m8-4v4M2.5 8h15M7 12.5l2 2 4-4'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  #app #plan-root #pw-arrange:hover { background: #eff6ff; border-color: #80ade2; }
+  #app #plan-root .pa-wrap {
+    --pa-blue: var(--link, #5063cc);
+    --pa-columns: minmax(130px, 1.2fr) minmax(150px, 1.45fr) minmax(104px, 1fr) minmax(145px, 1fr);
+    color: var(--text, #213449);
+    container: arrange / inline-size;
+    font-size: 15px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  #app #plan-root .pa-wrap :is(p, li, span) { min-width: 0; overflow-wrap: anywhere; }
+  #app #plan-root .pa-wrap ul { list-style: none; padding: 0; }
+  #app #plan-root .pa-wrap .pw-head { align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 23px; }
+  #app #plan-root .pa-wrap .pw-head .pw-crumb { display: none; }
+  #app #plan-root .pa-wrap .pw-sub { font-size: 14px; }
+  #app #plan-root .pa-wrap .pw-button:not(.pw-primary) {
+    color: var(--pa-blue);
+    min-height: 36px;
+    padding-inline: 8px;
+    font-size: 14px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    font-weight: 500;
+  }
+  #app #plan-root .pa-wrap .pw-button:not(.pw-primary):enabled:hover { background: #eef6ff; }
+  #app #plan-root .pa-wrap .pw-button:disabled { opacity: .52; }
+  #app #plan-root .pa-wrap #pa-back { margin: 0 0 8px -9px; }
+  #app #plan-root .pa-wrap #pa-manual { flex: none; }
+  #app #plan-root .pa-wrap .pa-fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(120px,1.15fr)) repeat(2,minmax(147px,1fr)) auto;
+    align-items: end;
+    gap: 15px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  #app #plan-root .pa-fields label {
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+    color: var(--sub);
+    font-size: 14px;
+  }
+  #app #plan-root .pa-fields :is(select,input[type=date]) {
+    min-width: 0;
+    min-height: 40px;
+    width: 100%;
+    border: 1px solid #c7d4e2;
+    background-color: white;
+    color: var(--ink);
+    font-size: 14px;
+    box-shadow: none;
+    padding-inline: 10px;
+    text-overflow: ellipsis;
+  }
+  #app #plan-root .pa-fields select { padding-right: 30px; }
+  #app #plan-root .pa-wrap input[type=checkbox] { inline-size: 17px; block-size: 17px; flex: none; margin: 0; accent-color: var(--pa-blue); cursor: pointer; }
+  #app #plan-root .pa-fields .pa-overdue {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  #app #plan-root .pa-wrap :is(button,input,select,summary):focus-visible {
+    outline: 2px solid var(--pa-blue);
+    outline-offset: 2px;
+  }
+  #app #plan-root .pa-wrap :is(.pa-tools,.pa-tools>div,.pa-pages,.pa-summary) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  #app #plan-root .pa-wrap .pa-tools {
+    justify-content: space-between;
+    margin: 12px 0 0;
+    padding-block: 9px;
+    position: sticky;
+    top: var(--bar, 64px);
+    z-index: 1;
+    background: white;
+  }
+  #app #plan-root .pa-tools strong { font-size: 18px; font-weight: 600; color: var(--ink); }
+  #app #plan-root .pa-tools #pa-selected { color: var(--sub); font-size: 14px; }
+  #app #plan-root .pa-tools #pa-import { padding-inline: 17px; min-height: 39px; }
+  #app #plan-root .pa-wrap .pa-summary { margin-bottom: 16px; gap: 4px 24px; font-size: 14px; color: var(--sub); }
+  #app #plan-root .pa-wrap .pa-note { background: #fff7eb; padding: 12px 14px; margin-top: 16px; color: #784310; }
+  #app #plan-root .pa-wrap .pa-empty { padding: 28px 0; color: var(--sub); border-top: 1px solid var(--line); }
+  #app #plan-root .pa-wrap .pa-excluded { margin: 0 0 14px; font-size: 14px; }
+  #app #plan-root .pa-excluded summary { padding-block: 8px; color: var(--pa-blue); cursor: pointer; }
+  #app #plan-root .pa-excluded summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #app #plan-root .pa-excluded li { display: grid; grid-template-columns: minmax(155px, 24%) 1fr; gap: 8px; padding-block: 10px; border-top: 1px solid var(--line); }
+  #app #plan-root .pa-wrap small { color: var(--sub); font-size: 13px; font-weight: 400; }
+  #app #plan-root .pa-excluded p small { display: block; }
+  #app #plan-root .pa-wrap :is(.pa-columns,.pa-candidate) {
+    display: grid;
+    align-items: center;
+    grid-template-columns: var(--pa-columns);
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px 10px 44px;
+  }
+  #app #plan-root .pa-wrap .pa-columns { border-top: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--sub); }
+  #app #plan-root .pa-wrap .pa-candidate { cursor: pointer; min-height: 58px; position: relative; font-size: 14px; }
+  #app #plan-root .pa-wrap :is(.pa-candidate input, .pa-pages button, .pa-excluded summary) { scroll-margin-block: calc(var(--bar, 64px) + 150px) 95px; }
+  #app #plan-root .pa-candidate:hover { background: #f6f9fc; }
+  #app #plan-root .pa-candidate:has(input:checked) { background: #eff6ff; }
+  #app #plan-root .pa-candidate:has(input:focus-visible) {
+    outline: 2px solid var(--pa-blue);
+    outline-offset: -2px;
+  }
+  #app #plan-root .pa-wrap .pa-fields :is(input,select), #app #plan-root #pw-quit {
+    scroll-margin-block: calc(var(--bar, 64px) + 20px) 88px;
+  }
+  #app #plan-root .pa-candidate input { position: absolute; left: 11px; top: calc(50% - 8.5px); }
+  #app #plan-root .pa-candidate .pa-person { color: var(--ink); font-weight: 530; font-size: 15px; }
+  #app #plan-root .pa-candidate :is(.pa-person,.pa-date) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 9px; }
+  #app #plan-root .pa-candidate :is(.pa-last,.pa-date) > span { display: none; }
+  @container arrange (width > 805px) {
+    #app #plan-root .pa-candidate :is(.pa-last,.pa-date) > span {
+      display: inline;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  #app #plan-root .pa-candidate .pa-date[data-late] small { color: var(--alert); }
+  #app #plan-root .pa-wrap .pa-pages { justify-content: flex-end; padding-block: 13px; color: var(--sub); font-size: 13px; }
+  @container arrange (max-width: 805px) {
+    #app #plan-root .pa-wrap .pa-fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 12px; padding-bottom: 12px; }
+    #app #plan-root .pa-wrap .pa-overdue { grid-column: 1/-1; }
+    #app #plan-root .pa-wrap .pa-tools > div { gap: 4px 8px; }
+    #app #plan-root .pa-wrap .pa-tools { margin-top: 14px; }
+    #app #plan-root .pa-wrap .pa-columns { display: none; }
+    #app #plan-root .pa-wrap .pa-list { border-top: 1px solid var(--line); }
+    #app #plan-root .pa-wrap .pa-candidate {
+      grid-template-columns: minmax(0,1fr) auto;
+      grid-template-areas: "person date" "role last";
+      gap: 5px 9px;
+      padding: 14px 6px 14px 37px;
+    }
+    #app #plan-root .pa-candidate .pa-person { grid-area: person; }
+    #app #plan-root .pa-candidate .pa-role { grid-area: role; color: var(--sub); font-size: 13px; }
+    #app #plan-root .pa-candidate .pa-last { grid-area: last; text-align: right; font-size: 13px; color: var(--sub); }
+    #app #plan-root .pa-candidate .pa-date { grid-area: date; justify-content: flex-end; gap: 0 5px; font-size: 13px; }
+    #app #plan-root .pa-candidate :is(.pa-last,.pa-date) > span { display: inline; }
+  }
+  @container arrange (max-width: 535px) {
+    #app #plan-root .pa-wrap .pw-head { margin-bottom: 13px; }
+    #app #plan-root .pa-fields :is(select,input[type=date]) { min-height: 44px; padding-inline: 6px; }
+    #app #plan-root .pa-wrap .pa-tools > div { width: 100%; }
+    #app #plan-root .pa-tools strong { font-size: 16px; }
+    #app #plan-root .pa-wrap .pa-tools #pa-import { width: 100%; min-height: 44px; margin-bottom: 6px; }
+    #app #plan-root .pa-wrap .pa-tools .pw-button:not(.pw-primary) { padding-inline: 4px; min-height: 42px; }
+    #app #plan-root .pa-wrap .pa-summary { font-size: 13px; }
+    #app #plan-root .pa-excluded li { grid-template-columns: minmax(0,1fr); gap: 3px; }
+    #app #plan-root .pa-candidate .pa-date { max-width: 136px; }
+  }
+  @container arrange (max-width: 348px) {
+    #app #plan-root .pa-wrap .pa-candidate { grid-template-columns: 1fr; grid-template-areas: "person" "role" "date" "last"; }
+    #app #plan-root .pa-candidate .pa-date { max-width: none; justify-content: start; }
+    #app #plan-root .pa-candidate .pa-last { text-align: left; }
+  }
+}
+@media screen and (max-width: 520px) {
+  #app #plan-root .pw-start-tools { gap: 7px; }
+  #app #plan-root .pw-start-tools :is(#pw-new,#pw-arrange) { font-size: 13px; min-height: 44px; padding-inline: 8px; }
+}
+@media screen and (max-height: 580px) {
+  #app #plan-root .pa-wrap .pa-tools { position: static; }
+}
